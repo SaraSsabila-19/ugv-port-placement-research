@@ -1,10 +1,10 @@
-# Licence and rights status
+# Rights status (no licence granted)
 
 No licence is granted for anything in this repository. All rights are reserved by their holders until they decide otherwise. This file records what is known; it does not assign terms.
 
 This repository is a private review copy. Public release has not been authorised.
 
-GitHub hosting: this edition sits in a private GitHub repository owned by the account holder. The repository has no `LICENSE` file and no licence was selected in GitHub's settings, which means GitHub grants no rights to anyone beyond those in GitHub's own terms of service for private repositories. Making the repository public, adding collaborators, or adding a licence each needs the owner's explicit decision, and for the open items below, the rights holders' as well.
+GitHub hosting: this edition sits in a private GitHub repository owned by the account holder. The repository has no `LICENSE` file and no licence was selected in GitHub's settings. This file is deliberately not named `LICENSE…`, so that GitHub does not present it as a licence. GitHub therefore grants no rights to anyone beyond those in GitHub's own terms of service for private repositories. Making the repository public, adding collaborators, or adding a licence each needs the owner's explicit decision, and for the open items below, the rights holders' as well.
 
 | Material | Known status | Open question |
 |---|---|---|

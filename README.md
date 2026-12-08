@@ -2,7 +2,7 @@
 
 Simulation evidence, reproducibility scripts and technical documentation for a study of small autonomous electric ground vehicle (UGV) fleets serving campus ride requests. The study asks whether spreading six charging ports evenly over three depots (2/2/2), rather than concentrating them (1/2/3), changes how many requests go unserved, and whether the answer depends on where the twelve vehicles are based.
 
-> **Private research repository. No licence is granted.** All rights are reserved by their holders until they decide otherwise (`LICENSE_STATUS.md`). Do not redistribute or make this repository public without the owner's approval.
+> **Private research repository. No licence is granted.** All rights are reserved by their holders until they decide otherwise (`RIGHTS_STATUS.md`). Do not redistribute or make this repository public without the owner's approval.
 
 This is the GitHub edition of the frozen private master, revision 4, with the independently audited correction addendum applied (`EDITION.md`). The scientific evidence under `archive/` is byte-identical to revision 4. Manuscripts, manuscript sources, supplementary manuscript documents, drafts and manuscript review reports are not included.
 
@@ -70,7 +70,7 @@ UPLOAD_VERIFICATION.md       check of the uploaded repository on a fresh clone f
 REPRODUCIBILITY.md           how each check works, evidence levels, scripts that cannot run here
 CLAIMS_TO_EVIDENCE.md/.csv   claim-to-evidence register
 MISSING_MATERIALS.md         what is absent or cannot be verified
-LICENSE_STATUS.md            rights status (no licence granted)
+RIGHTS_STATUS.md             rights status (no licence granted)
 PROVENANCE.csv               every archived file of revision 4: path, SHA-256, size, status, origin
 EXCLUDED_MATERIALS.csv       manuscript material left out of revision 4, with hashes
 EDITION_EXCLUSIONS.csv       revision 4 files left out of this edition, with hashes and reasons
@@ -125,5 +125,5 @@ Details: `docs/study_overview.md`, `docs/simulation_model.md`, `docs/statistical
 ## Rights and access
 
 - Private repository. No `LICENSE` file, no licence grant, no DOI, no public deposit.
-- Code ownership and release permission, UTP data lineage and rights, and ODbL obligations for the OpenStreetMap-derived UM data are open questions (`LICENSE_STATUS.md`).
+- Code ownership and release permission, UTP data lineage and rights, and ODbL obligations for the OpenStreetMap-derived UM data are open questions (`RIGHTS_STATUS.md`).
 - Map data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0: https://www.openstreetmap.org/copyright

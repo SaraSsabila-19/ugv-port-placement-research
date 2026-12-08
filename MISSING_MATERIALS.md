@@ -89,7 +89,7 @@ What the recoveries do not settle:
 
 ## Rights questions
 
-See `LICENSE_STATUS.md`. Code ownership, release permission, UTP data rights and ODbL compliance for a public release are all unresolved. The recovered archives are private review material, not a release.
+See `RIGHTS_STATUS.md`. Code ownership, release permission, UTP data rights and ODbL compliance for a public release are all unresolved. The recovered archives are private review material, not a release.
 
 ## Stale statements inside archived files
 
