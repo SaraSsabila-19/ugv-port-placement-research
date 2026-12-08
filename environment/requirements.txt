@@ -1,0 +1,17 @@
+# Packages needed to run scripts/ (verification and reproduction only).
+# Versions below are the ones used for the run recorded in
+# results/verification/SUMMARY.json. Python 3.13 was used.
+#
+# Core (all steps):
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+#
+# Needed by scripts/verify_recovered_evidence.py only, because the original archived
+# tools it runs import them (audit_regime.py needs networkx; test_pilot.py imports
+# the W4 worker chain, which imports shapely and pyproj). Versions match the frozen
+# historical simulator environment
+# (archive/R18_20_W4_Confirmatory_Candidate_v1/preflight/historical/requirements-freeze.txt).
+networkx==3.7
+shapely==2.2.0
+pyproj==3.8.0

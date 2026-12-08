@@ -1,0 +1,83 @@
+{
+  "status": "PROPOSED_MAPPING_REVIEW_ONLY",
+  "coverage_policy": "ANY_ELIGIBLE_DEPOT",
+  "global_checks": {
+    "nominal": {
+      "positive_nodes": 179,
+      "blocked_nodes": [],
+      "blocked_pickup_mass": 0.0,
+      "missing_ordered_od_pairs": 0,
+      "ordered_od_pairs": 31862,
+      "missing_pre_duplicate_od_mass": 0.0
+    },
+    "academic": {
+      "positive_nodes": 179,
+      "blocked_nodes": [],
+      "blocked_pickup_mass": 0.0,
+      "missing_ordered_od_pairs": 0,
+      "ordered_od_pairs": 31862,
+      "missing_pre_duplicate_od_mass": 0.0
+    },
+    "hostel": {
+      "positive_nodes": 179,
+      "blocked_nodes": [],
+      "blocked_pickup_mass": 0.0,
+      "missing_ordered_od_pairs": 0,
+      "ordered_od_pairs": 31862,
+      "missing_pre_duplicate_od_mass": 0.0
+    }
+  },
+  "global_gate_pass": true,
+  "candidate_count": 20,
+  "selected_layout_gate_pass_count": 20,
+  "ranked_count": 20,
+  "mapping": {
+    "proposed_roles": {
+      "low": "UM:P05",
+      "middle": "UM:P02",
+      "high": "UM:P01"
+    },
+    "mean_reference_pickup_shares": {
+      "UM:P01": 0.43048674092325956,
+      "UM:P02": 0.35292928280148694,
+      "UM:P05": 0.2165839762752535
+    },
+    "zero_share_review": false,
+    "scenario_metrics": {
+      "nominal": {
+        "optimistic_coverage": 1.0,
+        "pickup_m": 859.0546427214514,
+        "return_m": 773.0040195270616,
+        "pickup_catchments": {
+          "UM:P01": 0.4173029407040222,
+          "UM:P02": 0.3552835912389467,
+          "UM:P05": 0.22741346805703108
+        }
+      },
+      "academic": {
+        "optimistic_coverage": 1.0,
+        "pickup_m": 852.0932078549793,
+        "return_m": 760.9642147956353,
+        "pickup_catchments": {
+          "UM:P01": 0.4466900858169737,
+          "UM:P02": 0.3579088461683491,
+          "UM:P05": 0.19540106801467713
+        }
+      },
+      "hostel": {
+        "optimistic_coverage": 1.0,
+        "pickup_m": 909.7749538950991,
+        "return_m": 793.3473898050355,
+        "pickup_catchments": {
+          "UM:P01": 0.4274671962487827,
+          "UM:P02": 0.34559541099716495,
+          "UM:P05": 0.22693739275405234
+        }
+      }
+    },
+    "approved": false
+  },
+  "simulation_authorised": false,
+  "simulations_executed": 0,
+  "optimistic_distance_limit_m": 2872.222222222222
+}

@@ -1,0 +1,22 @@
+W3 CANDIDATE PREPARED: /home/sara/ugv-depot-hotspot-q1/revisions/w3_charging_policy_v1
+Protocol SHA256: 1cc46f6b9f23e71ee07669c88760957dc22fe0c448c4f6284924d98f74e2d1b5
+Fresh seeds: 128 prior seeds checked: 852
+12 historical replays + 3072 fresh jobs. No simulations launched; W1/W2 not modified.
+2026-11-22 10:57:51,054 - INFO - [Graph] Loaded fixed local road graph from /home/sara/ugv-depot-hotspot-q1/revisions/w3_charging_policy_v1/nominal/utp_graph.graphml
+2026-11-22 10:57:51,068 - INFO - [Hotspot] Loaded 87 rows with 73 distinct active road nodes.
+2026-11-22 10:57:51,068 - INFO - [Parking] Using 21 permanent registered parking slots.
+2026-11-22 10:57:53,851 - INFO - [BenchmarkDepot] P06 node=6182889441 reference_deadhead=1554.1 m pickup_accessibility=1.000 distance_only_bound=1267.6 m
+PASS original FIFO parity: 2000 randomized synchronized ticks
+PASS deterministic priority, ties, capacity, retention, cancellation, audit fifo_arrival_tick_vehicle_id
+PASS deterministic priority, ties, capacity, retention, cancellation, audit lowest_soc_then_arrival_tick_vehicle_id
+PASS equal-SOC arrival-time tiebreak
+PASS actual step synchronized SOC snapshot before vehicle advance
+PASS synthetic W3 analysis: 11 planned intervals, pairings, signs/bootstrap, completeness
+PASS W3 offline checks; no demand simulation
+PASS actual step synchronized SOC snapshot before vehicle advance
+PASS live W3 settings A
+PASS live W3 settings A_balanced
+PASS live W3 settings A_soc
+PASS live W3 settings A_balanced_soc
+VM TEST PASS; protocol SHA256: 1cc46f6b9f23e71ee07669c88760957dc22fe0c448c4f6284924d98f74e2d1b5
+No demand simulations launched; independent review required.

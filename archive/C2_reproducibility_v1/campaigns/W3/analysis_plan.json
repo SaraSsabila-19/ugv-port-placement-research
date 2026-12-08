@@ -1,0 +1,14 @@
+{
+  "status": "candidate_requires_independent_review",
+  "independent_unit": "128 fresh matched workload seeds; equal average of 3 spatial scenarios and 2 dispatch policies within each seed and cell",
+  "endpoint": "unserved requests per 100",
+  "primary": "(A_balanced_soc - A_soc) - (A_balanced - A)",
+  "primary_rule": "two-sided 95% paired-t interval; positive if lower > 0, negative if upper < 0, otherwise inconclusive",
+  "secondary_service_family_size": 4,
+  "operational_family_size": 6,
+  "total_intervals": 11,
+  "multiplicity": "Bonferroni within each of three separately reported families; not across all families",
+  "descriptive": "absolute cell/scenario/policy means, home-cohort completed counts, station queues, seed means, signs and 10000 paired bootstrap resamples; no additional claims of significance",
+  "replays": "excluded from all inference",
+  "stopping_rule": "all 3072 fresh jobs; no adaptive seed count or outcome-dependent changes"
+}

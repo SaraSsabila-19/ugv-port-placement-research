@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "w2_protocol_sha256": "df591ebef07718f3b28ebe98dbea5b08d8dc6fd225dea18ca7e6d1582c8eb507",
+  "w2_app_sha256": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+  "profiles": {
+    "UTP:nominal": {
+      "network_id": "UTP",
+      "scenario": "nominal",
+      "routing_mode": "legacy_undirected",
+      "graph": {
+        "path": "utp_graph.graphml",
+        "sha256": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4"
+      },
+      "hotspots": {
+        "path": "hotspot_locations.csv",
+        "sha256": "6a55a275f2ac18ab383d2efcd67a31250602503a62fa3c5bf2f3f504ae0b979d"
+      },
+      "registry": null,
+      "role_ids": [
+        "UTP:P02",
+        "UTP:P08",
+        "UTP:P16"
+      ]
+    },
+    "UM:nominal": {
+      "network_id": "UM",
+      "scenario": "nominal",
+      "routing_mode": "directed_review",
+      "graph": {
+        "path": "graph_acquisition_v1/UM_road_graph.graphml",
+        "sha256": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80"
+      },
+      "hotspots": {
+        "path": "derived_inputs_v1/nominal_hotspot_locations.csv",
+        "sha256": "7ec62b4f1cab6f552e756d0184cc00c5d428d1010debfad6234432ae2a970733"
+      },
+      "registry": {
+        "path": "derived_inputs_v1/UM_depot_registry.json",
+        "sha256": "888167fcd604d8b6d73b9b2b85e919e12bef3a9f393bf22a33ca89e6f6f408fb"
+      },
+      "role_ids": null
+    },
+    "UTP:academic": {
+      "network_id": "UTP",
+      "scenario": "academic",
+      "routing_mode": "legacy_undirected",
+      "graph": {
+        "path": "utp_graph.graphml",
+        "sha256": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4"
+      },
+      "hotspots": {
+        "path": "hotspot_locations.csv",
+        "sha256": "dfbc5a387e9ebc8198e5b7d6307f87b43961f93d7850d5f4996e601845dad281"
+      },
+      "registry": null,
+      "role_ids": [
+        "UTP:P02",
+        "UTP:P08",
+        "UTP:P16"
+      ]
+    },
+    "UM:academic": {
+      "network_id": "UM",
+      "scenario": "academic",
+      "routing_mode": "directed_review",
+      "graph": {
+        "path": "graph_acquisition_v1/UM_road_graph.graphml",
+        "sha256": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80"
+      },
+      "hotspots": {
+        "path": "derived_inputs_v1/academic_hotspot_locations.csv",
+        "sha256": "8eee48407b25e7b1465022697d0ba64d0bc7b609df01bad8243653c42f50ba21"
+      },
+      "registry": {
+        "path": "derived_inputs_v1/UM_depot_registry.json",
+        "sha256": "888167fcd604d8b6d73b9b2b85e919e12bef3a9f393bf22a33ca89e6f6f408fb"
+      },
+      "role_ids": null
+    },
+    "UTP:hostel": {
+      "network_id": "UTP",
+      "scenario": "hostel",
+      "routing_mode": "legacy_undirected",
+      "graph": {
+        "path": "utp_graph.graphml",
+        "sha256": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4"
+      },
+      "hotspots": {
+        "path": "hotspot_locations.csv",
+        "sha256": "4c680cae22cfd9a50e4b7a7e3a2489f386ead5edb80679244e1fd1ba594d7f25"
+      },
+      "registry": null,
+      "role_ids": [
+        "UTP:P02",
+        "UTP:P08",
+        "UTP:P16"
+      ]
+    },
+    "UM:hostel": {
+      "network_id": "UM",
+      "scenario": "hostel",
+      "routing_mode": "directed_review",
+      "graph": {
+        "path": "graph_acquisition_v1/UM_road_graph.graphml",
+        "sha256": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80"
+      },
+      "hotspots": {
+        "path": "derived_inputs_v1/hostel_hotspot_locations.csv",
+        "sha256": "45939950e6cf647e2e0be0f9ab7935f231b461daceae0ffa6d4ffc3cbb11fbda"
+      },
+      "registry": {
+        "path": "derived_inputs_v1/UM_depot_registry.json",
+        "sha256": "888167fcd604d8b6d73b9b2b85e919e12bef3a9f393bf22a33ca89e6f6f408fb"
+      },
+      "role_ids": null
+    }
+  },
+  "legacy_registry_from_w2_ast": [
+    {
+      "parking_id": "P01",
+      "lat": 4.385419660283187,
+      "lon": 100.97480170397027
+    },
+    {
+      "parking_id": "P02",
+      "lat": 4.386626604129822,
+      "lon": 100.97494811562197
+    },
+    {
+      "parking_id": "P03",
+      "lat": 4.386745747009279,
+      "lon": 100.97210452631391
+    },
+    {
+      "parking_id": "P04",
+      "lat": 4.3869677390018165,
+      "lon": 100.97101366944887
+    },
+    {
+      "parking_id": "P05",
+      "lat": 4.38701913466872,
+      "lon": 100.96909660654157
+    },
+    {
+      "parking_id": "P06",
+      "lat": 4.388060838039719,
+      "lon": 100.96691197510117
+    },
+    {
+      "parking_id": "P07",
+      "lat": 4.387962767326511,
+      "lon": 100.96377506158386
+    },
+    {
+      "parking_id": "P08",
+      "lat": 4.385750239406761,
+      "lon": 100.96399986142039
+    },
+    {
+      "parking_id": "P09",
+      "lat": 4.383767560397038,
+      "lon": 100.96241587428328
+    },
+    {
+      "parking_id": "P10",
+      "lat": 4.379602357715967,
+      "lon": 100.96072170841705
+    },
+    {
+      "parking_id": "P11",
+      "lat": 4.380574574341162,
+      "lon": 100.96892360733796
+    },
+    {
+      "parking_id": "P12",
+      "lat": 4.383431429853988,
+      "lon": 100.96899503598554
+    },
+    {
+      "parking_id": "P13",
+      "lat": 4.383290107245586,
+      "lon": 100.9696867867982
+    },
+    {
+      "parking_id": "P14",
+      "lat": 4.38422390894735,
+      "lon": 100.96777712543035
+    },
+    {
+      "parking_id": "P15",
+      "lat": 4.383622132041206,
+      "lon": 100.96837631306931
+    },
+    {
+      "parking_id": "P16",
+      "lat": 4.383162448163241,
+      "lon": 100.96838169397353
+    },
+    {
+      "parking_id": "P17",
+      "lat": 4.383959140612495,
+      "lon": 100.96975916548959
+    },
+    {
+      "parking_id": "P18",
+      "lat": 4.384967056164759,
+      "lon": 100.96955236426712
+    },
+    {
+      "parking_id": "P19",
+      "lat": 4.384134540873872,
+      "lon": 100.97057901542145
+    },
+    {
+      "parking_id": "P20",
+      "lat": 4.384564656056687,
+      "lon": 100.96988614757065
+    },
+    {
+      "parking_id": "P21",
+      "lat": 4.385215818954718,
+      "lon": 100.97984079785604
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# W3 candidate kit — NO LAUNCH
+
+Use `/home/sara/ugv-depot-hotspot-q1/revisions/w3_charging_policy_v1`, a fresh directory. Read PROTOCOL.md. Use the frozen `/home/sara/ugv-battery-venv/bin/python -B` interpreter. Verify `sha256sum -c SHA256SUMS.txt`, then `runner.py --prepare /home/sara/ugv-depot-hotspot-q1` and `runner.py --vm-self-test`. These are preparation and unit tests only. W1 can continue running and W2 can remain prepared. No W1/W2 outcome files used during preparation. All writes in W3. If any command fails, stop and preserve evidence; do not overwrite a partial directory.
+
+Send kit, VM protocol.json/checksum, VM test receipt and full preparation/test log to independent reviewer. Only after approval of exact hash and completion of W1 and W2: `runner.py --limit 12 --approved-sha256 ...`, then `--limit 24`, integrity/storage check only, then `--limit 3048`. All stages require exact hash. `analyze.py --run` only on complete inactive campaign, with independent per-receipt integrity and policy audit. Do not invoke app files or legacy validator directly. Actual launch commands will be given separately after review and predecessor completion.
+
+W3 intentionally uses new copies of simulator and allocator; original references included for code review and parity. All four cells use the same W3 code. FIFO replay checks exclude metadata changes while comparing existing matched workloads and numeric scientific outputs. This kit does not contain new simulations, or claim that VM tests/replays have passed before they run.

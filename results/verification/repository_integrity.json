@@ -1,0 +1,445 @@
+{
+  "edition": {
+    "exclusions_registered": 9,
+    "provenance_rows_excluded": 9,
+    "excluded_paths": [
+      "archive/containers/C2_UGV_Reproducibility_Deposit_v1_REVIEW.zip",
+      "archive/packages/R22B_Novelty_Audit_v1/LITERATURE_REGISTER.csv",
+      "archive/packages/R22B_Novelty_Audit_v1/README.md",
+      "archive/packages/R22B_Novelty_Audit_v1/REVIEW_GATES.md",
+      "archive/packages/R22B_Novelty_Audit_v1/SEARCH_LOG.md",
+      "archive/packages/R25B_Final_Followup_v1/LITERATURE_CHECKS.csv",
+      "archive/packages/R25B_Final_Followup_v1/evidence/LITERATURE_REGISTER.csv",
+      "archive/packages/R25B_Final_Followup_v1/evidence/R24_verification.json",
+      "archive/packages/R25B_Final_Followup_v1/verify_tables.py"
+    ]
+  },
+  "network_input_identity": [
+    {
+      "check": "UM runtime graph (W4 profile hash)",
+      "file": "archive/R23_Publication_Assets_v1/sources/UM.graphml",
+      "expected": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80",
+      "observed": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80",
+      "match": true
+    },
+    {
+      "check": "UTP runtime graph (W2 nominal input)",
+      "file": "archive/R23_Publication_Assets_v1/sources/UTP.graphml",
+      "expected": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4",
+      "observed": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4",
+      "match": true
+    },
+    {
+      "check": "UM graph inside UGV_W4_Network_Inputs_v1.zip (W4 profile hash)",
+      "file": "archive/C2_reproducibility_v1/supporting/UGV_W4_Network_Inputs_v1.zip!/w4_network_input_staging_v1/graph_acquisition_v1/UM_road_graph.graphml",
+      "expected": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80",
+      "observed": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80",
+      "match": true
+    },
+    {
+      "check": "UM registry inside UGV_W4_Network_Inputs_v1.zip (W4 profile hash)",
+      "file": "archive/C2_reproducibility_v1/supporting/UGV_W4_Network_Inputs_v1.zip!/w4_network_input_staging_v1/derived_inputs_v1/UM_depot_registry.json",
+      "expected": "888167fcd604d8b6d73b9b2b85e919e12bef3a9f393bf22a33ca89e6f6f408fb",
+      "observed": "888167fcd604d8b6d73b9b2b85e919e12bef3a9f393bf22a33ca89e6f6f408fb",
+      "match": true
+    }
+  ],
+  "provenance_entries": 590,
+  "provenance_status_counts": {
+    "original": 570,
+    "original_container_hash_recorded": 1,
+    "original_container_members_verified": 1,
+    "restored_byte_identical": 18
+  },
+  "archive_files_on_disk": 582,
+  "unlisted_files": [],
+  "original_manifests": [
+    {
+      "manifest": "archive/C2_reproducibility_v1/SHA256SUMS.txt",
+      "entries": 203,
+      "matched": 203,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/C2_reproducibility_v1/campaigns/W1/supporting_records/SHA256SUMS.txt",
+      "entries": 11,
+      "matched": 2,
+      "matched_in_parent_folder": 9,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/C2_reproducibility_v1/campaigns/W2/supporting_records/SHA256SUMS.txt",
+      "entries": 12,
+      "matched": 2,
+      "matched_in_parent_folder": 10,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/C2_reproducibility_v1/campaigns/W3/supporting_records/SHA256SUMS.txt",
+      "entries": 15,
+      "matched": 2,
+      "matched_in_parent_folder": 13,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/R18_20_W4_Confirmatory_Candidate_v1/SHA256SUMS.txt",
+      "entries": 155,
+      "matched": 155,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/R18_20_W4_Confirmatory_Candidate_v1/SHA256SUMS_R18_18.txt",
+      "entries": 129,
+      "matched": 128,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [
+        {
+          "file": "./README.md",
+          "reason": "Inconsistency inside the original deposit: the R18.18 manifest records an earlier README.md, which R18.20 replaced. The current README.md matches SHA256SUMS.txt and SHA256SUMS_R18_19.txt."
+        }
+      ],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/R18_20_W4_Confirmatory_Candidate_v1/SHA256SUMS_R18_19.txt",
+      "entries": 142,
+      "matched": 142,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/R18_20_W4_Confirmatory_Candidate_v1/preflight/SHA256SUMS.txt",
+      "entries": 48,
+      "matched": 48,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/R18_20_W4_Confirmatory_Candidate_v1/technical/R18_9_isolated_integration_v1/SHA256SUMS.txt",
+      "entries": 43,
+      "matched": 43,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/R18_20_W4_Confirmatory_Candidate_v1/technical/R18_9_isolated_integration_v1/baseline/SHA256SUMS.txt",
+      "entries": 36,
+      "matched": 36,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/R18_20_W4_Confirmatory_Candidate_v1/technical/SHA256SUMS.txt",
+      "entries": 67,
+      "matched": 67,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/R23_Publication_Assets_v1/SHA256SUMS.txt",
+      "entries": 71,
+      "matched": 67,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [
+        "FIGURE_CAPTIONS.md",
+        "MANUSCRIPT_TABLES.md",
+        "sources/METHODS_DRAFT.md",
+        "sources/RESULTS_INSERTIONS.md"
+      ],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/handover/SHA256SUMS.txt",
+      "entries": 432,
+      "matched": 0,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 420,
+      "package_container_hash_recorded": [
+        "original_packages/R18_21_W4_Results_Audit_v1_REVIEW.zip",
+        "original_packages/R19_Cross_Network_Results_v1_REVIEW.zip",
+        "original_packages/R21_Provenance_Review_v1_REVIEW.zip",
+        "original_packages/R22B_Novelty_Audit_v1_REVIEW.zip",
+        "original_packages/R22C_Methodology_Corrections_v1_FIX2_REVIEW.zip",
+        "original_packages/R22D_Comparative_Evidence_v1_REVIEW.zip",
+        "original_packages/R25B_Final_Followup_v1_REVIEW.zip"
+      ],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [
+        "original_packages/R25_independent_review.md",
+        "selected_original_files/R23_Publication_Assets_v1/FIGURE_CAPTIONS.md",
+        "selected_original_files/R23_Publication_Assets_v1/MANUSCRIPT_TABLES.md",
+        "selected_original_files/R23_Publication_Assets_v1/sources/METHODS_DRAFT.md",
+        "selected_original_files/R23_Publication_Assets_v1/sources/RESULTS_INSERTIONS.md"
+      ],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/handover/recovery_20261208/SHA256SUMS.txt",
+      "entries": 8,
+      "matched": 0,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 7,
+      "package_container_hash_recorded": [
+        "R22_UM_Regime_Audit_v1_REVIEW.zip"
+      ],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/handover/recovery_20261208b/SHA256SUMS.txt",
+      "entries": 7,
+      "matched": 0,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 7,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/packages/R18_21_W4_Results_Audit_v1/SHA256SUMS.txt",
+      "entries": 8,
+      "matched": 8,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/packages/R19_Cross_Network_Results_v1/SHA256SUMS.txt",
+      "entries": 23,
+      "matched": 23,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/packages/R21_Provenance_Review_v1/SHA256SUMS.txt",
+      "entries": 6,
+      "matched": 6,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/packages/R22B_Novelty_Audit_v1/SHA256SUMS.txt",
+      "entries": 12,
+      "matched": 5,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [
+        "RELATED_WORK_DRAFT.md",
+        "evidence/Claude_R22_scientific_review.md",
+        "evidence/R22A_UM_Regime_Reconciliation_v1_MANUSCRIPT_NOTES.md"
+      ],
+      "absent_omitted": [],
+      "absent_undocumented": [],
+      "absent_excluded_from_edition": [
+        "LITERATURE_REGISTER.csv",
+        "README.md",
+        "REVIEW_GATES.md",
+        "SEARCH_LOG.md"
+      ]
+    },
+    {
+      "manifest": "archive/packages/R22C_Methodology_Corrections_v1_FIX2/SHA256SUMS.txt",
+      "entries": 26,
+      "matched": 20,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [
+        "ISSUE_REGISTER.md",
+        "METHODS_DRAFT.md",
+        "RESULTS_INSERTIONS.md",
+        "evidence/R22_update_review.md",
+        "supplement/C4_revised.md",
+        "supplement/M5_revised.md"
+      ],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/packages/R22D_Comparative_Evidence_v1/SHA256SUMS.txt",
+      "entries": 23,
+      "matched": 20,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [
+        "manuscript/ISSUE_REGISTER.md",
+        "manuscript/METHODS_DRAFT.md",
+        "manuscript/RESULTS_INSERTIONS.md"
+      ],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/packages/R22_UM_Regime_Audit_v1/SHA256SUMS.txt",
+      "entries": 15,
+      "matched": 14,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [
+        "./REVIEW_DECISIONS.md"
+      ],
+      "absent_omitted": [],
+      "absent_undocumented": []
+    },
+    {
+      "manifest": "archive/packages/R25B_Final_Followup_v1/SHA256SUMS.txt",
+      "entries": 56,
+      "matched": 34,
+      "matched_in_parent_folder": 0,
+      "matched_in_repository_location": 0,
+      "package_container_hash_recorded": [],
+      "known_exceptions": [],
+      "mismatched": [],
+      "absent_excluded": [
+        "AUTHOR_ACTIONS.md",
+        "FINAL_FOLLOWUP.md",
+        "FULL_REVIEW_CROSSWALK.md",
+        "README.md",
+        "REVIEW_NOTES.md",
+        "REVISION_REGISTER.md",
+        "SCIENTIFIC_CLOSURE.md",
+        "evidence/FIGURE_CAPTIONS.md",
+        "evidence/ISSUE_REGISTER.md",
+        "evidence/METHODS_DRAFT.md",
+        "evidence/R25_independent_review.md",
+        "evidence/R25_internal_review.md",
+        "evidence/R25_revision_insertions.md",
+        "evidence/RESULTS_INSERTIONS.md",
+        "manuscript.pdf",
+        "manuscript.tex",
+        "supplement.pdf",
+        "supplement.tex"
+      ],
+      "absent_omitted": [],
+      "absent_undocumented": [],
+      "absent_excluded_from_edition": [
+        "LITERATURE_CHECKS.csv",
+        "evidence/LITERATURE_REGISTER.csv",
+        "evidence/R24_verification.json",
+        "verify_tables.py"
+      ]
+    }
+  ],
+  "manifest_totals": {
+    "entries": 1548,
+    "matched": 1491,
+    "package_containers_extracted": 8,
+    "known_exceptions": 1,
+    "absent_excluded": 40,
+    "absent_excluded_from_edition": 8,
+    "absent_omitted": 0,
+    "absent_undocumented": 0,
+    "mismatched": 0
+  },
+  "failures": [],
+  "passed": true,
+  "note": "Files that an original manifest lists but that are absent here were excluded on purpose (manuscript material) or were never handed over. They are listed, not verified."
+}

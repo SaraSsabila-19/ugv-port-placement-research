@@ -1,0 +1,153 @@
+{
+  "status": "R22C_UTP_EXPORT_PASS",
+  "new_simulations": 0,
+  "receipt_hashes_verified": 3084,
+  "raw_payload_hashes_verified": 12288,
+  "graph": {
+    "archived_nodes": 474,
+    "archived_directed_edges": 1237,
+    "runtime_undirected_edges": 718,
+    "directed_length_m": 80153.01792743654,
+    "no_reverse_edges": 168,
+    "no_reverse_length_m": 8955.332705888852,
+    "depot_nodes": {
+      "P02": 6182889058,
+      "P08": 6182889469,
+      "P16": 6273985132
+    },
+    "osmnx": "2.1.1",
+    "networkx": "3.7"
+  },
+  "cohorts": [
+    {
+      "arrival_cohort": "0-10min",
+      "requests": 156816,
+      "unserved": 0,
+      "unserved_rate": 0.0,
+      "unserved_per_run": 0.0
+    },
+    {
+      "arrival_cohort": "10-20min",
+      "requests": 151248,
+      "unserved": 10447,
+      "unserved_rate": 0.06907198772876336,
+      "unserved_per_run": 3.4007161458333335
+    },
+    {
+      "arrival_cohort": "20-30min",
+      "requests": 152736,
+      "unserved": 69120,
+      "unserved_rate": 0.4525455688246386,
+      "unserved_per_run": 22.5
+    }
+  ],
+  "coverage": [
+    {
+      "scenario": "nominal",
+      "role": "P02",
+      "positive_nodes": 73,
+      "covered_nodes": 73,
+      "reference_weight_share": 1.0,
+      "max_pickup_s": 402.0148032023384,
+      "actual_request_instances": 153600,
+      "actual_covered_instances": 153600,
+      "actual_coverage_share": 1.0
+    },
+    {
+      "scenario": "nominal",
+      "role": "P08",
+      "positive_nodes": 73,
+      "covered_nodes": 73,
+      "reference_weight_share": 1.0,
+      "max_pickup_s": 379.3652604486204,
+      "actual_request_instances": 153600,
+      "actual_covered_instances": 153600,
+      "actual_coverage_share": 1.0
+    },
+    {
+      "scenario": "nominal",
+      "role": "P16",
+      "positive_nodes": 73,
+      "covered_nodes": 73,
+      "reference_weight_share": 1.0,
+      "max_pickup_s": 292.37505089862475,
+      "actual_request_instances": 153600,
+      "actual_covered_instances": 153600,
+      "actual_coverage_share": 1.0
+    },
+    {
+      "scenario": "academic",
+      "role": "P02",
+      "positive_nodes": 73,
+      "covered_nodes": 73,
+      "reference_weight_share": 1.0,
+      "max_pickup_s": 402.0148032023384,
+      "actual_request_instances": 153600,
+      "actual_covered_instances": 153600,
+      "actual_coverage_share": 1.0
+    },
+    {
+      "scenario": "academic",
+      "role": "P08",
+      "positive_nodes": 73,
+      "covered_nodes": 73,
+      "reference_weight_share": 1.0,
+      "max_pickup_s": 379.3652604486204,
+      "actual_request_instances": 153600,
+      "actual_covered_instances": 153600,
+      "actual_coverage_share": 1.0
+    },
+    {
+      "scenario": "academic",
+      "role": "P16",
+      "positive_nodes": 73,
+      "covered_nodes": 73,
+      "reference_weight_share": 1.0,
+      "max_pickup_s": 292.37505089862475,
+      "actual_request_instances": 153600,
+      "actual_covered_instances": 153600,
+      "actual_coverage_share": 1.0
+    },
+    {
+      "scenario": "hostel",
+      "role": "P02",
+      "positive_nodes": 73,
+      "covered_nodes": 73,
+      "reference_weight_share": 1.0,
+      "max_pickup_s": 402.0148032023384,
+      "actual_request_instances": 153600,
+      "actual_covered_instances": 153600,
+      "actual_coverage_share": 1.0
+    },
+    {
+      "scenario": "hostel",
+      "role": "P08",
+      "positive_nodes": 73,
+      "covered_nodes": 73,
+      "reference_weight_share": 1.0,
+      "max_pickup_s": 379.3652604486204,
+      "actual_request_instances": 153600,
+      "actual_covered_instances": 153600,
+      "actual_coverage_share": 1.0
+    },
+    {
+      "scenario": "hostel",
+      "role": "P16",
+      "positive_nodes": 73,
+      "covered_nodes": 73,
+      "reference_weight_share": 1.0,
+      "max_pickup_s": 292.37505089862475,
+      "actual_request_instances": 153600,
+      "actual_covered_instances": 153600,
+      "actual_coverage_share": 1.0
+    }
+  ],
+  "output_hashes": {
+    "utp_arrival_cohorts.csv": "635c34e062a319dcf3c34f5e81c177d2c33eb9962357f80d72ba21a5e5c4b330",
+    "utp_depot_coverage.csv": "9d8afd001967513fa21d2c45edf623601e45f45f29932c3ceae9bf45330aa6dc",
+    "utp_job_cohorts.csv": "95f60c455805d20e932f5bf82b415e7655bfa55a6b749f403cef85e5bcc7b7f8",
+    "utp_job_depot_access.csv": "090a173e4887d7e78b0aef71a59be923e5cc000bf8732642b41da51a53bee29d",
+    "utp_static_access.csv": "37a1e5b383255b94694bc23384616af38c135113de0b6cd0281d19601240adfc"
+  },
+  "scope": "exploratory existing W2 archives; four selected raw files per fresh job, not full archive rehash"
+}

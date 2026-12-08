@@ -1,0 +1,872 @@
+{
+  "failure_reasons": {
+    "pickup_deadline_exceeded": 228640
+  },
+  "new_simulations": 0,
+  "output_hashes": {
+    "failure_reasons.csv": "80ed5107dbb18e5f631f5e51fbc28e465a8cead485aa460fa603ec1bc2c0aac7",
+    "job_home_roles.csv": "66f50c79761bf7f3b5aa9b193e8212492c13d501d7d53d63d44350376a624aff",
+    "job_regime.csv": "b414496f82db25532e202017b5acbceaa207accf7cf11ca2dc3f0d05a9d1a89f",
+    "static_depot_access.csv": "e7ec343978b408ffef3e7377cb1c1955f2e77b75a7605a185ef31ed6528deb94"
+  },
+  "overall": {
+    "duration_median_s": 2570.1,
+    "duration_p05_p95_s": [
+      2309.295,
+      2802.0
+    ],
+    "jobs": 3072,
+    "means": {
+      "charging_vehicle_s": 5646.46464843742,
+      "completed": 75.57291666666667,
+      "completed_per_fleet_hour": 106.4110510628164,
+      "completed_per_vehicle": 6.297743055555555,
+      "completed_per_vehicle_hour": 8.867587588568032,
+      "driving_vehicle_s": 20335.370119167157,
+      "duration_s": 2563.76279296875,
+      "shutdown_share_vehicle_time": 0.029948630131955745,
+      "shutdown_vehicle_s": 939.048113392962,
+      "unserved": 74.42708333333333,
+      "zero_service_vehicles": 0
+    },
+    "ranges": {
+      "charging_vehicle_s": [
+        2999.100000000048,
+        10671.5999999994
+      ],
+      "completed": [
+        60,
+        92
+      ],
+      "completed_per_fleet_hour": [
+        83.01805210247541,
+        138.270326255826
+      ],
+      "completed_per_vehicle": [
+        5.0,
+        7.666666666666667
+      ],
+      "completed_per_vehicle_hour": [
+        6.918171008539617,
+        11.522527187985501
+      ],
+      "driving_vehicle_s": [
+        18513.91121998937,
+        22737.34129211016
+      ],
+      "duration_s": [
+        2232.0,
+        3160.8
+      ],
+      "shutdown_share_vehicle_time": [
+        0.0,
+        0.11579667350013877
+      ],
+      "shutdown_vehicle_s": [
+        0.0,
+        3743.057992887885
+      ],
+      "unserved": [
+        58,
+        90
+      ],
+      "zero_service_vehicles": [
+        0,
+        0
+      ]
+    },
+    "sum_counts": {
+      "arrival_0_10min_requests": 153936,
+      "arrival_0_10min_unserved": 8229,
+      "arrival_10_20min_requests": 155256,
+      "arrival_10_20min_unserved": 95781,
+      "arrival_20_30min_requests": 151608,
+      "arrival_20_30min_unserved": 124630,
+      "completed": 232160,
+      "direct_feasible": 460800,
+      "direct_feasible_unserved": 228640,
+      "direct_infeasible": 0,
+      "direct_infeasible_unserved": 0,
+      "expired_after_assignment": 0,
+      "expired_while_waiting": 228640,
+      "other_uncompleted": 0,
+      "unserved": 228640
+    }
+  },
+  "pilot_included": false,
+  "raw_payload_hashes_verified": 110592,
+  "receipt_hashes_verified": 3072,
+  "scope": "exploratory descriptive, existing confirmatory archives only",
+  "shutdown_balancing_vehicle_s_per_run": {
+    "equal": 40.93451938522594,
+    "unequal": 79.27903470989429
+  },
+  "static_deadline_summary_reconciled_jobs": 3072,
+  "static_pickup_pairs": 537,
+  "static_reference_only": true,
+  "status": "R22_UM_REGIME_AUDIT_PASS",
+  "strata": {
+    "algorithm": {
+      "greedy": {
+        "duration_median_s": 2551.8,
+        "duration_p05_p95_s": [
+          2286.9,
+          2783.775
+        ],
+        "jobs": 1536,
+        "means": {
+          "charging_vehicle_s": 5529.609179687425,
+          "completed": 75.80598958333333,
+          "completed_per_fleet_hour": 107.41805524513816,
+          "completed_per_vehicle": 6.317165798611111,
+          "completed_per_vehicle_hour": 8.951504603761514,
+          "driving_vehicle_s": 20283.601937664513,
+          "duration_s": 2547.7712890625,
+          "shutdown_share_vehicle_time": 0.029029684392519326,
+          "shutdown_vehicle_s": 906.2944306497392,
+          "unserved": 74.19401041666667,
+          "zero_service_vehicles": 0
+        },
+        "ranges": {
+          "charging_vehicle_s": [
+            2999.100000000048,
+            10053.299999999364
+          ],
+          "completed": [
+            60,
+            92
+          ],
+          "completed_per_fleet_hour": [
+            83.01805210247541,
+            136.1450240473548
+          ],
+          "completed_per_vehicle": [
+            5.0,
+            7.666666666666667
+          ],
+          "completed_per_vehicle_hour": [
+            6.918171008539617,
+            11.3454186706129
+          ],
+          "driving_vehicle_s": [
+            18745.52475832053,
+            22023.55640023896
+          ],
+          "duration_s": [
+            2232.0,
+            3160.8
+          ],
+          "shutdown_share_vehicle_time": [
+            0.0,
+            0.11070054598800311
+          ],
+          "shutdown_vehicle_s": [
+            0.0,
+            3603.317117794098
+          ],
+          "unserved": [
+            58,
+            90
+          ],
+          "zero_service_vehicles": [
+            0,
+            0
+          ]
+        },
+        "sum_counts": {
+          "arrival_0_10min_requests": 76968,
+          "arrival_0_10min_unserved": 4053,
+          "arrival_10_20min_requests": 77628,
+          "arrival_10_20min_unserved": 47318,
+          "arrival_20_30min_requests": 75804,
+          "arrival_20_30min_unserved": 62591,
+          "completed": 116438,
+          "direct_feasible": 230400,
+          "direct_feasible_unserved": 113962,
+          "direct_infeasible": 0,
+          "direct_infeasible_unserved": 0,
+          "expired_after_assignment": 0,
+          "expired_while_waiting": 113962,
+          "other_uncompleted": 0,
+          "unserved": 113962
+        }
+      },
+      "hungarian": {
+        "duration_median_s": 2584.2,
+        "duration_p05_p95_s": [
+          2322.75,
+          2816.1
+        ],
+        "jobs": 1536,
+        "means": {
+          "charging_vehicle_s": 5763.320117187414,
+          "completed": 75.33984375,
+          "completed_per_fleet_hour": 105.40404688049462,
+          "completed_per_vehicle": 6.2783203125,
+          "completed_per_vehicle_hour": 8.783670573374552,
+          "driving_vehicle_s": 20387.138300669805,
+          "duration_s": 2579.754296875,
+          "shutdown_share_vehicle_time": 0.03086757587139216,
+          "shutdown_vehicle_s": 971.8017961361849,
+          "unserved": 74.66015625,
+          "zero_service_vehicles": 0
+        },
+        "ranges": {
+          "charging_vehicle_s": [
+            3123.9000000000574,
+            10671.5999999994
+          ],
+          "completed": [
+            61,
+            91
+          ],
+          "completed_per_fleet_hour": [
+            83.50822931624876,
+            138.270326255826
+          ],
+          "completed_per_vehicle": [
+            5.083333333333333,
+            7.583333333333333
+          ],
+          "completed_per_vehicle_hour": [
+            6.959019109687397,
+            11.522527187985501
+          ],
+          "driving_vehicle_s": [
+            18513.91121998937,
+            22737.34129211016
+          ],
+          "duration_s": [
+            2232.0,
+            3135.9
+          ],
+          "shutdown_share_vehicle_time": [
+            0.0,
+            0.11579667350013877
+          ],
+          "shutdown_vehicle_s": [
+            0.0,
+            3743.057992887885
+          ],
+          "unserved": [
+            59,
+            89
+          ],
+          "zero_service_vehicles": [
+            0,
+            0
+          ]
+        },
+        "sum_counts": {
+          "arrival_0_10min_requests": 76968,
+          "arrival_0_10min_unserved": 4176,
+          "arrival_10_20min_requests": 77628,
+          "arrival_10_20min_unserved": 48463,
+          "arrival_20_30min_requests": 75804,
+          "arrival_20_30min_unserved": 62039,
+          "completed": 115722,
+          "direct_feasible": 230400,
+          "direct_feasible_unserved": 114678,
+          "direct_infeasible": 0,
+          "direct_infeasible_unserved": 0,
+          "expired_after_assignment": 0,
+          "expired_while_waiting": 114678,
+          "other_uncompleted": 0,
+          "unserved": 114678
+        }
+      }
+    },
+    "cell": {
+      "A": {
+        "duration_median_s": 2541.45,
+        "duration_p05_p95_s": [
+          2289.405,
+          2777.835
+        ],
+        "jobs": 768,
+        "means": {
+          "charging_vehicle_s": 5375.625390624937,
+          "completed": 74.82682291666667,
+          "completed_per_fleet_hour": 106.30067233652454,
+          "completed_per_vehicle": 6.235568576388889,
+          "completed_per_vehicle_hour": 8.858389361377045,
+          "driving_vehicle_s": 20186.782128687173,
+          "duration_s": 2541.028515625,
+          "shutdown_share_vehicle_time": 0.02944773373901766,
+          "shutdown_vehicle_s": 916.2851661392408,
+          "unserved": 75.17317708333333,
+          "zero_service_vehicles": 0
+        },
+        "ranges": {
+          "charging_vehicle_s": [
+            3078.600000000048,
+            8937.599999999571
+          ],
+          "completed": [
+            61,
+            89
+          ],
+          "completed_per_fleet_hour": [
+            83.50822931624876,
+            134.6204017740673
+          ],
+          "completed_per_vehicle": [
+            5.083333333333333,
+            7.416666666666667
+          ],
+          "completed_per_vehicle_hour": [
+            6.959019109687397,
+            11.218366814505607
+          ],
+          "driving_vehicle_s": [
+            18513.91121998937,
+            22023.55640023896
+          ],
+          "duration_s": [
+            2232.0,
+            2980.5
+          ],
+          "shutdown_share_vehicle_time": [
+            0.0,
+            0.10039799400288879
+          ],
+          "shutdown_vehicle_s": [
+            0.0,
+            3184.004805450972
+          ],
+          "unserved": [
+            61,
+            89
+          ],
+          "zero_service_vehicles": [
+            0,
+            0
+          ]
+        },
+        "sum_counts": {
+          "arrival_0_10min_requests": 38484,
+          "arrival_0_10min_unserved": 2302,
+          "arrival_10_20min_requests": 38814,
+          "arrival_10_20min_unserved": 24082,
+          "arrival_20_30min_requests": 37902,
+          "arrival_20_30min_unserved": 31349,
+          "completed": 57467,
+          "direct_feasible": 115200,
+          "direct_feasible_unserved": 57733,
+          "direct_infeasible": 0,
+          "direct_infeasible_unserved": 0,
+          "expired_after_assignment": 0,
+          "expired_while_waiting": 57733,
+          "other_uncompleted": 0,
+          "unserved": 57733
+        }
+      },
+      "A_balanced": {
+        "duration_median_s": 2581.2,
+        "duration_p05_p95_s": [
+          2315.055,
+          2817.48
+        ],
+        "jobs": 768,
+        "means": {
+          "charging_vehicle_s": 5805.03828124991,
+          "completed": 75.69921875,
+          "completed_per_fleet_hour": 106.03107179980377,
+          "completed_per_vehicle": 6.308268229166667,
+          "completed_per_vehicle_hour": 8.835922649983647,
+          "driving_vehicle_s": 20454.505566279815,
+          "duration_s": 2577.144921875,
+          "shutdown_share_vehicle_time": 0.03039000646218999,
+          "shutdown_vehicle_s": 957.2196855244667,
+          "unserved": 74.30078125,
+          "zero_service_vehicles": 0
+        },
+        "ranges": {
+          "charging_vehicle_s": [
+            2999.100000000048,
+            10053.299999999364
+          ],
+          "completed": [
+            60,
+            92
+          ],
+          "completed_per_fleet_hour": [
+            83.05911721320776,
+            138.270326255826
+          ],
+          "completed_per_vehicle": [
+            5.0,
+            7.666666666666667
+          ],
+          "completed_per_vehicle_hour": [
+            6.921593101100647,
+            11.522527187985501
+          ],
+          "driving_vehicle_s": [
+            18751.696353531315,
+            22330.70445477227
+          ],
+          "duration_s": [
+            2232.0,
+            3160.8
+          ],
+          "shutdown_share_vehicle_time": [
+            0.0,
+            0.11579667350013877
+          ],
+          "shutdown_vehicle_s": [
+            0.0,
+            3743.057992887885
+          ],
+          "unserved": [
+            58,
+            90
+          ],
+          "zero_service_vehicles": [
+            0,
+            0
+          ]
+        },
+        "sum_counts": {
+          "arrival_0_10min_requests": 38484,
+          "arrival_0_10min_unserved": 2275,
+          "arrival_10_20min_requests": 38814,
+          "arrival_10_20min_unserved": 23708,
+          "arrival_20_30min_requests": 37902,
+          "arrival_20_30min_unserved": 31080,
+          "completed": 58137,
+          "direct_feasible": 115200,
+          "direct_feasible_unserved": 57063,
+          "direct_infeasible": 0,
+          "direct_infeasible_unserved": 0,
+          "expired_after_assignment": 0,
+          "expired_while_waiting": 57063,
+          "other_uncompleted": 0,
+          "unserved": 57063
+        }
+      },
+      "A_balanced_unequal_fleet": {
+        "duration_median_s": 2584.8,
+        "duration_p05_p95_s": [
+          2317.62,
+          2802.3
+        ],
+        "jobs": 768,
+        "means": {
+          "charging_vehicle_s": 5706.949218749911,
+          "completed": 75.55078125,
+          "completed_per_fleet_hour": 105.94122998769794,
+          "completed_per_vehicle": 6.2958984375,
+          "completed_per_vehicle_hour": 8.82843583230816,
+          "driving_vehicle_s": 20305.815433518143,
+          "duration_s": 2574.54453125,
+          "shutdown_share_vehicle_time": 0.031188978261902096,
+          "shutdown_vehicle_s": 980.9833183090175,
+          "unserved": 74.44921875,
+          "zero_service_vehicles": 0
+        },
+        "ranges": {
+          "charging_vehicle_s": [
+            3123.9000000000574,
+            10671.5999999994
+          ],
+          "completed": [
+            62,
+            91
+          ],
+          "completed_per_fleet_hour": [
+            83.01805210247541,
+            126.01214574898786
+          ],
+          "completed_per_vehicle": [
+            5.166666666666667,
+            7.583333333333333
+          ],
+          "completed_per_vehicle_hour": [
+            6.918171008539617,
+            10.50101214574899
+          ],
+          "driving_vehicle_s": [
+            18774.81012246177,
+            21858.248377174943
+          ],
+          "duration_s": [
+            2244.6,
+            3101.7
+          ],
+          "shutdown_share_vehicle_time": [
+            0.0,
+            0.1012798437564701
+          ],
+          "shutdown_vehicle_s": [
+            0.0,
+            3568.412991040462
+          ],
+          "unserved": [
+            59,
+            88
+          ],
+          "zero_service_vehicles": [
+            0,
+            0
+          ]
+        },
+        "sum_counts": {
+          "arrival_0_10min_requests": 38484,
+          "arrival_0_10min_unserved": 1843,
+          "arrival_10_20min_requests": 38814,
+          "arrival_10_20min_unserved": 24175,
+          "arrival_20_30min_requests": 37902,
+          "arrival_20_30min_unserved": 31159,
+          "completed": 58023,
+          "direct_feasible": 115200,
+          "direct_feasible_unserved": 57177,
+          "direct_infeasible": 0,
+          "direct_infeasible_unserved": 0,
+          "expired_after_assignment": 0,
+          "expired_while_waiting": 57177,
+          "other_uncompleted": 0,
+          "unserved": 57177
+        }
+      },
+      "A_proportional": {
+        "duration_median_s": 2567.85,
+        "duration_p05_p95_s": [
+          2317.62,
+          2810.85
+        ],
+        "jobs": 768,
+        "means": {
+          "charging_vehicle_s": 5698.245703124922,
+          "completed": 76.21484375,
+          "completed_per_fleet_hour": 107.37123012723933,
+          "completed_per_vehicle": 6.351236979166667,
+          "completed_per_vehicle_hour": 8.947602510603279,
+          "driving_vehicle_s": 20394.377348183505,
+          "duration_s": 2562.333203125,
+          "shutdown_share_vehicle_time": 0.028767802064713233,
+          "shutdown_vehicle_s": 901.7042835991232,
+          "unserved": 73.78515625,
+          "zero_service_vehicles": 0
+        },
+        "ranges": {
+          "charging_vehicle_s": [
+            3441.6000000000527,
+            9295.499999999589
+          ],
+          "completed": [
+            63,
+            92
+          ],
+          "completed_per_fleet_hour": [
+            85.32643826761475,
+            130.45146438163448
+          ],
+          "completed_per_vehicle": [
+            5.25,
+            7.666666666666667
+          ],
+          "completed_per_vehicle_hour": [
+            7.110536522301229,
+            10.870955365136208
+          ],
+          "driving_vehicle_s": [
+            18931.898489909578,
+            22737.34129211016
+          ],
+          "duration_s": [
+            2232.0,
+            3006.3
+          ],
+          "shutdown_share_vehicle_time": [
+            0.0,
+            0.08918018115171804
+          ],
+          "shutdown_vehicle_s": [
+            0.0,
+            3064.3712157141385
+          ],
+          "unserved": [
+            58,
+            87
+          ],
+          "zero_service_vehicles": [
+            0,
+            0
+          ]
+        },
+        "sum_counts": {
+          "arrival_0_10min_requests": 38484,
+          "arrival_0_10min_unserved": 1809,
+          "arrival_10_20min_requests": 38814,
+          "arrival_10_20min_unserved": 23816,
+          "arrival_20_30min_requests": 37902,
+          "arrival_20_30min_unserved": 31042,
+          "completed": 58533,
+          "direct_feasible": 115200,
+          "direct_feasible_unserved": 56667,
+          "direct_infeasible": 0,
+          "direct_infeasible_unserved": 0,
+          "expired_after_assignment": 0,
+          "expired_while_waiting": 56667,
+          "other_uncompleted": 0,
+          "unserved": 56667
+        }
+      }
+    },
+    "scenario": {
+      "academic": {
+        "duration_median_s": 2572.95,
+        "duration_p05_p95_s": [
+          2307.135,
+          2825.565
+        ],
+        "jobs": 1024,
+        "means": {
+          "charging_vehicle_s": 5686.358789062416,
+          "completed": 75.875,
+          "completed_per_fleet_hour": 106.79083266429582,
+          "completed_per_vehicle": 6.322916666666667,
+          "completed_per_vehicle_hour": 8.899236055357985,
+          "driving_vehicle_s": 20321.330640838118,
+          "duration_s": 2565.50537109375,
+          "shutdown_share_vehicle_time": 0.02993291755824879,
+          "shutdown_vehicle_s": 941.0055242756872,
+          "unserved": 74.125,
+          "zero_service_vehicles": 0
+        },
+        "ranges": {
+          "charging_vehicle_s": [
+            3361.5000000000605,
+            10111.499999999434
+          ],
+          "completed": [
+            64,
+            91
+          ],
+          "completed_per_fleet_hour": [
+            83.84607362602983,
+            129.2821692289069
+          ],
+          "completed_per_vehicle": [
+            5.333333333333333,
+            7.583333333333333
+          ],
+          "completed_per_vehicle_hour": [
+            6.987172802169153,
+            10.773514102408908
+          ],
+          "driving_vehicle_s": [
+            18774.81012246177,
+            22023.55640023896
+          ],
+          "duration_s": [
+            2247.9,
+            3160.8
+          ],
+          "shutdown_share_vehicle_time": [
+            0.0,
+            0.11579667350013877
+          ],
+          "shutdown_vehicle_s": [
+            0.0,
+            3743.057992887885
+          ],
+          "unserved": [
+            59,
+            86
+          ],
+          "zero_service_vehicles": [
+            0,
+            0
+          ]
+        },
+        "sum_counts": {
+          "arrival_0_10min_requests": 51312,
+          "arrival_0_10min_unserved": 2875,
+          "arrival_10_20min_requests": 51752,
+          "arrival_10_20min_unserved": 31658,
+          "arrival_20_30min_requests": 50536,
+          "arrival_20_30min_unserved": 41371,
+          "completed": 77696,
+          "direct_feasible": 153600,
+          "direct_feasible_unserved": 75904,
+          "direct_infeasible": 0,
+          "direct_infeasible_unserved": 0,
+          "expired_after_assignment": 0,
+          "expired_while_waiting": 75904,
+          "other_uncompleted": 0,
+          "unserved": 75904
+        }
+      },
+      "hostel": {
+        "duration_median_s": 2562.0,
+        "duration_p05_p95_s": [
+          2287.8900000000003,
+          2798.28
+        ],
+        "jobs": 1024,
+        "means": {
+          "charging_vehicle_s": 5577.813574218675,
+          "completed": 75.08203125,
+          "completed_per_fleet_hour": 105.9570886461742,
+          "completed_per_vehicle": 6.2568359375,
+          "completed_per_vehicle_hour": 8.829757387181184,
+          "driving_vehicle_s": 20355.33378925826,
+          "duration_s": 2558.22392578125,
+          "shutdown_share_vehicle_time": 0.029603149661990274,
+          "shutdown_vehicle_s": 924.7117752127309,
+          "unserved": 74.91796875,
+          "zero_service_vehicles": 0
+        },
+        "ranges": {
+          "charging_vehicle_s": [
+            2999.100000000048,
+            10671.5999999994
+          ],
+          "completed": [
+            60,
+            88
+          ],
+          "completed_per_fleet_hour": [
+            83.50822931624876,
+            131.73346949195815
+          ],
+          "completed_per_vehicle": [
+            5.0,
+            7.333333333333333
+          ],
+          "completed_per_vehicle_hour": [
+            6.959019109687397,
+            10.977789124329846
+          ],
+          "driving_vehicle_s": [
+            18745.52475832053,
+            22330.70445477227
+          ],
+          "duration_s": [
+            2232.0,
+            3101.7
+          ],
+          "shutdown_share_vehicle_time": [
+            0.0,
+            0.1012798437564701
+          ],
+          "shutdown_vehicle_s": [
+            0.0,
+            3568.412991040462
+          ],
+          "unserved": [
+            62,
+            90
+          ],
+          "zero_service_vehicles": [
+            0,
+            0
+          ]
+        },
+        "sum_counts": {
+          "arrival_0_10min_requests": 51312,
+          "arrival_0_10min_unserved": 2601,
+          "arrival_10_20min_requests": 51752,
+          "arrival_10_20min_unserved": 32466,
+          "arrival_20_30min_requests": 50536,
+          "arrival_20_30min_unserved": 41649,
+          "completed": 76884,
+          "direct_feasible": 153600,
+          "direct_feasible_unserved": 76716,
+          "direct_infeasible": 0,
+          "direct_infeasible_unserved": 0,
+          "expired_after_assignment": 0,
+          "expired_while_waiting": 76716,
+          "other_uncompleted": 0,
+          "unserved": 76716
+        }
+      },
+      "nominal": {
+        "duration_median_s": 2574.9,
+        "duration_p05_p95_s": [
+          2322.69,
+          2796.63
+        ],
+        "jobs": 1024,
+        "means": {
+          "charging_vehicle_s": 5675.221582031169,
+          "completed": 75.76171875,
+          "completed_per_fleet_hour": 106.48523187797916,
+          "completed_per_vehicle": 6.3134765625,
+          "completed_per_vehicle_hour": 8.87376932316493,
+          "driving_vehicle_s": 20329.4459274051,
+          "duration_s": 2567.55908203125,
+          "shutdown_share_vehicle_time": 0.030309823175628168,
+          "shutdown_vehicle_s": 951.427040690468,
+          "unserved": 74.23828125,
+          "zero_service_vehicles": 0
+        },
+        "ranges": {
+          "charging_vehicle_s": [
+            3168.600000000038,
+            9109.799999999612
+          ],
+          "completed": [
+            61,
+            92
+          ],
+          "completed_per_fleet_hour": [
+            83.01805210247541,
+            138.270326255826
+          ],
+          "completed_per_vehicle": [
+            5.083333333333333,
+            7.666666666666667
+          ],
+          "completed_per_vehicle_hour": [
+            6.918171008539617,
+            11.522527187985501
+          ],
+          "driving_vehicle_s": [
+            18513.91121998937,
+            22737.34129211016
+          ],
+          "duration_s": [
+            2232.0,
+            2980.5
+          ],
+          "shutdown_share_vehicle_time": [
+            0.0,
+            0.10660575371279922
+          ],
+          "shutdown_vehicle_s": [
+            0.0,
+            3603.317117794098
+          ],
+          "unserved": [
+            58,
+            89
+          ],
+          "zero_service_vehicles": [
+            0,
+            0
+          ]
+        },
+        "sum_counts": {
+          "arrival_0_10min_requests": 51312,
+          "arrival_0_10min_unserved": 2753,
+          "arrival_10_20min_requests": 51752,
+          "arrival_10_20min_unserved": 31657,
+          "arrival_20_30min_requests": 50536,
+          "arrival_20_30min_unserved": 41610,
+          "completed": 77580,
+          "direct_feasible": 153600,
+          "direct_feasible_unserved": 76020,
+          "direct_infeasible": 0,
+          "direct_infeasible_unserved": 0,
+          "expired_after_assignment": 0,
+          "expired_while_waiting": 76020,
+          "other_uncompleted": 0,
+          "unserved": 76020
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1610 @@
+{
+  "schema_version": 1,
+  "status": "STAGING_ONLY_NO_EXECUTION_AUTHORIZED",
+  "purpose": "Study 2 isolated demand-shift pilot",
+  "seed_namespace": "UGV-STUDY2-F6.3D-SEED-POOL-V1",
+  "seed_role": "PILOT",
+  "trial_seeds": [
+    8356354378151678286,
+    8523547981827687663,
+    8869092466157741044,
+    1547755553980316220,
+    181807804171429837,
+    3524591756739078623,
+    6770728998598502873,
+    7126347478547975245,
+    2769005329379567976,
+    1842063780798392311,
+    1991343254276310631,
+    6380589021767623129,
+    5301047271866918160,
+    920935335862576268,
+    4439571333659372028,
+    718261652532603031
+  ],
+  "designs": {
+    "D2_fixed_baseline": {
+      "sites": [
+        "P02",
+        "P07",
+        "P16"
+      ],
+      "ports": {
+        "P02": 2,
+        "P07": 2,
+        "P16": 2
+      }
+    },
+    "D1_balanced": {
+      "sites": [
+        "P02",
+        "P07",
+        "P13"
+      ],
+      "ports": {
+        "P02": 1,
+        "P07": 2,
+        "P13": 3
+      }
+    }
+  },
+  "operating_configuration": {
+    "simulator_scenario": "S4",
+    "vehicles": 12,
+    "vehicles_per_depot": 4,
+    "requests": 100,
+    "initial_soc_range": [
+      0.25,
+      0.25
+    ],
+    "max_sim_s": 14400,
+    "algorithms": [
+      "greedy",
+      "hungarian"
+    ]
+  },
+  "scenario_ids": [
+    "nominal",
+    "academic",
+    "hostel"
+  ],
+  "expected_runs": 192,
+  "runs": [
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "nominal",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "academic",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 0,
+      "trial_seed": 8356354378151678286,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 1,
+      "trial_seed": 8523547981827687663,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 2,
+      "trial_seed": 8869092466157741044,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 3,
+      "trial_seed": 1547755553980316220,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 4,
+      "trial_seed": 181807804171429837,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 5,
+      "trial_seed": 3524591756739078623,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 6,
+      "trial_seed": 6770728998598502873,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 7,
+      "trial_seed": 7126347478547975245,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 8,
+      "trial_seed": 2769005329379567976,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 9,
+      "trial_seed": 1842063780798392311,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 10,
+      "trial_seed": 1991343254276310631,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 11,
+      "trial_seed": 6380589021767623129,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 12,
+      "trial_seed": 5301047271866918160,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 13,
+      "trial_seed": 920935335862576268,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 14,
+      "trial_seed": 4439571333659372028,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D2_fixed_baseline",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "hungarian"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "greedy"
+    },
+    {
+      "scenario_id": "hostel",
+      "simulator_scenario": "S4",
+      "design_id": "D1_balanced",
+      "trial_index": 15,
+      "trial_seed": 718261652532603031,
+      "algorithm": "hungarian"
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "baseline_id": "UM-W4-R18.8-CANDIDATE-V1",
+  "status": "REVIEW_ONLY_NOT_APPROVED",
+  "remapping_approved": false,
+  "runtime_enabled": false,
+  "simulation_authorised": false,
+  "coverage_policy": "ANY_ELIGIBLE_DEPOT",
+  "original_source": {
+    "graph": {
+      "path": "graph_acquisition_v1/UM_road_graph.graphml",
+      "sha256": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80"
+    },
+    "registry": {
+      "path": "derived_inputs_v1/UM_depot_registry.json",
+      "sha256": "888167fcd604d8b6d73b9b2b85e919e12bef3a9f393bf22a33ca89e6f6f408fb"
+    },
+    "audit": {
+      "path": "UM_feature_snapping_audit.csv",
+      "sha256": "7677772b30d17222c1fb3f1b703278dcb59b93462658d339d941cbb01a614240"
+    },
+    "features": {
+      "path": "feature_acquisition_v1/UM_features.geojson",
+      "sha256": "2b4d8e2e9cbd573082016102b91521ec87b0f29caaa4883b30b28eaae6f32e4f"
+    },
+    "derived_manifest": {
+      "path": "derived_inputs_v1/derived_manifest.json",
+      "sha256": "1bc4bf722add2ba495bebe69b5e50011461ced911657effa713c12428c4386fa"
+    },
+    "nominal": {
+      "path": "derived_inputs_v1/nominal_hotspot_locations.csv",
+      "sha256": "7ec62b4f1cab6f552e756d0184cc00c5d428d1010debfad6234432ae2a970733"
+    },
+    "academic": {
+      "path": "derived_inputs_v1/academic_hotspot_locations.csv",
+      "sha256": "8eee48407b25e7b1465022697d0ba64d0bc7b609df01bad8243653c42f50ba21"
+    },
+    "hostel": {
+      "path": "derived_inputs_v1/hostel_hotspot_locations.csv",
+      "sha256": "45939950e6cf647e2e0be0f9ab7935f231b461daceae0ffa6d4ffc3cbb11fbda"
+    }
+  },
+  "candidate_inputs": {
+    "nominal": {
+      "path": "candidate_inputs/nominal_hotspot_locations.csv",
+      "sha256": "1f4d89e4d6cd208ae8b4d7da7dc552ebb813675d9aaeb2dd67cbe64b8206ec62"
+    },
+    "academic": {
+      "path": "candidate_inputs/academic_hotspot_locations.csv",
+      "sha256": "3bb4e2f49de3715d59a9c24e636bb16d40720fd61d41027d0d5211caf8233a80"
+    },
+    "hostel": {
+      "path": "candidate_inputs/hostel_hotspot_locations.csv",
+      "sha256": "b883e9cecf08180b1268902fe7148e93c0aeef3874fc02d0691b2aae4a68015f"
+    }
+  },
+  "w2_source": {
+    "protocol.json": "df591ebef07718f3b28ebe98dbea5b08d8dc6fd225dea18ca7e6d1582c8eb507",
+    "runtime_source/app.py": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+    "runtime_source/charging_port_allocator.py": "e8e9ed9297d3a1dd79849b0ab0ff226cecf165df99fd744e2200d2fca4bc9237"
+  },
+  "source_archive_hashes": {
+    "R18_7_UM_Remapping_Validation_v1_REVIEW.zip": "d0ab6cdc85c1e9ec332deaf8835e21785ed9d900384e120ed848a9c0d9588dae",
+    "R17_8C_network_configuration_v1_2_REVIEW.zip": "59424e5af0f8803b1296586aa7b043c227026e0aabe7773c9834767dac5cb917",
+    "UGV_W4_Network_Inputs_v1.zip": "c18463082bf057b52d38c271e9cda4a3740be86cac8c01b9032bd7f5d6bb1870",
+    "claude_review_bundle_20261127.zip": "29c5bccac1aa9b9065c41574b6ad84fb40f8aba9f2d8ade4edf9d31af3f84f85"
+  },
+  "proposed_roles": [
+    "UM:P05",
+    "UM:P02",
+    "UM:P01"
+  ],
+  "cells": {
+    "A": {
+      "role_ids": [
+        "UM:P05",
+        "UM:P02",
+        "UM:P01"
+      ],
+      "fleet": [
+        4,
+        4,
+        4
+      ],
+      "ports": [
+        1,
+        2,
+        3
+      ],
+      "initial_vehicle_home_ids": [
+        "UM:P05",
+        "UM:P05",
+        "UM:P05",
+        "UM:P05",
+        "UM:P02",
+        "UM:P02",
+        "UM:P02",
+        "UM:P02",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01"
+      ],
+      "charging_ports_by_station": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      }
+    },
+    "A_balanced": {
+      "role_ids": [
+        "UM:P05",
+        "UM:P02",
+        "UM:P01"
+      ],
+      "fleet": [
+        4,
+        4,
+        4
+      ],
+      "ports": [
+        2,
+        2,
+        2
+      ],
+      "initial_vehicle_home_ids": [
+        "UM:P05",
+        "UM:P05",
+        "UM:P05",
+        "UM:P05",
+        "UM:P02",
+        "UM:P02",
+        "UM:P02",
+        "UM:P02",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01"
+      ],
+      "charging_ports_by_station": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      }
+    },
+    "A_proportional": {
+      "role_ids": [
+        "UM:P05",
+        "UM:P02",
+        "UM:P01"
+      ],
+      "fleet": [
+        2,
+        4,
+        6
+      ],
+      "ports": [
+        1,
+        2,
+        3
+      ],
+      "initial_vehicle_home_ids": [
+        "UM:P05",
+        "UM:P05",
+        "UM:P02",
+        "UM:P02",
+        "UM:P02",
+        "UM:P02",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01"
+      ],
+      "charging_ports_by_station": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      }
+    },
+    "A_balanced_unequal_fleet": {
+      "role_ids": [
+        "UM:P05",
+        "UM:P02",
+        "UM:P01"
+      ],
+      "fleet": [
+        2,
+        4,
+        6
+      ],
+      "ports": [
+        2,
+        2,
+        2
+      ],
+      "initial_vehicle_home_ids": [
+        "UM:P05",
+        "UM:P05",
+        "UM:P02",
+        "UM:P02",
+        "UM:P02",
+        "UM:P02",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01",
+        "UM:P01"
+      ],
+      "charging_ports_by_station": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      }
+    }
+  },
+  "operating_point": {
+    "condition": {
+      "requests": 150,
+      "soc": 0.25
+    },
+    "energy_model": {
+      "UGV_BASE_AUX_POWER_W": 50.0,
+      "UGV_IDLE_POWER_W": 50.0,
+      "BATTERY_CAPACITY_WH": 9000.0,
+      "BATTERY_RESERVE_FRACTION": 0.2,
+      "CHARGER_EFFICIENCY": 0.9,
+      "BATTERY_CHARGE_EFFICIENCY": 0.85,
+      "CHARGE_TAPER_START_SOC": 0.8,
+      "CHARGE_TAPER_END_FRACTION": 0.1,
+      "PLUGGED_POWER_POLICY": "stack_on",
+      "UGV_HVAC_ACTIVE_POWER_W": 0.0,
+      "UGV_ETA": 0.9,
+      "LOW_ENERGY_RESTART_MARGIN_WH": 50.0,
+      "UGV_DRIVING_AUX_POWER_W": 50.0,
+      "DWELL_AUX_POWER_W": 50.0,
+      "CHARGER_DC_POWER_W": 1500.0
+    },
+    "arrival_window_s": 1800,
+    "max_sim_s": 14400,
+    "algorithms": [
+      "greedy",
+      "hungarian"
+    ]
+  },
+  "runtime_environment_reference": {
+    "python": "3.14.4",
+    "executable": "/home/sara/ugv-battery-venv/bin/python",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "pandas": "3.1.1",
+      "networkx": "3.7",
+      "osmnx": "2.1.1",
+      "fastapi": "0.162.2",
+      "pydantic": "2.14.3",
+      "uvicorn": null,
+      "shapely": "2.2.0"
+    }
+  },
+  "seed_count": null,
+  "seed_namespace": null,
+  "pilot_approved": false
+}

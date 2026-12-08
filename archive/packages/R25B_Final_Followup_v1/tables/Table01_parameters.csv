@@ -1,0 +1,38 @@
+Parameter,Value,Source_or_scope
+Vehicles,12,Fixed W2/W4 design
+Charging ports / depots,6 / 3,Fixed budget
+Fleet placements,4/4/4; 2/4/6,Low / middle / high depot roles
+Port allocations,1/2/3; 2/2/2,Fixed vectors
+Demand,150 in 1800 s,Proxy scenarios; W1 also 100
+Pickup deadline,480 s,Maximum pickup wait
+Episode cap,14400 s,Termination also by completion/settling
+Dispatch,Greedy; Hungarian,"Fixed conditions, equal weights"
+Initial SOC / reserve,25% / 20%,450 Wh initially above reserve
+Battery capacity,9000 Wh,Model assumption
+Speed cap / motion step,22 km/h / 0.30 s,Model assumption
+Boarding dwell,10 s,Model assumption
+E0 travel/dwell and parked auxiliary,50 W / 50 W,Model assumption
+E1/E3 active auxiliary,292.8 W,50 W + Brown et al. (2022) 242.8 W analogue
+E0/E1 charger DC bus,1500 W,Model assumption
+E2/E3 charger DC bus,1130 W,Rentech datasheet analogue
+Charger / battery charge efficiency,0.90 / 0.85,Model assumption
+Charge taper onset / end fraction,0.80 SOC / 0.10,Model assumption
+Low-energy restart margin,50 Wh,Model assumption
+Alighting dwell,5 s,Frozen runtime
+Active-request cap,6,Frozen runtime
+Dispatch window / urgent slack,30 / 60 s,Frozen runtime
+Charge request / release SOC,80% / 95%,Frozen runtime; E0 thresholds not crossed within cap
+Ride time limit,2 × direct travel time + 300 s,Frozen runtime
+Empty / passenger mass,825 / 80 kg,Modelling assumption
+Acceleration / braking cap,0.8 / 1.5 m/s²,Modelling assumption
+Motor torque / power,55 Nm / 4 kW,Modelling assumption
+Gear ratio / efficiency,12.49 / 0.95,Modelling assumption
+Wheel radius / mass factor,0.2675 m / 1.20,Modelling assumption
+Rolling / drag coefficient,0.012 / 0.50,Modelling assumption
+Air density / frontal area,1.23 kg/m³ / 2 m²,Modelling assumption
+Maximum dispatch rounds,6,Frozen runtime
+Cost energy reference,100 Wh,Frozen runtime
+Cost time reference,600 s,Frozen runtime
+SOC cost weight,0,Frozen W2/W4
+Drive efficiency,0.9,Includes gear loss
+Reduced charger bulk derivation,18 A × assumed 60 V + 50 W = 1130 W,Sensitivity analogue; not measured

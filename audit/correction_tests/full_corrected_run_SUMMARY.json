@@ -1,0 +1,68 @@
+{
+  "steps": [
+    {
+      "step": "verify_repository.py",
+      "returncode": 0,
+      "passed": true,
+      "seconds": 0.5
+    },
+    {
+      "step": "verify_campaigns.py",
+      "returncode": 0,
+      "passed": true,
+      "seconds": 6.1
+    },
+    {
+      "step": "reproduce_w4.py",
+      "returncode": 0,
+      "passed": true,
+      "seconds": 1.2
+    },
+    {
+      "step": "verify_recovered_evidence.py",
+      "returncode": 0,
+      "passed": true,
+      "seconds": 22.6
+    },
+    {
+      "step": "reproduce_summaries.py",
+      "returncode": 0,
+      "passed": true,
+      "seconds": 4.6
+    }
+  ],
+  "archive_check": {
+    "files_hashed": 591,
+    "unchanged": true,
+    "bytecode_caches": [],
+    "added": [],
+    "removed": [],
+    "changed": []
+  },
+  "exceptions_not_in_pass_decision": [
+    {
+      "table": "TableS05_robustness.csv (receipt-derived input)",
+      "status": "reproduced except Wilcoxon p (tie sensitivity)",
+      "differing_values": [
+        "('UTP', 'equal_fleet') wilcoxon_p: 1.6898343788471135e-17 vs 1.7123726897255386e-17",
+        "('UTP', 'unequal_fleet') wilcoxon_p: 3.886842843952671e-11 vs 4.8809065700228125e-11",
+        "('UTP', 'interaction') wilcoxon_p: 3.282504647699925e-21 vs 4.540693437838498e-21"
+      ],
+      "note": "Same script on seed contrasts recomputed from receipts. All columns except wilcoxon_p agree. Wilcoxon p-values for the three UTP contrasts differ by up to about 28% in relative terms because float noise of order 1e-14 splits tied absolute values; every p-value stays below 1e-10. The same differences appear under SciPy 1.17.0 and 1.18.1, so they are not a library-version effect.",
+      "counted_in_pass_decision": false
+    }
+  ],
+  "all_passed": true,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "networkx": "3.7",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0"
+  },
+  "simulations_launched_declared": 0,
+  "declaration": "No script in scripts/ imports a simulator or campaign runner, and none launches one. Original tools run read-only on temporary copies."
+}

@@ -1,0 +1,141 @@
+{
+  "results": [
+    {
+      "group": "C-01 audit checker",
+      "case": "unchanged bundle with master ZIP",
+      "old_exit": 0,
+      "new_exit": 0,
+      "expected_new": "pass",
+      "test_passed": true,
+      "note": "PASSED"
+    },
+    {
+      "group": "C-01 audit checker",
+      "case": "deleted copy (master/README.md)",
+      "old_exit": 0,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": "FAILED (1 problems)"
+    },
+    {
+      "group": "C-01 audit checker",
+      "case": "deleted copy (master/scripts/run_all.py)",
+      "old_exit": 0,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": "FAILED (1 problems)"
+    },
+    {
+      "group": "C-01 audit checker",
+      "case": "unexpected file under master/",
+      "old_exit": 1,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": "FAILED (1 problems)"
+    },
+    {
+      "group": "C-01 audit checker",
+      "case": "modified copy (master/PROVENANCE.csv)",
+      "old_exit": 1,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": "FAILED (2 problems)"
+    },
+    {
+      "group": "C-01 audit checker",
+      "case": "inventory row removed",
+      "old_exit": 1,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": "FAILED (3 problems)"
+    },
+    {
+      "group": "C-01 audit checker",
+      "case": "inventory row duplicated",
+      "old_exit": 1,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": "FAILED (2 problems)"
+    },
+    {
+      "group": "C-01 audit checker",
+      "case": "unlisted top-level file",
+      "old_exit": 0,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": "FAILED (1 problems)"
+    },
+    {
+      "group": "C-01 audit checker",
+      "case": "self-manifest entry duplicated",
+      "old_exit": 0,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": "FAILED (2 problems)"
+    },
+    {
+      "group": "C-01 audit checker",
+      "case": "self-manifest does not match external hash",
+      "old_exit": 0,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": "FAILED (1 problems)"
+    },
+    {
+      "group": "C-04 W4 expected outputs",
+      "case": "archived seed_contrasts.csv removed",
+      "old_exit": 0,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": ""
+    },
+    {
+      "group": "C-03 campaign agreement",
+      "case": "archived C2 record altered for W2",
+      "old_exit": 0,
+      "new_exit": 1,
+      "expected_new": "fail",
+      "test_passed": true,
+      "note": ""
+    },
+    {
+      "group": "C-05 archive check",
+      "case": "snapshot detects added, removed and changed files",
+      "old_exit": null,
+      "new_exit": 0,
+      "expected_new": "pass",
+      "test_passed": true,
+      "note": "the revision 4 run_all.py had no such check"
+    },
+    {
+      "group": "Full corrected suite",
+      "case": "unmodified scratch master, corrected scripts",
+      "old_exit": null,
+      "new_exit": 0,
+      "expected_new": "pass",
+      "test_passed": true,
+      "note": "archive files hashed 591, unchanged True; result tables identical to frozen master 12/12; exceptions reported ['TableS05_robustness.csv (receipt-derived input)']"
+    },
+    {
+      "group": "Frozen inputs",
+      "case": "master and audit ZIP hashes after all tests",
+      "old_exit": null,
+      "new_exit": 0,
+      "expected_new": "pass",
+      "test_passed": true,
+      "note": "SHA-256 recomputed after the tests"
+    }
+  ],
+  "all_tests_passed": true,
+  "audit_self_manifest_sha256": "a2485421c95bfb23a124b3cfd5544054739221d4e71fda28957106f5ce2c20d2"
+}

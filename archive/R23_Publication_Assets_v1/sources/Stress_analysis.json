@@ -1,0 +1,364 @@
+{
+  "primary": {
+    "mean": -0.7005208333333335,
+    "sd": 1.290245657637565,
+    "lower": -0.9261907197483717,
+    "upper": -0.4748509469182952,
+    "family_size": 1,
+    "n_seeds": 128,
+    "decision": "replicated_original_direction"
+  },
+  "secondary_service": {
+    "A_balanced-A": {
+      "mean": -0.8680555555555557,
+      "sd": 0.7658439548350452,
+      "lower": -1.0215997462279698,
+      "upper": -0.7145113648831416,
+      "family_size": 2,
+      "n_seeds": 128
+    },
+    "B-A_balanced": {
+      "mean": 0.16753472222222215,
+      "sd": 1.3030235377736747,
+      "lower": -0.09370869854442482,
+      "upper": 0.4287781429888691,
+      "family_size": 2,
+      "n_seeds": 128
+    }
+  },
+  "secondary_mechanism": {
+    "unserved_per_100:interaction": {
+      "mean": -0.03819444444444431,
+      "sd": 1.0000911302891633,
+      "lower": -0.27990520247503115,
+      "upper": 0.20351631358614253,
+      "family_size": 7,
+      "n_seeds": 128
+    },
+    "queue_vehicle_s_per_100_requests:A_balanced-A": {
+      "mean": -120.14973958331566,
+      "sd": 273.4608629575447,
+      "lower": -186.24214904009693,
+      "upper": -54.05733012653441,
+      "family_size": 7,
+      "n_seeds": 128
+    },
+    "queue_vehicle_s_per_100_requests:B-A_balanced": {
+      "mean": 79.69114583333524,
+      "sd": 337.41514573060584,
+      "lower": -1.858293188251281,
+      "upper": 161.24058485492176,
+      "family_size": 7,
+      "n_seeds": 128
+    },
+    "queue_vehicle_s_per_100_requests:interaction": {
+      "mean": 35.474218750003445,
+      "sd": 373.0465954119728,
+      "lower": -54.686940195268164,
+      "upper": 125.63537769527505,
+      "family_size": 7,
+      "n_seeds": 128
+    },
+    "shutdown_fleet_time_percent:A_balanced-A": {
+      "mean": 0.40402477570903256,
+      "sd": 0.830518377657703,
+      "lower": 0.20329784139062326,
+      "upper": 0.6047517100274419,
+      "family_size": 7,
+      "n_seeds": 128
+    },
+    "shutdown_fleet_time_percent:B-A_balanced": {
+      "mean": 0.13937101962364296,
+      "sd": 0.8806239017029933,
+      "lower": -0.07346585531088315,
+      "upper": 0.35220789455816903,
+      "family_size": 7,
+      "n_seeds": 128
+    },
+    "shutdown_fleet_time_percent:interaction": {
+      "mean": 0.12328336706046278,
+      "sd": 0.969907781828443,
+      "lower": -0.11113241572698535,
+      "upper": 0.3576991498479109,
+      "family_size": 7,
+      "n_seeds": 128
+    }
+  },
+  "descriptive_cell_means": [
+    {
+      "cell": "A",
+      "scenario": "nominal",
+      "unserved_per_100": 20.382812499999993,
+      "queue_vehicle_s_per_100_requests": 2145.3789062499864,
+      "shutdown_fleet_time_percent": 1.7524043277920502,
+      "terminal_shutdown_percent": 17.48046875,
+      "waiting_s": 329.96490300390616
+    },
+    {
+      "cell": "A",
+      "scenario": "academic",
+      "unserved_per_100": 16.6484375,
+      "queue_vehicle_s_per_100_requests": 2268.998437499995,
+      "shutdown_fleet_time_percent": 1.5772705594717156,
+      "terminal_shutdown_percent": 16.959635416666657,
+      "waiting_s": 319.36961876171875
+    },
+    {
+      "cell": "A",
+      "scenario": "hostel",
+      "unserved_per_100": 17.375000000000004,
+      "queue_vehicle_s_per_100_requests": 2372.4390624999937,
+      "shutdown_fleet_time_percent": 2.0966657320119864,
+      "terminal_shutdown_percent": 19.694010416666664,
+      "waiting_s": 320.79668714062524
+    },
+    {
+      "cell": "A",
+      "scenario": "scenario_average",
+      "unserved_per_100": 18.13541666666666,
+      "queue_vehicle_s_per_100_requests": 2262.2721354166565,
+      "shutdown_fleet_time_percent": 1.8087802064252507,
+      "terminal_shutdown_percent": 18.044704861111114,
+      "waiting_s": 323.37706963541655
+    },
+    {
+      "cell": "B",
+      "scenario": "nominal",
+      "unserved_per_100": 19.624999999999986,
+      "queue_vehicle_s_per_100_requests": 2120.190625000006,
+      "shutdown_fleet_time_percent": 2.3353231027739603,
+      "terminal_shutdown_percent": 21.191406250000014,
+      "waiting_s": 329.9737349648436
+    },
+    {
+      "cell": "B",
+      "scenario": "academic",
+      "unserved_per_100": 16.020833333333336,
+      "queue_vehicle_s_per_100_requests": 2280.8312500000125,
+      "shutdown_fleet_time_percent": 2.2806464949818768,
+      "terminal_shutdown_percent": 20.996093749999993,
+      "waiting_s": 320.0700988593752
+    },
+    {
+      "cell": "B",
+      "scenario": "hostel",
+      "unserved_per_100": 16.658854166666675,
+      "queue_vehicle_s_per_100_requests": 2264.418750000013,
+      "shutdown_fleet_time_percent": 2.4405584075179445,
+      "terminal_shutdown_percent": 21.45182291666665,
+      "waiting_s": 319.53474024999986
+    },
+    {
+      "cell": "B",
+      "scenario": "scenario_average",
+      "unserved_per_100": 17.434895833333325,
+      "queue_vehicle_s_per_100_requests": 2221.813541666677,
+      "shutdown_fleet_time_percent": 2.352176001757927,
+      "terminal_shutdown_percent": 21.21310763888889,
+      "waiting_s": 323.19285802473956
+    },
+    {
+      "cell": "D2",
+      "scenario": "nominal",
+      "unserved_per_100": 19.708333333333336,
+      "queue_vehicle_s_per_100_requests": 2034.8929687500065,
+      "shutdown_fleet_time_percent": 2.1263318131957423,
+      "terminal_shutdown_percent": 20.21484375000001,
+      "waiting_s": 329.0726211132813
+    },
+    {
+      "cell": "D2",
+      "scenario": "academic",
+      "unserved_per_100": 16.58333333333333,
+      "queue_vehicle_s_per_100_requests": 2283.1851562500083,
+      "shutdown_fleet_time_percent": 2.445385572753592,
+      "terminal_shutdown_percent": 21.90755208333334,
+      "waiting_s": 322.9041401992187
+    },
+    {
+      "cell": "D2",
+      "scenario": "hostel",
+      "unserved_per_100": 16.13281250000001,
+      "queue_vehicle_s_per_100_requests": 2146.7484375000136,
+      "shutdown_fleet_time_percent": 2.315195705988988,
+      "terminal_shutdown_percent": 21.028645833333336,
+      "waiting_s": 318.7182798945311
+    },
+    {
+      "cell": "D2",
+      "scenario": "scenario_average",
+      "unserved_per_100": 17.474826388888893,
+      "queue_vehicle_s_per_100_requests": 2154.9421875000085,
+      "shutdown_fleet_time_percent": 2.2956376973127743,
+      "terminal_shutdown_percent": 21.050347222222225,
+      "waiting_s": 323.5650137356771
+    },
+    {
+      "cell": "A_balanced",
+      "scenario": "nominal",
+      "unserved_per_100": 19.4296875,
+      "queue_vehicle_s_per_100_requests": 2012.6601562500073,
+      "shutdown_fleet_time_percent": 2.04760916369825,
+      "terminal_shutdown_percent": 19.824218750000018,
+      "waiting_s": 329.2681601328125
+    },
+    {
+      "cell": "A_balanced",
+      "scenario": "academic",
+      "unserved_per_100": 15.770833333333337,
+      "queue_vehicle_s_per_100_requests": 2222.4375000000055,
+      "shutdown_fleet_time_percent": 2.160848965098195,
+      "terminal_shutdown_percent": 20.052083333333343,
+      "waiting_s": 318.70190488671875
+    },
+    {
+      "cell": "A_balanced",
+      "scenario": "hostel",
+      "unserved_per_100": 16.601562499999993,
+      "queue_vehicle_s_per_100_requests": 2191.2695312500127,
+      "shutdown_fleet_time_percent": 2.429956817606408,
+      "terminal_shutdown_percent": 20.47526041666666,
+      "waiting_s": 320.18068698046864
+    },
+    {
+      "cell": "A_balanced",
+      "scenario": "scenario_average",
+      "unserved_per_100": 17.26736111111111,
+      "queue_vehicle_s_per_100_requests": 2142.1223958333417,
+      "shutdown_fleet_time_percent": 2.212804982134284,
+      "terminal_shutdown_percent": 20.117187500000007,
+      "waiting_s": 322.71691733333313
+    },
+    {
+      "cell": "B_unequal",
+      "scenario": "nominal",
+      "unserved_per_100": 20.541666666666675,
+      "queue_vehicle_s_per_100_requests": 2179.0156249999777,
+      "shutdown_fleet_time_percent": 1.8396450317514361,
+      "terminal_shutdown_percent": 17.48046874999999,
+      "waiting_s": 330.75182751562534
+    },
+    {
+      "cell": "B_unequal",
+      "scenario": "academic",
+      "unserved_per_100": 17.06510416666666,
+      "queue_vehicle_s_per_100_requests": 2309.3374999999974,
+      "shutdown_fleet_time_percent": 1.5989777999445909,
+      "terminal_shutdown_percent": 17.057291666666664,
+      "waiting_s": 321.28389133984365
+    },
+    {
+      "cell": "B_unequal",
+      "scenario": "hostel",
+      "unserved_per_100": 17.416666666666675,
+      "queue_vehicle_s_per_100_requests": 2431.1140624999907,
+      "shutdown_fleet_time_percent": 2.0359807452692693,
+      "terminal_shutdown_percent": 20.54036458333332,
+      "waiting_s": 320.0756942343746
+    },
+    {
+      "cell": "B_unequal",
+      "scenario": "scenario_average",
+      "unserved_per_100": 18.341145833333332,
+      "queue_vehicle_s_per_100_requests": 2306.489062499987,
+      "shutdown_fleet_time_percent": 1.8248678589884313,
+      "terminal_shutdown_percent": 18.359375,
+      "waiting_s": 324.0371376966144
+    }
+  ],
+  "descriptive_D2_contrasts": {
+    "A": {
+      "unserved_per_100": 0.6605902777777679,
+      "queue_vehicle_s_per_100_requests": 107.32994791664805,
+      "shutdown_fleet_time_percent": -0.4868574908875236,
+      "terminal_shutdown_percent": -3.0056423611111107,
+      "waiting_s": -0.18794410026055175
+    },
+    "B": {
+      "unserved_per_100": -0.03993055555556779,
+      "queue_vehicle_s_per_100_requests": 66.87135416666843,
+      "shutdown_fleet_time_percent": 0.05653830444515284,
+      "terminal_shutdown_percent": 0.1627604166666643,
+      "waiting_s": -0.37215571093753397
+    },
+    "A_balanced": {
+      "unserved_per_100": -0.20746527777778212,
+      "queue_vehicle_s_per_100_requests": -12.819791666666788,
+      "shutdown_fleet_time_percent": -0.08283271517849045,
+      "terminal_shutdown_percent": -0.9331597222222179,
+      "waiting_s": -0.8480964023439697
+    },
+    "B_unequal": {
+      "unserved_per_100": 0.8663194444444393,
+      "queue_vehicle_s_per_100_requests": 151.54687499997863,
+      "shutdown_fleet_time_percent": -0.47076983832434305,
+      "terminal_shutdown_percent": -2.690972222222225,
+      "waiting_s": 0.4721239609373242
+    }
+  },
+  "descriptive_other_factorial_steps": {
+    "B-B_unequal": {
+      "unserved_per_100": -0.9062500000000071,
+      "queue_vehicle_s_per_100_requests": -84.6755208333102,
+      "shutdown_fleet_time_percent": 0.5273081427694959,
+      "terminal_shutdown_percent": 2.8537326388888893,
+      "waiting_s": -0.8442796718748582
+    },
+    "B_unequal-A": {
+      "unserved_per_100": 0.2057291666666714,
+      "queue_vehicle_s_per_100_requests": 44.216927083330575,
+      "shutdown_fleet_time_percent": 0.016087652563180566,
+      "terminal_shutdown_percent": 0.31467013888888573,
+      "waiting_s": 0.660068061197876
+    }
+  },
+  "separate_families_no_studywide_control": true,
+  "protocol_sha256": "02c6d9d148f6a16da25bb5a7644d03c87166014d5092d5f815b5f87ef849b1f6",
+  "completion_receipt_sha256": "2463863c5716472d17d0adce8c51a4a81b883ad8d64b46db085048739df58e09",
+  "analysis_plan": {
+    "status": "prospective confirmation of a previously observed exploratory contrast, plus prespecified secondary factorial analysis",
+    "scope": "Five fixed physical designs in the original simulator; not a test of selector superiority, general port balance, pure spatial effect, or real-world calibration",
+    "primary": {
+      "contrast": "B-A",
+      "outcome": "unserved_per_100",
+      "unit": "128 fresh independent matched seeds; equally average 3 scenarios and 2 policies within each seed",
+      "interval": "two-sided paired t, alpha=0.05, df=127; no multiplicity adjustment for the single primary contrast",
+      "decision": "Upper bound below zero supports replication in original direction; lower bound above zero supports opposite direction; otherwise inconclusive. Never treat inconclusive as equivalence.",
+      "practical_reference": 0.5,
+      "practical_reference_reason": "One request per 200 opportunities, or 0.75 per 150-request operating run, chosen as a transparent provisional service-planning relevance benchmark rather than a stakeholder-validated threshold. Compare interval to +/-0.5 descriptively, not an equivalence test.",
+      "sample_size_basis": "Prior 64-seed paired SD=1.3812621284923767 per 100. At n=128, t-based predicted 95% half-width 0.2415890848390896; conditional two-sided power 0.901735 at difference 0.4 and 0.982324 at 0.5. Assumes comparable independent seed variation; not guaranteed. Fixed n independent of new outcomes."
+    },
+    "secondary_service": {
+      "outcome": "unserved_per_100",
+      "contrasts": [
+        "A_balanced-A",
+        "B-A_balanced"
+      ],
+      "adjustment": "Two two-sided Bonferroni paired-t intervals at 95% simultaneous family confidence; report both estimates regardless of primary result. Steps sum exactly to B-A, without assuming additivity or equivalence."
+    },
+    "secondary_mechanism": {
+      "contrasts": [
+        "unserved_per_100:interaction",
+        "queue_vehicle_s_per_100_requests:A_balanced-A",
+        "queue_vehicle_s_per_100_requests:B-A_balanced",
+        "queue_vehicle_s_per_100_requests:interaction",
+        "shutdown_fleet_time_percent:A_balanced-A",
+        "shutdown_fleet_time_percent:B-A_balanced",
+        "shutdown_fleet_time_percent:interaction"
+      ],
+      "interaction": "(B - B_unequal) - (A_balanced - A)",
+      "adjustment": "One family of seven two-sided Bonferroni paired-t intervals at 95% simultaneous family confidence, separate from primary and secondary service families."
+    },
+    "descriptive": [
+      "All five cells by scenario and equally weighted scenario average",
+      "D2 contrasts",
+      "terminal shutdown percent",
+      "waiting_s",
+      "both factorial port steps and site-layout steps"
+    ],
+    "conditions": "25% initial SOC, 150 requests, 12 vehicles, 6 ports, 3 sites, 4 initially placed at each site, original 1800s arrival window and 14400s maximum horizon, original charging and reserve policies, original Greedy and Hungarian dispatch",
+    "confounding": "Port assignment is crossed at fixed sites and fixed initial placement rule. Site changes include initial vehicle relocation. The contrast is between the particular 1-2-3 and 2-2-2 allocations, not a general balance effect.",
+    "stopping": "Complete 3840 fresh runs after 12 historical replays; first fresh 30 runs comprise one complete seed and are retained if valid. Halt only on integrity/resource failure. Preserve and audit interrupted data; no outcome-based changes, reseeding, dropping, or early stopping.",
+    "separation": "Exclude all historical replay observations and all prior data from new interval calculations. Preserve original confirmatory result, sensitivity family and selection replication family unchanged. No study-wide family confidence claim."
+  }
+}

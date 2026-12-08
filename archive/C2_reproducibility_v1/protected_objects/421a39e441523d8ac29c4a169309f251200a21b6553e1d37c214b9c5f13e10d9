@@ -1,0 +1,450 @@
+from pathlib import Path
+from datetime import datetime, timezone
+import argparse
+import csv
+import fcntl
+import hashlib
+import importlib.util
+import json
+import logging
+import math
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+sys.dont_write_bytecode = True
+BASE = Path(__file__).resolve().parent
+SCENARIOS = ["nominal", "academic", "hostel"]
+ALGORITHMS = ["greedy", "hungarian"]
+CELLS = {
+    "A": {"sites": ["P02", "P08", "P16"], "counts": [1, 2, 3]},
+    "A_sites_balanced": {
+        "sites": ["P02", "P08", "P16"], "counts": [2, 2, 2]
+    },
+    "B_sites_unequal": {
+        "sites": ["P03", "P08", "P16"], "counts": [1, 2, 3]
+    },
+    "B": {"sites": ["P03", "P08", "P16"], "counts": [2, 2, 2]},
+}
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def read_json(path):
+    return json.loads(Path(path).read_text())
+
+def csv_rows(path):
+    with Path(path).open(newline="", encoding="utf-8-sig") as handle:
+        return list(csv.DictReader(handle))
+
+def write_json(path, value):
+    with Path(path).open("x", encoding="utf-8") as handle:
+        json.dump(value, handle, indent=2, allow_nan=False)
+        handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+
+def design_id(cell):
+    return "_".join(cell["sites"]) + "__" + "_".join(
+        str(x) for x in cell["counts"]
+    )
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    require(spec is not None and spec.loader is not None,
+            f"Cannot load {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+def prepare(project):
+    project = Path(project).resolve()
+    main = project / "study2_main_v1"
+    require(not (BASE / "protocol.json").exists(),
+            "This extension is already prepared.")
+
+    (BASE / "inputs").mkdir()
+    (BASE / "receipts").mkdir()
+    (BASE / "logs").mkdir()
+
+    protected = {}
+    copies = {
+        "heldout_results_v1.jsonl": main / "heldout_results_v1.jsonl",
+        "original_protocol.json": main / "protocol_frozen_v1.json",
+        "source_manifest.json": main / "dev_source_manifest_v1.json",
+        "pilot_manifest.json":
+            project / "study2_pilot_v1" / "source_manifest.json",
+        "validator.py":
+            project / "study2_pilot_v1" / "pilot_runner.py",
+    }
+    for name, source in copies.items():
+        require(source.is_file(), f"Missing input: {source}")
+        protected[str(source)] = sha(source)
+        shutil.copy2(source, BASE / "inputs" / name)
+
+    require(
+        sha(BASE / "inputs" / "original_protocol.json") ==
+        "758725d8beae316ecdfb357ea22b949c64e6262d697248fb69986d004eb04a2d",
+        "Original protocol differs from the reviewed version.",
+    )
+
+    manifest = read_json(BASE / "inputs" / "source_manifest.json")
+    for scenario in SCENARIOS:
+        destination = BASE / scenario
+        destination.mkdir()
+        for name, fingerprint in manifest[
+            "scenario_source_sha256"
+        ][scenario].items():
+            source = main / "heldout_scenarios_v1" / scenario / name
+            require(sha(source) == fingerprint,
+                    f"Source fingerprint mismatch: {source}")
+            protected[str(source)] = fingerprint
+            shutil.copy2(source, destination / name)
+
+    records = [
+        json.loads(line)
+        for line in (BASE / "inputs" / "heldout_results_v1.jsonl")
+        .read_text().splitlines() if line.strip()
+    ]
+    require(len(records) == 2304, "Unexpected original ledger size.")
+
+    seed_map = {}
+    keys = set()
+    for row in records:
+        key = (
+            row["design_id"], row["scenario_id"],
+            row["trial_index"], row["algorithm"]
+        )
+        require(key not in keys, "Duplicate original experimental key.")
+        keys.add(key)
+        index, seed = row["trial_index"], row["trial_seed"]
+        require(index not in seed_map or seed_map[index] == seed,
+                "Inconsistent original seeds.")
+        seed_map[index] = seed
+    require(set(seed_map) == set(range(128)), "Incomplete seed map.")
+
+    jobs = []
+    # Gate: reproduce both existing designs in every scenario/algorithm.
+    for scenario in SCENARIOS:
+        for label in ["A", "B"]:
+            for algorithm in ALGORITHMS:
+                jobs.append({
+                    "phase": "replay", "scenario": scenario,
+                    "cell": label, "algorithm": algorithm, "index": 0,
+                })
+    # New cells: fixed ordering, all 128 matched seeds.
+    for index in range(128):
+        for scenario in SCENARIOS:
+            for label in ["A_sites_balanced", "B_sites_unequal"]:
+                for algorithm in ALGORITHMS:
+                    jobs.append({
+                        "phase": "extension", "scenario": scenario,
+                        "cell": label, "algorithm": algorithm,
+                        "index": index,
+                    })
+
+    fingerprints = {"runner.py": sha(__file__)}
+    for folder in ["inputs", *SCENARIOS]:
+        for path in (BASE / folder).iterdir():
+            if path.is_file():
+                fingerprints[str(path.relative_to(BASE))] = sha(path)
+
+    protocol = {
+        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "role": "Exploratory site/port factorial follow-up",
+        "original_primary_analysis_changed": False,
+        "seed_policy": "Reuse matched original held-out workloads",
+        "independent_new_validation_sample": False,
+        "cells": CELLS,
+        "trial_seeds": [seed_map[i] for i in range(128)],
+        "replay_runs": 12,
+        "additional_design_runs": 1536,
+        "reused_original_design_runs": 1536,
+        "jobs": jobs,
+        "fingerprints": fingerprints,
+        "protected_original_files": protected,
+        "analysis_plan": {
+            "unit": "Trial seed; average the two algorithms within seed",
+            "settings": [
+                "nominal", "academic", "hostel",
+                "equal-weighted three-scenario mean within seed",
+            ],
+            "metrics": [
+                "unserved requests per 100",
+                "deadline-limited pickup waiting seconds",
+                "charging-queue vehicle-seconds",
+                "shutdown fleet-time percentage",
+                "terminal shutdown vehicle percentage",
+            ],
+            "contrasts": {
+                "ports_at_A_sites": {"A_sites_balanced": 1, "A": -1},
+                "ports_at_B_sites": {"B": 1, "B_sites_unequal": -1},
+                "sites_with_unequal_ports": {"B_sites_unequal": 1, "A": -1},
+                "sites_with_balanced_ports": {"B": 1, "A_sites_balanced": -1},
+                "interaction": {
+                    "B": 1, "B_sites_unequal": -1,
+                    "A_sites_balanced": -1, "A": 1,
+                },
+            },
+            "intervals": (
+                "Approximate paired-t intervals across 128 seeds; "
+                "Bonferroni family of 5 contrasts x 5 metrics x 4 settings "
+                "= 100; exploratory, not confirmatory."
+            ),
+            "scope": (
+                "Effects of these particular configurations only. "
+                "Site changes include moving four initial vehicles. "
+                "No global optimization or general method superiority claim."
+            ),
+        },
+    }
+    write_json(BASE / "protocol.json", protocol)
+    (BASE / "protocol.sha256").write_text(
+        sha(BASE / "protocol.json") + "\n"
+    )
+    print("Prepared:", BASE)
+    print("12 replay checks + 1536 additional-design runs.")
+
+def checked_protocol():
+    require(
+        sha(BASE / "protocol.json") ==
+        (BASE / "protocol.sha256").read_text().strip(),
+        "Extension protocol changed.",
+    )
+    protocol = read_json(BASE / "protocol.json")
+    for relative, fingerprint in protocol["fingerprints"].items():
+        require(sha(BASE / relative) == fingerprint,
+                f"Frozen extension input changed: {relative}")
+    return protocol
+
+def worker(job_number):
+    protocol = checked_protocol()
+    job = protocol["jobs"][job_number]
+    cell = CELLS[job["cell"]]
+    directory = BASE / job["scenario"]
+
+    os.chdir(directory)
+    sys.path.insert(0, str(directory))
+    sim = load_module("ablation_simulator", directory / "app.py")
+    logging.disable(logging.INFO)
+
+    sim.TRIAL_SEEDS = protocol["trial_seeds"].copy()
+    sim.initialise_benchmark()
+    config = sim.EXPERIMENT_CONFIG["S4"]
+    require(config["vehicles"] == 12 and config["requests"] == 100,
+            "Unexpected S4 configuration.")
+    sim.EXPERIMENT_CONFIG["S4"] = {
+        **config, "initial_soc_range": [0.25, 0.25]
+    }
+    ports = dict(zip(cell["sites"], cell["counts"]))
+    sim.RESEARCH_CHARGER_PORT_COUNTS = ports.copy()
+    sim.configure_research_depots(
+        cell["sites"], [site for site in cell["sites"] for _ in range(4)]
+    )
+    require(sim._research_charger_port_mapping() == ports,
+            "Port configuration mismatch.")
+
+    result = sim.run_headless(
+        "S4", job["algorithm"], job["index"],
+        max_sim_s=14400, flush_every=200, record_velocity=False,
+    )
+    require(result["status"] == "completed", "Simulation incomplete.")
+    archive = Path(result["results_dir"]).resolve()
+    require(archive.parent == (directory / "results").resolve(),
+            "Unexpected output location.")
+
+    validator = load_module(
+        "ablation_archive_validator", BASE / "inputs" / "validator.py"
+    )
+    validator.ROOT = BASE
+    validator.MANIFEST = BASE / "inputs" / "pilot_manifest.json"
+    run = {
+        "scenario_id": job["scenario"],
+        "design_id": design_id(cell),
+        "trial_index": job["index"],
+        "trial_seed": protocol["trial_seeds"][job["index"]],
+        "algorithm": job["algorithm"],
+    }
+    plan = {
+        "trial_seeds": protocol["trial_seeds"],
+        "designs": {
+            run["design_id"]: {"sites": cell["sites"], "ports": ports}
+        },
+    }
+    record = validator.validate_archive(archive, run, plan, sim=sim)
+
+    originals = [
+        json.loads(line)
+        for line in (BASE / "inputs" / "heldout_results_v1.jsonl")
+        .read_text().splitlines() if line.strip()
+    ]
+    matched = [
+        r for r in originals
+        if r["scenario_id"] == job["scenario"]
+        and r["trial_index"] == job["index"]
+        and r["algorithm"] == job["algorithm"]
+    ]
+    require(len(matched) == 3, "Incomplete original workload references.")
+    require(
+        {r["canonical_sha256"] for r in matched}
+        == {record["canonical_sha256"]},
+        "New workload does not match original designs.",
+    )
+
+    summary = csv_rows(archive / "run_summary.csv")[0]
+    require(
+        int(summary["completed_requests"]) + int(summary["uncompleted_requests"])
+        == 100,
+        "Request accounting mismatch.",
+    )
+    duration = float(summary["simulation_duration_s"])
+    downtime = float(summary["total_low_energy_shutdown_time_s"])
+    require(math.isfinite(duration) and duration > 0, "Invalid duration.")
+    require(math.isfinite(downtime) and 0 <= downtime <= 12*duration + 1e-5,
+            "Invalid shutdown duration.")
+
+    if job["phase"] == "replay":
+        references = [
+            r for r in matched if r["design_id"] == run["design_id"]
+        ]
+        require(len(references) == 1, "Missing replay reference.")
+        reference = references[0]
+        old_summary = csv_rows(
+            Path(reference["results_dir"]) / "run_summary.csv"
+        )[0]
+        for field in [
+            "completed_requests", "unserved_requests", "waiting_s",
+            "queued_vehicle_seconds", "shutdown_events",
+            "recovery_events", "shutdown_at_end", "parked_load_shed_Wh",
+        ]:
+            require(
+                math.isclose(
+                    float(record[field]), float(reference[field]),
+                    rel_tol=1e-9, abs_tol=1e-5,
+                ),
+                f"Replay mismatch: {field}",
+            )
+        for field in [
+            "simulation_duration_s", "total_low_energy_shutdown_time_s",
+            "total_distance_km", "total_energy_consumed_Wh",
+            "total_energy_charged_Wh", "minimum_fleet_SOC_Wh",
+        ]:
+            require(
+                math.isclose(float(summary[field]), float(old_summary[field]),
+                             rel_tol=1e-9, abs_tol=1e-5),
+                f"Replay summary mismatch: {field}",
+            )
+
+    record.update({
+        "duration_s": duration,
+        "shutdown_vehicle_s": downtime,
+        "shutdown_fleet_time_percent": 100*downtime/(12*duration),
+        "terminal_shutdown_percent": 100*record["shutdown_at_end"]/12,
+    })
+    receipt = {
+        "job_number": job_number,
+        "job": job,
+        "protocol_sha256": sha(BASE / "protocol.json"),
+        "record": record,
+        "archive_checksums": {
+            str(archive / name): sha(archive / name)
+            for name in [
+                "canonical_requests.csv", "run_summary.csv",
+                "vehicle_results.csv", "charging_port_stats.json",
+            ]
+        },
+    }
+    write_json(BASE / "receipts" / f"{job_number:04d}.json", receipt)
+
+def run_batch(limit):
+    require(limit > 0, "Batch limit must be positive.")
+    with (BASE / "execution.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        protocol = checked_protocol()
+        for path, fingerprint in protocol["protected_original_files"].items():
+            require(sha(path) == fingerprint, f"Original input changed: {path}")
+
+        done = set()
+        for path in sorted((BASE / "receipts").glob("*.json")):
+            receipt = read_json(path)
+            number = receipt["job_number"]
+            require(number not in done, "Duplicate receipt.")
+            require(
+                receipt["protocol_sha256"] == sha(BASE / "protocol.json")
+                and receipt["job"] == protocol["jobs"][number],
+                f"Invalid receipt: {path}",
+            )
+            for archive_file, fingerprint in receipt["archive_checksums"].items():
+                require(sha(archive_file) == fingerprint,
+                        f"Changed completed archive: {archive_file}")
+            done.add(number)
+
+        completed_now = 0
+        started = time.perf_counter()
+        for number, job in enumerate(protocol["jobs"]):
+            if number in done:
+                continue
+            if completed_now >= limit:
+                break
+            if job["phase"] == "extension":
+                require(set(range(12)).issubset(done),
+                        "All 12 reproduction checks must pass first.")
+
+            stamp = time.time_ns()
+            log = BASE / "logs" / f"job_{number:04d}_{stamp}.log"
+            print(
+                f"Running {number+1}/{len(protocol['jobs'])}: "
+                f"{job['phase']} | {job['cell']} | {job['scenario']} | "
+                f"{job['algorithm']} | seed index {job['index']}",
+                flush=True,
+            )
+            with log.open("x") as handle:
+                result = subprocess.run(
+                    [sys.executable, "-B", str(Path(__file__).resolve()),
+                     "--worker", str(number)],
+                    stdout=handle, stderr=subprocess.STDOUT,
+                )
+            if result.returncode != 0:
+                print("\nSTOPPED. Log:", log, flush=True)
+                print("\n".join(log.read_text(errors="replace").splitlines()[-20:]))
+                raise RuntimeError("Run failed; no seed was skipped or replaced.")
+
+            require((BASE / "receipts" / f"{number:04d}.json").is_file(),
+                    "Successful process produced no validated receipt.")
+            done.add(number)
+            completed_now += 1
+            print("  PASS: archive and matched workload validated.", flush=True)
+
+        for path, fingerprint in protocol["protected_original_files"].items():
+            require(sha(path) == fingerprint, f"Original input changed: {path}")
+
+        replay_done = sum(protocol["jobs"][n]["phase"] == "replay" for n in done)
+        extension_done = len(done) - replay_done
+        print("\nBATCH COMPLETE")
+        print("Replay checks:", replay_done, "/ 12")
+        print("Additional-design runs:", extension_done, "/ 1536")
+        print("Batch wall seconds:", round(time.perf_counter()-started, 2))
+        print("Experiment folder:", BASE)
+        print("Original input fingerprints unchanged.")
+        print("Completed runs will be reused on resumption.")
+
+parser = argparse.ArgumentParser()
+group = parser.add_mutually_exclusive_group(required=True)
+group.add_argument("--prepare", metavar="PROJECT")
+group.add_argument("--limit", type=int)
+group.add_argument("--worker", type=int)
+args = parser.parse_args()
+
+if args.prepare:
+    prepare(args.prepare)
+elif args.worker is not None:
+    worker(args.worker)
+else:
+    run_batch(args.limit)

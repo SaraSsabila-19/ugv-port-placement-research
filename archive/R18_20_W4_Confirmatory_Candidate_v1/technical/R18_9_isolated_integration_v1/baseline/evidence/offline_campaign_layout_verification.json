@@ -1,0 +1,198 @@
+{
+  "status": "STATIC_CHECKS_PASS_REVIEW_ONLY",
+  "baseline_id": "UM-W4-R18.8-CANDIDATE-V1",
+  "environment": {
+    "python": "3.13.5",
+    "networkx": "3.6.1",
+    "shapely": "2.1.2"
+  },
+  "original_fingerprints_verified": 8,
+  "w2_fingerprints_verified": 3,
+  "w2_layout": "campaign",
+  "w2_campaign_source_copies_checked": 7,
+  "source_unchanged": true,
+  "profiles_verified": [
+    {
+      "scenario": "nominal",
+      "cell": "A",
+      "profile_sha256": "704431b006b3c2196df626ee6034af592311af121222527f20cc17266bfae931",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced",
+      "profile_sha256": "313fb325209fd6685aa466db0b640df7cbb37c7c73e97b0eff2b9af22e585103",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_proportional",
+      "profile_sha256": "750c8b25963e859ba0c43e3218556eb4185390db9816b05e750e1caf08c36fa0",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "e434f7e18cfd8694af2b2e47d25b32ed5ed4617b46537e1f37134da5f2339d87",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "academic",
+      "cell": "A",
+      "profile_sha256": "b58806630b765028f2e9961a7fe7c68f15586cecc476aac73787f36510e0c378",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced",
+      "profile_sha256": "ec2ee8a2486d5e247949d79eba2871dc829619cd48ff933febc9546bcce9d41f",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_proportional",
+      "profile_sha256": "c587037f82d5ca9b0cf7d4cc843a238f390bb61f0c21a1a6c8524a328c17bfc4",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "506ad0c594c31643f8af88a963779530cfd1db44bb451891ba7a5e8b77060ad7",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A",
+      "profile_sha256": "fcf406775fe5a3719bb78aabef1dd2293fc31acdc3aa35206aca2af79ba918d7",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced",
+      "profile_sha256": "489214409561a938efb907827a9a1308614ac762f7f49ba1b7e59003086f9216",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_proportional",
+      "profile_sha256": "5d9f0e7533aa1328c92381185509b60a19a1e8260999b954aa6073a4433c04dc",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "1ad49fdf80ef4c18d6d9fdce4a6b0bf83264801305adf7518b67dda9a3e6549c",
+      "activation": "BLOCKED_REVIEW_ONLY"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "nominal",
+      "source_rows": 244,
+      "candidate_rows": 243,
+      "unique_positive_nodes": 179,
+      "source_weight": "172.9999999999999999999999999999999999999904",
+      "candidate_weight": "172.9999999999999999999999999999999999999904",
+      "moved_weight": "0.4693877551020408163265306122448979591837",
+      "eligible_round_trips": 1074,
+      "selected_round_trips": 537,
+      "reachable_ordered_OD_pairs": 31862
+    },
+    {
+      "scenario": "academic",
+      "source_rows": 244,
+      "candidate_rows": 243,
+      "unique_positive_nodes": 179,
+      "source_weight": "173.0000000000000000000000000000000000000005",
+      "candidate_weight": "173.0000000000000000000000000000000000000005",
+      "moved_weight": "0.8224489795918367346938775510204081632639",
+      "eligible_round_trips": 1074,
+      "selected_round_trips": 537,
+      "reachable_ordered_OD_pairs": 31862
+    },
+    {
+      "scenario": "hostel",
+      "source_rows": 244,
+      "candidate_rows": 243,
+      "unique_positive_nodes": 179,
+      "source_weight": "172.9999999999999999999999999999999999999914",
+      "candidate_weight": "172.9999999999999999999999999999999999999914",
+      "moved_weight": "0.3303326019694953848867034423376670530970",
+      "eligible_round_trips": 1074,
+      "selected_round_trips": 537,
+      "reachable_ordered_OD_pairs": 31862
+    }
+  ],
+  "lineage_rows_verified": 732,
+  "graph": {
+    "nodes": 331,
+    "directed_edges": 717,
+    "geometry_edges": 564,
+    "self_loops": 17,
+    "geometry_reversals_needed": 0,
+    "maximum_endpoint_error_m": 0.0,
+    "max_relative_geometry_vs_stored_edge_length_difference": 0.005551941195693446,
+    "distance_comparisons": 32041,
+    "max_distance_difference_m": 0.0,
+    "selected_directional_edge_route_checks": 1074,
+    "selected_path_representation_differences": 0
+  },
+  "eligible_depot_ids": [
+    "UM:P01",
+    "UM:P02",
+    "UM:P05",
+    "UM:P06",
+    "UM:P08",
+    "UM:P12"
+  ],
+  "selected_roles": [
+    "UM:P05",
+    "UM:P02",
+    "UM:P01"
+  ],
+  "ranked_triples": 20,
+  "selected_layout_metrics": {
+    "nominal": {
+      "optimistic_coverage": 1.0,
+      "pickup_m": 859.0546427214514,
+      "return_m": 773.0040195270616,
+      "pickup_catchments": {
+        "UM:P01": 0.4173029407040222,
+        "UM:P02": 0.3552835912389467,
+        "UM:P05": 0.22741346805703108
+      }
+    },
+    "academic": {
+      "optimistic_coverage": 1.0,
+      "pickup_m": 852.0932078549793,
+      "return_m": 760.9642147956353,
+      "pickup_catchments": {
+        "UM:P01": 0.4466900858169737,
+        "UM:P02": 0.3579088461683491,
+        "UM:P05": 0.19540106801467713
+      }
+    },
+    "hostel": {
+      "optimistic_coverage": 1.0,
+      "pickup_m": 909.7749538950991,
+      "return_m": 793.3473898050355,
+      "pickup_catchments": {
+        "UM:P01": 0.4274671962487827,
+        "UM:P02": 0.34559541099716495,
+        "UM:P05": 0.22693739275405234
+      }
+    }
+  },
+  "remapping_approved": false,
+  "runtime_enabled": false,
+  "simulation_authorised": false,
+  "simulations_executed": 0,
+  "remaining_gates": [
+    "EXPLICIT_REMAP_AND_ROLE_APPROVAL",
+    "LIVE_PINNED_ENVIRONMENT_AND_INPUT_CHECK",
+    "RUNTIME_WIRING_AND_DYNAMIC_TESTS",
+    "LEGACY_REPLAY_PARITY",
+    "STORAGE_GATE",
+    "PROTOCOL_FREEZE_AND_SIMULATION_APPROVAL"
+  ]
+}

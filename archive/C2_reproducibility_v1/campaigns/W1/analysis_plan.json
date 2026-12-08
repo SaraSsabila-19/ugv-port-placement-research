@@ -1,0 +1,10 @@
+{
+  "version": 3,
+  "seed_count": 64,
+  "primary": "dA(E3,150)",
+  "families": {"primary": 1, "energy_sensitivity": 7, "site_total": 6, "operational": 8, "operating_point": 6},
+  "interval": "Two-sided paired t, df=63, Bonferroni within each family, alpha=0.05; no joint study-wide coverage claim",
+  "endpoint": "Unserved per 100, equally averaged across 3 scenarios and 2 dispatch policies within each matched seed",
+  "descriptive_bootstrap": {"family": "operating_point", "resamples": 10000, "rng": "numpy PCG64", "seed": 20261122, "percentile": [2.5,97.5], "sign_zero_tolerance": 1e-12, "scope": "descriptive only, not an additional significance family; resample entire matched seed indices"},
+  "missing": "Refuse incomplete, duplicate or invalid receipts; exclude all 48 replays; no imputation"
+}

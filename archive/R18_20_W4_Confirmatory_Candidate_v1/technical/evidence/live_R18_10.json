@@ -1,0 +1,439 @@
+{
+  "status": "DIRECTED_FULL_APP_STARTUP_PASS_EXPERIMENTS_BLOCKED",
+  "source_fingerprints_verified": 26,
+  "r18_9_reconciled": true,
+  "guarded_app_sha256": "86b01604443978687e8b4f01c4643f8239635cd529b3dd98d0c4ede051711f62",
+  "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+  "guarded_entry_points": [
+    "SharedRideEngine.advance",
+    "SharedRideEngine.dispatch",
+    "SharedRideEngine.step",
+    "_v2_scheduler_step_atomic",
+    "ensure_scheduler_running",
+    "headless_main",
+    "on_start",
+    "prepare_run_output_files",
+    "reset_run_state",
+    "reset_to_trial",
+    "run_experiment_batch",
+    "run_headless",
+    "scheduler_loop",
+    "start_experiment_batch"
+  ],
+  "directional_arithmetic_fixture": "PASS",
+  "full_app_imported": true,
+  "profiles": [
+    {
+      "scenario": "nominal",
+      "cell": "A",
+      "profile_sha256": "704431b006b3c2196df626ee6034af592311af121222527f20cc17266bfae931",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "8860a07657c729da0c710fdbe40f5c6d4d8feb9b3a6aeaa878d2d55fe12a648d",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "nominal",
+        "cell": "A",
+        "profile_sha256": "704431b006b3c2196df626ee6034af592311af121222527f20cc17266bfae931",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced",
+      "profile_sha256": "313fb325209fd6685aa466db0b640df7cbb37c7c73e97b0eff2b9af22e585103",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "60a7e7a4195e743e0af421aab64eb98de439012acdc62c8e84069745ddc0a5f5",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "nominal",
+        "cell": "A_balanced",
+        "profile_sha256": "313fb325209fd6685aa466db0b640df7cbb37c7c73e97b0eff2b9af22e585103",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_proportional",
+      "profile_sha256": "750c8b25963e859ba0c43e3218556eb4185390db9816b05e750e1caf08c36fa0",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "83987dcd3f341124657e2c2c841b7c730f442fb51b2f236e7dabaecab66dd76b",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "nominal",
+        "cell": "A_proportional",
+        "profile_sha256": "750c8b25963e859ba0c43e3218556eb4185390db9816b05e750e1caf08c36fa0",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "e434f7e18cfd8694af2b2e47d25b32ed5ed4617b46537e1f37134da5f2339d87",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "6f95481138a9d45ad1cc8c02b3b9dd6039f895486279f74c3636a24abd5ceebf",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "nominal",
+        "cell": "A_balanced_unequal_fleet",
+        "profile_sha256": "e434f7e18cfd8694af2b2e47d25b32ed5ed4617b46537e1f37134da5f2339d87",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "academic",
+      "cell": "A",
+      "profile_sha256": "b58806630b765028f2e9961a7fe7c68f15586cecc476aac73787f36510e0c378",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "e3ff0a498ae92bd62f91091c0e4422889f58b843e904de0ce75030ea433cb783",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "academic",
+        "cell": "A",
+        "profile_sha256": "b58806630b765028f2e9961a7fe7c68f15586cecc476aac73787f36510e0c378",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced",
+      "profile_sha256": "ec2ee8a2486d5e247949d79eba2871dc829619cd48ff933febc9546bcce9d41f",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "f6a685fc7dfd066798b5b4ae52ca8ef33b77f93412e3f71a7806ff1380140199",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "academic",
+        "cell": "A_balanced",
+        "profile_sha256": "ec2ee8a2486d5e247949d79eba2871dc829619cd48ff933febc9546bcce9d41f",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_proportional",
+      "profile_sha256": "c587037f82d5ca9b0cf7d4cc843a238f390bb61f0c21a1a6c8524a328c17bfc4",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "d775621e0f8fff9f3b05fe55b3dd3b17a3f9a1b1e64caed40743027e7c0ea9b7",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "academic",
+        "cell": "A_proportional",
+        "profile_sha256": "c587037f82d5ca9b0cf7d4cc843a238f390bb61f0c21a1a6c8524a328c17bfc4",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "506ad0c594c31643f8af88a963779530cfd1db44bb451891ba7a5e8b77060ad7",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "af1d84abc138255da85323c99dfc3ca1f574df404ad185b6d0d3ba741f05c716",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "academic",
+        "cell": "A_balanced_unequal_fleet",
+        "profile_sha256": "506ad0c594c31643f8af88a963779530cfd1db44bb451891ba7a5e8b77060ad7",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A",
+      "profile_sha256": "fcf406775fe5a3719bb78aabef1dd2293fc31acdc3aa35206aca2af79ba918d7",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "04689c6a983de448b2e6d1d8534de65b01d2d97b2f536aa557eca8cd0ee2e036",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "hostel",
+        "cell": "A",
+        "profile_sha256": "fcf406775fe5a3719bb78aabef1dd2293fc31acdc3aa35206aca2af79ba918d7",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced",
+      "profile_sha256": "489214409561a938efb907827a9a1308614ac762f7f49ba1b7e59003086f9216",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "eabdc233c65fe1f4cc1198f8fa5e509794eb5152e8bffaaf574b9834113d09a0",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "hostel",
+        "cell": "A_balanced",
+        "profile_sha256": "489214409561a938efb907827a9a1308614ac762f7f49ba1b7e59003086f9216",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_proportional",
+      "profile_sha256": "5d9f0e7533aa1328c92381185509b60a19a1e8260999b954aa6073a4433c04dc",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "10458fd743c22f881e57cd7e7367598c1d986f734bac99bce0a7f48fc602cbcb",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "hostel",
+        "cell": "A_proportional",
+        "profile_sha256": "5d9f0e7533aa1328c92381185509b60a19a1e8260999b954aa6073a4433c04dc",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "1ad49fdf80ef4c18d6d9fdce4a6b0bf83264801305adf7518b67dda9a3e6549c",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "63a586c4d77f2e0c0f3acf1c457c2ed38b714e8ec063b7c18f3df1f91844d35e",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "hostel",
+        "cell": "A_balanced_unequal_fleet",
+        "profile_sha256": "1ad49fdf80ef4c18d6d9fdce4a6b0bf83264801305adf7518b67dda9a3e6549c",
+        "wiring_script_sha256": "bea0ce18014aaf62ddf5a808f138d084c8c5892dc85953ab681b875915d25989",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    }
+  ],
+  "experimental_simulations_executed": 0,
+  "legacy_replays_executed": 0,
+  "simulation_authorised": false,
+  "runtime_enabled": false,
+  "scenario_checks": [
+    {
+      "scenario": "nominal",
+      "nodes": 331,
+      "edges": 717,
+      "directed": true,
+      "reference_depot": "UM:P12",
+      "eligible_depots": 6,
+      "leg_prediction_fixtures": [
+        {
+          "from": 5738067756,
+          "to": 475484761,
+          "distance_m": 716.4790086866614,
+          "duration_s": 123.17652041083596,
+          "predicted_energy_Wh": 33.418108699655036,
+          "phase_energy_Wh": 33.41810869965532
+        },
+        {
+          "from": 475484761,
+          "to": 5738067756,
+          "distance_m": 836.7889290320863,
+          "duration_s": 142.86359828554197,
+          "predicted_energy_Wh": 38.1506787285841,
+          "phase_energy_Wh": 38.150678728584346
+        }
+      ],
+      "negative_execution_guards": 3
+    },
+    {
+      "scenario": "academic",
+      "nodes": 331,
+      "edges": 717,
+      "directed": true,
+      "reference_depot": "UM:P12",
+      "eligible_depots": 6,
+      "leg_prediction_fixtures": [
+        {
+          "from": 5738067756,
+          "to": 475484761,
+          "distance_m": 716.4790086866614,
+          "duration_s": 123.17652041083596,
+          "predicted_energy_Wh": 33.418108699655036,
+          "phase_energy_Wh": 33.41810869965532
+        },
+        {
+          "from": 475484761,
+          "to": 5738067756,
+          "distance_m": 836.7889290320863,
+          "duration_s": 142.86359828554197,
+          "predicted_energy_Wh": 38.1506787285841,
+          "phase_energy_Wh": 38.150678728584346
+        }
+      ],
+      "negative_execution_guards": 3
+    },
+    {
+      "scenario": "hostel",
+      "nodes": 331,
+      "edges": 717,
+      "directed": true,
+      "reference_depot": "UM:P01",
+      "eligible_depots": 6,
+      "leg_prediction_fixtures": [
+        {
+          "from": 5738067756,
+          "to": 475484761,
+          "distance_m": 716.4790086866614,
+          "duration_s": 123.17652041083596,
+          "predicted_energy_Wh": 33.418108699655036,
+          "phase_energy_Wh": 33.41810869965532
+        },
+        {
+          "from": 475484761,
+          "to": 5738067756,
+          "distance_m": 836.7889290320863,
+          "duration_s": 142.86359828554197,
+          "predicted_energy_Wh": 38.1506787285841,
+          "phase_energy_Wh": 38.150678728584346
+        }
+      ],
+      "negative_execution_guards": 3
+    }
+  ],
+  "full_environment_packages_verified": 43
+}

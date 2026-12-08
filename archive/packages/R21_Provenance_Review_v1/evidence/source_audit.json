@@ -1,0 +1,227 @@
+{
+  "energy_source_decision_sha256": "e2d86ee0ea8cef708ce117a5bd06da8b33753089d251b970e946700483e1246a",
+  "new_simulations": 0,
+  "public_release_authorised": false,
+  "r20_report_sha256": "b0ecbf46811b280fffc272ae99d9019cc2ea2486eb16ab9b5f3a26cfd473bbab",
+  "status": "R21_ARCHIVED_PROVENANCE_VERIFIED_PUBLIC_RELEASE_PENDING",
+  "um": {
+    "boundary_licence_notice": "Data \u00a9 OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+    "boundary_manifest.json": {
+      "area_km2": 3.0646989918324192,
+      "boundary_sha256": "3d6bc902379221b4bb6348a832279ecec6ee7904ec87b41b6e93883bc6cbf958",
+      "boundary_source": "https://nominatim.openstreetmap.org/lookup?osm_ids=R4046604&format=jsonv2&polygon_geojson=1",
+      "bounds": [
+        101.6367031,
+        3.1107941,
+        101.6633584,
+        3.1378355
+      ],
+      "geometry_type": "MultiPolygon",
+      "network": "Universiti Malaya",
+      "osm_relation": 4046604,
+      "requested_road_snapshot_utc": "2026-11-01T00:00:00Z",
+      "retrieved_utc": "2026-11-22T05:16:49.505269+00:00"
+    },
+    "derived_manifest": {
+      "depot_count": 12,
+      "files": {
+        "UM_depot_registry.json": "888167fcd604d8b6d73b9b2b85e919e12bef3a9f393bf22a33ca89e6f6f408fb",
+        "academic_hotspot_locations.csv": "8eee48407b25e7b1465022697d0ba64d0bc7b609df01bad8243653c42f50ba21",
+        "hostel_hotspot_locations.csv": "45939950e6cf647e2e0be0f9ab7935f231b461daceae0ffa6d4ffc3cbb11fbda",
+        "nominal_hotspot_locations.csv": "7ec62b4f1cab6f552e756d0184cc00c5d428d1010debfad6234432ae2a970733"
+      },
+      "nominal_category_nodes": {
+        "Academic": 147,
+        "Hostel": 31,
+        "Other": 66
+      },
+      "nominal_category_weights": {
+        "Academic": 69.0,
+        "Hostel": 30.0,
+        "Other": 74.0
+      },
+      "scenario_metrics": {
+        "academic": {
+          "epsilon": 0.49903846153846154,
+          "node_total_variation": 0.2
+        },
+        "hostel": {
+          "epsilon": 0.2962479349345533,
+          "node_total_variation": 0.2
+        },
+        "nominal": {
+          "node_total_variation": 0.0
+        }
+      },
+      "source_audit_sha256": "7677772b30d17222c1fb3f1b703278dcb59b93462658d339d941cbb01a614240"
+    },
+    "exact_original_query_verified": false,
+    "feature_manifest.json": {
+      "amenity": {
+        "bicycle_parking": 3,
+        "cafe": 20,
+        "clinic": 1,
+        "college": 31,
+        "fast_food": 10,
+        "food_court": 1,
+        "hospital": 1,
+        "library": 10,
+        "motorcycle_parking": 7,
+        "parking": 82,
+        "place_of_worship": 4,
+        "restaurant": 6,
+        "shelter": 9,
+        "theatre": 1,
+        "toilets": 5,
+        "university": 15,
+        "waste_disposal": 6,
+        "waste_transfer_station": 1
+      },
+      "building": {
+        "apartments": 7,
+        "carport": 3,
+        "college": 4,
+        "commercial": 1,
+        "construction": 1,
+        "dormitory": 75,
+        "farm_auxiliary": 1,
+        "garage": 1,
+        "grandstand": 3,
+        "greenhouse": 4,
+        "guardhouse": 1,
+        "hall": 1,
+        "hospital": 3,
+        "house": 5,
+        "mosque": 9,
+        "no": 1,
+        "parking": 1,
+        "retail": 3,
+        "roof": 169,
+        "service": 5,
+        "tree_house": 1,
+        "university": 384,
+        "warehouse": 1,
+        "yes": 158
+      },
+      "features_sha256": "2b4d8e2e9cbd573082016102b91521ec87b0f29caaa4883b30b28eaae6f32e4f",
+      "leisure": {
+        "fitness_station": 1,
+        "picth": 1,
+        "pitch": 92,
+        "sports_centre": 1,
+        "sports_hall": 3
+      },
+      "query_tags": {
+        "amenity": [
+          "parking",
+          "university",
+          "college",
+          "library",
+          "food_court",
+          "cafe",
+          "restaurant",
+          "hospital",
+          "clinic",
+          "bus_station"
+        ],
+        "building": true,
+        "leisure": [
+          "sports_centre",
+          "stadium",
+          "pitch"
+        ],
+        "tourism": "hostel"
+      },
+      "snapshot_utc": "2026-11-01T00:00:00Z",
+      "total_features": 1084,
+      "tourism": {
+        "attraction": 1,
+        "museum": 2
+      }
+    },
+    "graph": {
+      "edge_default": "directed",
+      "edges": 717,
+      "metadata": {
+        "created_date": "2026-11-22 13:19:48",
+        "created_with": "OSMnx 2.1.1",
+        "crs": "epsg:4326",
+        "simplified": "True"
+      },
+      "nodes": 331
+    },
+    "graph_manifest.json": {
+      "all_edges": 774,
+      "all_nodes": 376,
+      "components": 15,
+      "connected": true,
+      "graph_sha256": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80",
+      "network_type": "drive_service",
+      "osmnx_version": "2.1.1",
+      "retained_directed_edges": 717,
+      "retained_node_percent": 88.03191489361703,
+      "retained_nodes": 331,
+      "retained_undirected_edges": 419,
+      "snapshot_utc": "2026-11-01T00:00:00Z"
+    },
+    "overpass_cache": [
+      {
+        "elements": 16012,
+        "member": "w4_network_input_staging_v1/feature_acquisition_v1/overpass_cache/f8d94a39fd30dbd0cb0373273068c94a319caecf.json",
+        "osm3s": {
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+          "timestamp_osm_base": "2026-11-22T05:21:01Z"
+        },
+        "sha256": "ce50ad43f62ec08cdccfa103acd495397c18322f827263d9f6fa4d8babcc72e4"
+      },
+      {
+        "elements": 10291,
+        "member": "w4_network_input_staging_v1/graph_acquisition_v1/overpass_cache/6c749121c71e5618712cd06e46655bbdba4c2ef6.json",
+        "osm3s": {
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+          "timestamp_osm_base": "2026-11-22T05:17:56Z"
+        },
+        "sha256": "5a27a7fd15e0d5cdf42e93631e1d5dbf3e6b2321cf4b57e50403dc8e148be1bb"
+      }
+    ],
+    "source_hashes": {
+      "UM_boundary_response.json": "3d6bc902379221b4bb6348a832279ecec6ee7904ec87b41b6e93883bc6cbf958",
+      "UM_depot_registry.json": "888167fcd604d8b6d73b9b2b85e919e12bef3a9f393bf22a33ca89e6f6f408fb",
+      "UM_feature_snapping_audit.csv": "7677772b30d17222c1fb3f1b703278dcb59b93462658d339d941cbb01a614240",
+      "UM_features.geojson": "2b4d8e2e9cbd573082016102b91521ec87b0f29caaa4883b30b28eaae6f32e4f",
+      "UM_road_graph.graphml": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80",
+      "academic_hotspot_locations.csv": "8eee48407b25e7b1465022697d0ba64d0bc7b609df01bad8243653c42f50ba21",
+      "hostel_hotspot_locations.csv": "45939950e6cf647e2e0be0f9ab7935f231b461daceae0ffa6d4ffc3cbb11fbda",
+      "nominal_hotspot_locations.csv": "7ec62b4f1cab6f552e756d0184cc00c5d428d1010debfad6234432ae2a970733"
+    }
+  },
+  "utp": {
+    "acquisition_query_and_hotspot_generator_verified": false,
+    "graph": {
+      "edge_default": "directed",
+      "edges": 1237,
+      "metadata": {
+        "created_date": "2026-07-24 20:27:52",
+        "created_with": "OSMnx 2.1.0",
+        "crs": "epsg:4326",
+        "simplified": "True"
+      },
+      "nodes": 474
+    },
+    "nominal_hotspots": {
+      "blank_weight_rows": 1,
+      "positive_nodes": 73,
+      "positive_rows": 86,
+      "rows": 87,
+      "total_positive_weight": 173.0
+    },
+    "runtime_undirected_conversion_documented": true,
+    "source_hashes": {
+      "app.py": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+      "charging_port_allocator.py": "e8e9ed9297d3a1dd79849b0ab0ff226cecf165df99fd744e2200d2fca4bc9237",
+      "flexible_depot_policy.py": "8bad5d8ab0edd9236bd6d16596606f4fd7b17dfed89699615f9e4feb6aae2bdc",
+      "hotspot_locations.csv": "6a55a275f2ac18ab383d2efcd67a31250602503a62fa3c5bf2f3f504ae0b979d",
+      "utp_graph.graphml": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4"
+    }
+  }
+}

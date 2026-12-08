@@ -1,0 +1,54 @@
+{
+  "status": "R22C_FIX1_PARSER_PARITY_PASS_LIVE_EXPORT_PENDING",
+  "original_zip_sha256": "150723848925b46d06a8048a7b5bc85ebe7614487cba838431fe5966cf6358bf",
+  "original_exporter_sha256": "f632e80964c5cca63520d0b4aea11f3f1cf4ca3a4f0e1465fd65824d8df04a8c",
+  "fixed_exporter_sha256": "9a413f7e452dd7bbc09e28fa56dbe42b9f2b15f0b097d115f34693b15d0e1ae4",
+  "frozen_app_sha256": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+  "scenario_tests": [
+    {
+      "scenario": "nominal",
+      "source_sha256": "6a55a275f2ac18ab383d2efcd67a31250602503a62fa3c5bf2f3f504ae0b979d",
+      "rows": 87,
+      "blank_weights": 1,
+      "zero_weights": 0,
+      "positive_nodes": 73,
+      "total_weight": 173.0,
+      "exact_frozen_weight_map_match": true
+    },
+    {
+      "scenario": "academic",
+      "source_sha256": "dfbc5a387e9ebc8198e5b7d6307f87b43961f93d7850d5f4996e601845dad281",
+      "rows": 87,
+      "blank_weights": 0,
+      "zero_weights": 1,
+      "positive_nodes": 73,
+      "total_weight": 173.0,
+      "exact_frozen_weight_map_match": true
+    },
+    {
+      "scenario": "hostel",
+      "source_sha256": "4c680cae22cfd9a50e4b7a7e3a2489f386ead5edb80679244e1fd1ba594d7f25",
+      "rows": 87,
+      "blank_weights": 0,
+      "zero_weights": 1,
+      "positive_nodes": 73,
+      "total_weight": 173.0,
+      "exact_frozen_weight_map_match": true
+    }
+  ],
+  "synthetic_positive": 1,
+  "synthetic_negative": [
+    "negative",
+    "nan",
+    "infinite",
+    "nonnumeric",
+    "unknown_node_blank",
+    "fractional_node",
+    "truncated_row",
+    "excess_columns"
+  ],
+  "original_files_modified": 0,
+  "new_simulations": 0,
+  "full_live_export_tested": false,
+  "osmnx_conversion_tested_here": false
+}

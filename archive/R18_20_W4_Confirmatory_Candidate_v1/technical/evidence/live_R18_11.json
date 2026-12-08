@@ -1,0 +1,801 @@
+{
+  "status": "COMPONENT_FIXTURES_PASS_EXPERIMENTS_BLOCKED",
+  "source_fingerprints_verified": 26,
+  "r18_9_reconciled": true,
+  "guarded_app_sha256": "86b01604443978687e8b4f01c4643f8239635cd529b3dd98d0c4ede051711f62",
+  "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+  "guarded_entry_points": [
+    "SharedRideEngine.advance",
+    "SharedRideEngine.dispatch",
+    "SharedRideEngine.step",
+    "_v2_scheduler_step_atomic",
+    "ensure_scheduler_running",
+    "headless_main",
+    "on_start",
+    "prepare_run_output_files",
+    "reset_run_state",
+    "reset_to_trial",
+    "run_experiment_batch",
+    "run_headless",
+    "scheduler_loop",
+    "start_experiment_batch"
+  ],
+  "directional_arithmetic_fixture": "PASS",
+  "full_app_imported": true,
+  "profiles": [
+    {
+      "scenario": "nominal",
+      "cell": "A",
+      "profile_sha256": "704431b006b3c2196df626ee6034af592311af121222527f20cc17266bfae931",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "06815e8fd808d6d87c189116342a3a9296c1f7723420aa8aea51dc0af83ff41d",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "nominal",
+        "cell": "A",
+        "profile_sha256": "704431b006b3c2196df626ee6034af592311af121222527f20cc17266bfae931",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced",
+      "profile_sha256": "313fb325209fd6685aa466db0b640df7cbb37c7c73e97b0eff2b9af22e585103",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "d364d1eb409de34570278a62b4ae27bf7c57cd05eac31c5faaa3c9cf896f01b9",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "nominal",
+        "cell": "A_balanced",
+        "profile_sha256": "313fb325209fd6685aa466db0b640df7cbb37c7c73e97b0eff2b9af22e585103",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_proportional",
+      "profile_sha256": "750c8b25963e859ba0c43e3218556eb4185390db9816b05e750e1caf08c36fa0",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "7cc554ce15f8bf8562c6cd9073187566485e799d6fd0c7d2d20b88449724b144",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "nominal",
+        "cell": "A_proportional",
+        "profile_sha256": "750c8b25963e859ba0c43e3218556eb4185390db9816b05e750e1caf08c36fa0",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "e434f7e18cfd8694af2b2e47d25b32ed5ed4617b46537e1f37134da5f2339d87",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "100c2fab737a2a955c709dd70b7ad5de0d5b30c0f564d32e319a12b9af25386f",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "nominal",
+        "cell": "A_balanced_unequal_fleet",
+        "profile_sha256": "e434f7e18cfd8694af2b2e47d25b32ed5ed4617b46537e1f37134da5f2339d87",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "academic",
+      "cell": "A",
+      "profile_sha256": "b58806630b765028f2e9961a7fe7c68f15586cecc476aac73787f36510e0c378",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "c740642a6de3dfc7ed1184292d66d814849dca3bc4b025a8bab72fd3c18c1726",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "academic",
+        "cell": "A",
+        "profile_sha256": "b58806630b765028f2e9961a7fe7c68f15586cecc476aac73787f36510e0c378",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced",
+      "profile_sha256": "ec2ee8a2486d5e247949d79eba2871dc829619cd48ff933febc9546bcce9d41f",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "c6ddb92ffbfb9f6379f7d6ed9cfcffb14d2eb65ac29c511008986ce32d8d6525",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "academic",
+        "cell": "A_balanced",
+        "profile_sha256": "ec2ee8a2486d5e247949d79eba2871dc829619cd48ff933febc9546bcce9d41f",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_proportional",
+      "profile_sha256": "c587037f82d5ca9b0cf7d4cc843a238f390bb61f0c21a1a6c8524a328c17bfc4",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "b7788382e0fa323d0180f8dd20d2e82324ee7fa752bc1733d5b032b36213e811",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "academic",
+        "cell": "A_proportional",
+        "profile_sha256": "c587037f82d5ca9b0cf7d4cc843a238f390bb61f0c21a1a6c8524a328c17bfc4",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "506ad0c594c31643f8af88a963779530cfd1db44bb451891ba7a5e8b77060ad7",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "534fd678e5a28618e2f4f6495311ff456c750724dcf2d803825911baf524507b",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "academic",
+        "cell": "A_balanced_unequal_fleet",
+        "profile_sha256": "506ad0c594c31643f8af88a963779530cfd1db44bb451891ba7a5e8b77060ad7",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A",
+      "profile_sha256": "fcf406775fe5a3719bb78aabef1dd2293fc31acdc3aa35206aca2af79ba918d7",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "4425abb88e5d068d1c820aa8c73d2f27b506bb200cf179bf66ea244c98645aeb",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "hostel",
+        "cell": "A",
+        "profile_sha256": "fcf406775fe5a3719bb78aabef1dd2293fc31acdc3aa35206aca2af79ba918d7",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced",
+      "profile_sha256": "489214409561a938efb907827a9a1308614ac762f7f49ba1b7e59003086f9216",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "9bd5698b6a2b6a4e2718cc1941d75fcf4a9f8223e5ae8f8eea2348ec1888fd00",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "hostel",
+        "cell": "A_balanced",
+        "profile_sha256": "489214409561a938efb907827a9a1308614ac762f7f49ba1b7e59003086f9216",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_proportional",
+      "profile_sha256": "5d9f0e7533aa1328c92381185509b60a19a1e8260999b954aa6073a4433c04dc",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "metadata_sha256": "b48a1925b167e4bf8ed4822c3ba93ddd70cd9705f279197d6d7c140c24c39c11",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "hostel",
+        "cell": "A_proportional",
+        "profile_sha256": "5d9f0e7533aa1328c92381185509b60a19a1e8260999b954aa6073a4433c04dc",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "1ad49fdf80ef4c18d6d9fdce4a6b0bf83264801305adf7518b67dda9a3e6549c",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "metadata_sha256": "ba1ca742870a65a93481d4fb9eb9c806316ab74aa2127cb70d54af1e69ec905c",
+      "network_validation": {
+        "network_id": "UM",
+        "routing_mode": "directed",
+        "scenario": "hostel",
+        "cell": "A_balanced_unequal_fleet",
+        "profile_sha256": "1ad49fdf80ef4c18d6d9fdce4a6b0bf83264801305adf7518b67dda9a3e6549c",
+        "wiring_script_sha256": "af5e03412b17c45e09df242562b5a66e957c00839cc0d5dd99a8d5f05c2a4886",
+        "approval_id": "R18.9-APPROVAL-20261204",
+        "simulation_authorised": false,
+        "validation_only": true
+      }
+    }
+  ],
+  "experimental_simulations_executed": 0,
+  "legacy_replays_executed": 0,
+  "simulation_authorised": false,
+  "runtime_enabled": false,
+  "component_fixtures": [
+    {
+      "scenario": "nominal",
+      "cell": "A",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_proportional",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced_unequal_fleet",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "academic",
+      "cell": "A",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_proportional",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced_unequal_fleet",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_proportional",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced_unequal_fleet",
+      "legs": [
+        {
+          "source": 5738067756,
+          "destination": 475484761,
+          "distance_m": 716.479008686656,
+          "duration_s": 123.17652041083619,
+          "energy_Wh": 33.418108699655065,
+          "predicted_energy_Wh": 33.418108699655036,
+          "rounding_residual_m": 5.2495355216610965e-12
+        },
+        {
+          "source": 475484761,
+          "destination": 5738067756,
+          "distance_m": 836.7889290320782,
+          "duration_s": 142.8635982855416,
+          "energy_Wh": 38.15067872858398,
+          "predicted_energy_Wh": 38.1506787285841,
+          "rounding_residual_m": 8.187039241172745e-12
+        }
+      ],
+      "chosen_station": "UM:P05",
+      "charging_energy_Wh": 10.270833333333485,
+      "grid_energy_Wh": 13.888888888889086,
+      "allocator_grants": 6,
+      "negative_controls": 3,
+      "engine_advance_called": false
+    }
+  ],
+  "scenario_checks": [
+    {
+      "scenario": "nominal",
+      "nodes": 331,
+      "edges": 717,
+      "directed": true,
+      "reference_depot": "UM:P12",
+      "eligible_depots": 6,
+      "leg_prediction_fixtures": [
+        {
+          "from": 5738067756,
+          "to": 475484761,
+          "distance_m": 716.4790086866614,
+          "duration_s": 123.17652041083596,
+          "predicted_energy_Wh": 33.418108699655036,
+          "phase_energy_Wh": 33.41810869965532
+        },
+        {
+          "from": 475484761,
+          "to": 5738067756,
+          "distance_m": 836.7889290320863,
+          "duration_s": 142.86359828554197,
+          "predicted_energy_Wh": 38.1506787285841,
+          "phase_energy_Wh": 38.150678728584346
+        }
+      ],
+      "negative_execution_guards": 3
+    },
+    {
+      "scenario": "academic",
+      "nodes": 331,
+      "edges": 717,
+      "directed": true,
+      "reference_depot": "UM:P12",
+      "eligible_depots": 6,
+      "leg_prediction_fixtures": [
+        {
+          "from": 5738067756,
+          "to": 475484761,
+          "distance_m": 716.4790086866614,
+          "duration_s": 123.17652041083596,
+          "predicted_energy_Wh": 33.418108699655036,
+          "phase_energy_Wh": 33.41810869965532
+        },
+        {
+          "from": 475484761,
+          "to": 5738067756,
+          "distance_m": 836.7889290320863,
+          "duration_s": 142.86359828554197,
+          "predicted_energy_Wh": 38.1506787285841,
+          "phase_energy_Wh": 38.150678728584346
+        }
+      ],
+      "negative_execution_guards": 3
+    },
+    {
+      "scenario": "hostel",
+      "nodes": 331,
+      "edges": 717,
+      "directed": true,
+      "reference_depot": "UM:P01",
+      "eligible_depots": 6,
+      "leg_prediction_fixtures": [
+        {
+          "from": 5738067756,
+          "to": 475484761,
+          "distance_m": 716.4790086866614,
+          "duration_s": 123.17652041083596,
+          "predicted_energy_Wh": 33.418108699655036,
+          "phase_energy_Wh": 33.41810869965532
+        },
+        {
+          "from": 475484761,
+          "to": 5738067756,
+          "distance_m": 836.7889290320863,
+          "duration_s": 142.86359828554197,
+          "predicted_energy_Wh": 38.1506787285841,
+          "phase_energy_Wh": 38.150678728584346
+        }
+      ],
+      "negative_execution_guards": 3
+    }
+  ],
+  "full_environment_packages_verified": 43
+}

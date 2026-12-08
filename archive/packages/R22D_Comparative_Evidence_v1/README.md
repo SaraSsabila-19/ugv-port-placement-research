@@ -1,0 +1,6 @@
+# R22D — Comparative evidence reconciliation
+Private research review package; no public redistribution clearance.
+Contains six original UTP evidence files, five original UM files, the prior R22A UM coverage table, the original seed contrasts and M8 results, revised R22C manuscript insertions, and three newly reconstructed comparison tables.
+Run `python reproduce.py /path/to/C2_UGV_Reproducibility_Deposit_v1_REVIEW.zip` with pandas and NumPy to verify original archived W2 receipts, compare the exports and reproduce the derived tables. The C2 ZIP is an external dependency and not duplicated here. The script writes derived outputs only; do not run against original research folders.
+Live audit checks on Ubuntu are distinguished from this export-level verification. Four selected W2 raw files per job were hashed on Ubuntu; the current reconciliation does not reread those raw payloads or reroute the graphs. UM weight and request coverage estimates are retained from the earlier R22A verification, and its static node counts/maxima are rechecked. Counts and throughput summaries are descriptive; the primary frozen results remain unchanged.
+Next: R23 figures and tables may begin. Full-text literature checks (especially L05/L11) and rights/availability clearance remain open. Final manuscript review and insertion still required.

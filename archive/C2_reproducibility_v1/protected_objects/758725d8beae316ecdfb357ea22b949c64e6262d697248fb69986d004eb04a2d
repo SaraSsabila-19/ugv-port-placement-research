@@ -1,0 +1,223 @@
+{
+  "confirmatory_inference": {
+    "A_superiority_rule": "Lower bound > 0",
+    "B_superiority_rule": "Upper bound < 0",
+    "direction_favoring_B": "Delta < 0",
+    "estimand": "Delta = max_s E[unserved_B,s] - max_s E[unserved_A,s]",
+    "independent_unit": "Held-out trial seed",
+    "limitations": "Paired t intervals use a large-sample approximation; Bonferroni propagation is conservative",
+    "lower_bound": "max_s min_t lower_bound(B_s - A_t)",
+    "no_posthoc_primary_changes": true,
+    "otherwise": "Inconclusive for directional superiority",
+    "paired_contrasts": "Nine contrasts E[U_B,s - U_A,t] for all ordered pairs of three primary scenarios",
+    "same_A_B_design": "Delta structurally equals zero; report identical design without duplicate simulations",
+    "simultaneous_interval": "Nine two-sided Bonferroni-adjusted 95% paired t intervals, df=127, critical quantile t_(1-0.05/(2*9),127)",
+    "upper_bound": "max_s min_t upper_bound(B_s - A_t)",
+    "within_seed_aggregation": "Average greedy and hungarian for each design-scenario-seed"
+  },
+  "freeze_record": {
+    "amendment_rule": "Never edit this frozen file. Any necessary change requires a separately versioned, justified amendment that preserves the original protocol and its checksum.",
+    "freeze_version": 1,
+    "frozen_from": "protocol_draft_v1.json",
+    "heldout_outcomes_accessed_at_freeze": false,
+    "main_experiment_outcomes_available_at_freeze": false,
+    "original_draft_sha256": "dd6d91733128f11329fe85fdfe29dafbc2d595cfdf20c5e2e8d3d906b03ec8d6",
+    "pilot_outcomes_excluded_from_main_objectives": true
+  },
+  "physical_design": {
+    "active_depots": 3,
+    "candidate_parking_sites": 21,
+    "catalog_size": 13300,
+    "charging_ports_total": 6,
+    "initial_vehicles_per_depot": 4,
+    "minimum_ports_per_active_depot": 1,
+    "starting_designs_in_order": [
+      {
+        "ports": [
+          2,
+          2,
+          2
+        ],
+        "sites": [
+          "P02",
+          "P07",
+          "P16"
+        ]
+      },
+      {
+        "ports": [
+          2,
+          2,
+          2
+        ],
+        "sites": [
+          "P02",
+          "P08",
+          "P16"
+        ]
+      },
+      {
+        "ports": [
+          2,
+          2,
+          2
+        ],
+        "sites": [
+          "P06",
+          "P08",
+          "P16"
+        ]
+      }
+    ],
+    "vehicles_total": 12
+  },
+  "purpose": "Compare mean-scenario and worst-scenario optimization under identical simulation-information budgets.",
+  "replicate_integrity": {
+    "canonical_hash_matching": "Identical across designs and algorithms within each scenario-seed pair; not across scenarios",
+    "full_evaluation_before_search_update": true,
+    "key": [
+      "scenario_id",
+      "trial_seed",
+      "algorithm"
+    ],
+    "matched_across_designs": true,
+    "pilot_development_heldout_separation": true
+  },
+  "scenarios": {
+    "academic_csv_sha256": "dfbc5a387e9ebc8198e5b7d6307f87b43961f93d7850d5f4996e601845dad281",
+    "hostel_csv_sha256": "4c680cae22cfd9a50e4b7a7e3a2489f386ead5edb80679244e1fd1ba594d7f25",
+    "nominal_csv_sha256": "6a55a275f2ac18ab383d2efcd67a31250602503a62fa3c5bf2f3f504ae0b979d",
+    "primary": [
+      "nominal",
+      "academic",
+      "hostel"
+    ],
+    "shift_construction": "Node-weight category mixture preserving 87 CSV rows, total weight 173 and 73 positive-weight nodes",
+    "sports": {
+      "mixture_epsilon": 0.21625,
+      "role": "WITHHELD_SECONDARY_STRESS_TEST_ONLY",
+      "status": "Not yet staged or simulated",
+      "target_category": "sports",
+      "target_node_total_variation": 0.2
+    },
+    "target_node_total_variation": 0.2
+  },
+  "schema_version": 1,
+  "scope": {
+    "claim": "Budgeted heuristic comparison, not global optimality",
+    "demand_basis": "Simulator-defined hotspot weights, not empirical demand",
+    "pilot_outcomes": "Excluded from optimizer scores and confirmatory inference",
+    "study1": "Frozen; never modified or pooled into Study 2",
+    "uncertainty_method": "Fixed finite scenarios, not formal DRO"
+  },
+  "search": {
+    "cache_policy": "Reuse fully validated simulations across methods, but each method's candidate selection sees only its own attempted designs and completed measured scores",
+    "cache_reuse_counts_against_each_method_budget": true,
+    "design_budget_per_method": 24,
+    "development_outcomes_per_design": 192,
+    "exhaustion_fallback": "If no unevaluated neighbor exists for either move class, choose lexicographically smallest unattempted catalog design",
+    "failure_policy": "Halt on invalid or incomplete run; never silently skip, replace or selectively exclude a seed",
+    "final_selection": "Best complete development score among the 24 evaluated physical designs, not necessarily last proposal",
+    "incumbent_order": "Complete measured objective tuple, then physical design key",
+    "method_A": "MEAN_SCENARIO_BALANCED",
+    "method_A_score_order": [
+      "mean_unserved_over_three_scenarios",
+      "maximum_scenario_mean_unserved",
+      "overall_mean_deadline_limited_wait_s",
+      "overall_mean_queued_vehicle_seconds"
+    ],
+    "method_B": "WORST_SCENARIO_BALANCED",
+    "method_B_score_order": [
+      "maximum_scenario_mean_unserved",
+      "mean_unserved_over_three_scenarios",
+      "overall_mean_deadline_limited_wait_s",
+      "overall_mean_queued_vehicle_seconds"
+    ],
+    "move_schedule": "Alternate site, port, site, port after common starts; if preferred class exhausted, try other class",
+    "neighbor_order": "Descending nominal feasible fraction, ascending nominal direct pickup time, ascending nominal mission energy, then physical design key",
+    "neighborhood": "One-site replacement retaining outgoing site's ports, or one-port transfer retaining positive port counts",
+    "no_partial_scores": true,
+    "score_ties": "Exact lexicographic comparison, then design key",
+    "starting_designs_counted_in_budget": 3
+  },
+  "seed_reservation": {
+    "development_count": 32,
+    "development_role": "DEV",
+    "formula": "int.from_bytes(sha256(f'{namespace}|{role}|{index:04d}'.encode()).digest()[:8], 'big') & ((1<<63)-1)",
+    "heldout_count": 128,
+    "heldout_role": "HELDOUT",
+    "namespace": "UGV-STUDY2-F6.3D-SEED-POOL-V1",
+    "pilot_count_excluded": 16,
+    "validation_seeds_never_used_for_selection": true
+  },
+  "simulator": {
+    "algorithm_weights": [
+      0.5,
+      0.5
+    ],
+    "algorithms": [
+      "greedy",
+      "hungarian"
+    ],
+    "initial_soc_range": [
+      0.25,
+      0.25
+    ],
+    "max_simulation_seconds": 14400,
+    "requests_per_run": 100,
+    "reserve_Wh": 1800,
+    "scenario": "S4",
+    "vehicles_per_run": 12
+  },
+  "source_sha256": {
+    "research_design/DEPOT92_joint_proxy_catalog.csv": "6f87b749f123de8df9745723d309accab7d69443b50e209b39df15abee8acb1d",
+    "scripts/optimization/DEPOT102_balanced_joint_search.py": "7684cce0f51b3d702514fb450e59bf78a7494ddcf043e1b1c06e10ffb1b3e268",
+    "scripts/optimization/DEPOT97_budgeted_joint_search.py": "4ab169270250cc38a8c36f2679559a9a0dc9b7f1dd907337e24a5b5cec37edab",
+    "study2_pilot_v1/academic/hotspot_locations.csv": "dfbc5a387e9ebc8198e5b7d6307f87b43961f93d7850d5f4996e601845dad281",
+    "study2_pilot_v1/hostel/hotspot_locations.csv": "4c680cae22cfd9a50e4b7a7e3a2489f386ead5edb80679244e1fd1ba594d7f25",
+    "study2_pilot_v1/nominal/app.py": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+    "study2_pilot_v1/nominal/hotspot_locations.csv": "6a55a275f2ac18ab383d2efcd67a31250602503a62fa3c5bf2f3f504ae0b979d",
+    "study2_pilot_v1/nominal/utp_graph.graphml": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4",
+    "study2_pilot_v1/pilot_plan.json": "8e91a0a0ec7303606a3bfbc70c19c31adb25e80a03b86ca784e2e693c7fcc3c6",
+    "study2_pilot_v1/pilot_runner.py": "580709d9326f00d56652636cb40ae84d2bd5e329878e5ff51c70417681f8ee44",
+    "study2_pilot_v1/source_manifest.json": "f4ca61469520d7913b235303f3a36b965e48ca3dc45b7a331284421bda1d1fd4"
+  },
+  "status": "FROZEN_BEFORE_MAIN_EXPERIMENT",
+  "study": "STUDY2_SCENARIO_ROBUST_JOINT_DEPOT_PORT_SEARCH",
+  "validation": {
+    "deduplicate_identical_physical_designs": true,
+    "designs": [
+      "selected_A",
+      "selected_B",
+      "fixed_D2_baseline"
+    ],
+    "fixed_D2": {
+      "ports": [
+        2,
+        2,
+        2
+      ],
+      "sites": [
+        "P02",
+        "P07",
+        "P16"
+      ]
+    },
+    "independent_seed_count": 128,
+    "primary_outcome": "Unserved requests per 100",
+    "primary_scenarios": [
+      "nominal",
+      "academic",
+      "hostel"
+    ],
+    "secondary_outcomes": [
+      "Nominal unserved",
+      "Three-scenario average unserved",
+      "Deadline-limited pickup waiting",
+      "Charging queue vehicle-seconds",
+      "Comparisons against fixed D2 baseline",
+      "Withheld sports-scenario stress performance"
+    ],
+    "sports_validation": "Use the same 128 HELDOUT seeds and two algorithms for all distinct final validation designs, only after sports input construction passes its audit"
+  }
+}

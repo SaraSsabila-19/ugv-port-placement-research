@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "baseline_id": "UM-W4-R18.8-CANDIDATE-V1",
+  "network_id": "UM",
+  "scenario": "hostel",
+  "cell": "A_balanced",
+  "routing_mode": "directed_review",
+  "coverage_policy": "ANY_ELIGIBLE_DEPOT",
+  "graph": {
+    "path": "graph_acquisition_v1/UM_road_graph.graphml",
+    "sha256": "9c225ac51afca0a8038924a6e66e7e026dbc88ff05df22a3a845267b0e2b4e80"
+  },
+  "registry": {
+    "path": "derived_inputs_v1/UM_depot_registry.json",
+    "sha256": "888167fcd604d8b6d73b9b2b85e919e12bef3a9f393bf22a33ca89e6f6f408fb"
+  },
+  "hotspots": {
+    "path": "candidate_inputs/hostel_hotspot_locations.csv",
+    "sha256": "b883e9cecf08180b1268902fe7148e93c0aeef3874fc02d0691b2aae4a68015f"
+  },
+  "role_ids": [
+    "UM:P05",
+    "UM:P02",
+    "UM:P01"
+  ],
+  "fleet": [
+    4,
+    4,
+    4
+  ],
+  "ports": [
+    2,
+    2,
+    2
+  ],
+  "initial_vehicle_home_ids": [
+    "UM:P05",
+    "UM:P05",
+    "UM:P05",
+    "UM:P05",
+    "UM:P02",
+    "UM:P02",
+    "UM:P02",
+    "UM:P02",
+    "UM:P01",
+    "UM:P01",
+    "UM:P01",
+    "UM:P01"
+  ],
+  "charging_ports_by_station": {
+    "UM:P05": 2,
+    "UM:P02": 2,
+    "UM:P01": 2
+  },
+  "operating_point": {
+    "condition": {
+      "requests": 150,
+      "soc": 0.25
+    },
+    "energy_model": {
+      "UGV_BASE_AUX_POWER_W": 50.0,
+      "UGV_IDLE_POWER_W": 50.0,
+      "BATTERY_CAPACITY_WH": 9000.0,
+      "BATTERY_RESERVE_FRACTION": 0.2,
+      "CHARGER_EFFICIENCY": 0.9,
+      "BATTERY_CHARGE_EFFICIENCY": 0.85,
+      "CHARGE_TAPER_START_SOC": 0.8,
+      "CHARGE_TAPER_END_FRACTION": 0.1,
+      "PLUGGED_POWER_POLICY": "stack_on",
+      "UGV_HVAC_ACTIVE_POWER_W": 0.0,
+      "UGV_ETA": 0.9,
+      "LOW_ENERGY_RESTART_MARGIN_WH": 50.0,
+      "UGV_DRIVING_AUX_POWER_W": 50.0,
+      "DWELL_AUX_POWER_W": 50.0,
+      "CHARGER_DC_POWER_W": 1500.0
+    },
+    "arrival_window_s": 1800,
+    "max_sim_s": 14400,
+    "algorithms": [
+      "greedy",
+      "hungarian"
+    ]
+  },
+  "runtime_enabled": false,
+  "simulation_authorised": false,
+  "remapping_approved": false
+}

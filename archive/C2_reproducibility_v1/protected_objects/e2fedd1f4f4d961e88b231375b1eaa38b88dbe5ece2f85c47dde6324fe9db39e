@@ -1,0 +1,29 @@
+{
+  "status": "prospective confirmation of a previously observed exploratory contrast, plus prespecified secondary factorial analysis",
+  "scope": "Five fixed physical designs in the original simulator; not a test of selector superiority, general port balance, pure spatial effect, or real-world calibration",
+  "primary": {
+    "contrast": "B-A",
+    "outcome": "unserved_per_100",
+    "unit": "128 fresh independent matched seeds; equally average 3 scenarios and 2 policies within each seed",
+    "interval": "two-sided paired t, alpha=0.05, df=127; no multiplicity adjustment for the single primary contrast",
+    "decision": "Upper bound below zero supports replication in original direction; lower bound above zero supports opposite direction; otherwise inconclusive. Never treat inconclusive as equivalence.",
+    "practical_reference": 0.5,
+    "practical_reference_reason": "One request per 200 opportunities, or 0.75 per 150-request operating run, chosen as a transparent provisional service-planning relevance benchmark rather than a stakeholder-validated threshold. Compare interval to +/-0.5 descriptively, not an equivalence test.",
+    "sample_size_basis": "Prior 64-seed paired SD=1.3812621284923767 per 100. At n=128, t-based predicted 95% half-width 0.2415890848390896; conditional two-sided power 0.901735 at difference 0.4 and 0.982324 at 0.5. Assumes comparable independent seed variation; not guaranteed. Fixed n independent of new outcomes."
+  },
+  "secondary_service": {
+    "outcome": "unserved_per_100",
+    "contrasts": ["A_balanced-A", "B-A_balanced"],
+    "adjustment": "Two two-sided Bonferroni paired-t intervals at 95% simultaneous family confidence; report both estimates regardless of primary result. Steps sum exactly to B-A, without assuming additivity or equivalence."
+  },
+  "secondary_mechanism": {
+    "contrasts": ["unserved_per_100:interaction", "queue_vehicle_s_per_100_requests:A_balanced-A", "queue_vehicle_s_per_100_requests:B-A_balanced", "queue_vehicle_s_per_100_requests:interaction", "shutdown_fleet_time_percent:A_balanced-A", "shutdown_fleet_time_percent:B-A_balanced", "shutdown_fleet_time_percent:interaction"],
+    "interaction": "(B - B_unequal) - (A_balanced - A)",
+    "adjustment": "One family of seven two-sided Bonferroni paired-t intervals at 95% simultaneous family confidence, separate from primary and secondary service families."
+  },
+  "descriptive": ["All five cells by scenario and equally weighted scenario average", "D2 contrasts", "terminal shutdown percent", "waiting_s", "both factorial port steps and site-layout steps"],
+  "conditions": "25% initial SOC, 150 requests, 12 vehicles, 6 ports, 3 sites, 4 initially placed at each site, original 1800s arrival window and 14400s maximum horizon, original charging and reserve policies, original Greedy and Hungarian dispatch",
+  "confounding": "Port assignment is crossed at fixed sites and fixed initial placement rule. Site changes include initial vehicle relocation. The contrast is between the particular 1-2-3 and 2-2-2 allocations, not a general balance effect.",
+  "stopping": "Complete 3840 fresh runs after 12 historical replays; first fresh 30 runs comprise one complete seed and are retained if valid. Halt only on integrity/resource failure. Preserve and audit interrupted data; no outcome-based changes, reseeding, dropping, or early stopping.",
+  "separation": "Exclude all historical replay observations and all prior data from new interval calculations. Preserve original confirmatory result, sensitivity family and selection replication family unchanged. No study-wide family confidence claim."
+}

@@ -1,0 +1,20 @@
+Workspace checks (not the user's frozen Ubuntu environment; no W1 demand simulations):
+PASS E0 bulk Wh/h 1232.5 parked W 50; driving/dwell W 50.0
+PASS E1 bulk Wh/h 1232.5 parked W 50; driving/dwell W 292.8
+PASS E2 bulk Wh/h 918.0 parked W 50; driving/dwell W 50.0
+PASS E3 bulk Wh/h 918.0 parked W 50; driving/dwell W 292.8
+PASS: 48 historical replays + 9216 fresh; pure energy checks only
+PASS actual methods E0 pickup planned/executed Wh 0.1388888888888889
+PASS actual methods E0 dropoff planned/executed Wh 0.06944444444444445
+PASS actual methods E1 pickup planned/executed Wh 0.8133333333333334
+PASS actual methods E1 dropoff planned/executed Wh 0.4066666666666667
+PASS actual methods E2 pickup planned/executed Wh 0.1388888888888889
+PASS actual methods E2 dropoff planned/executed Wh 0.06944444444444445
+PASS actual methods E3 pickup planned/executed Wh 0.8133333333333334
+PASS actual methods E3 dropoff planned/executed Wh 0.4066666666666667
+PASS offline source-extracted tests; live VM validation still required
+PASS synthetic analysis: 28 intervals, paired signs/bootstrap, completeness
+{'replays': 48, 'fresh': 9216, 'total': 9264}
+All six Python files parsed successfully.
+Archived source SHA256: 2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705
+Candidate schedule verified. VM preparation, actual imported-module test, and independent approval pending.

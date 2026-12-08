@@ -1,0 +1,21 @@
+W2 CANDIDATE PREPARED: /home/sara/ugv-depot-hotspot-q1/revisions/w2_vehicle_placement_v1
+Protocol SHA256: df591ebef07718f3b28ebe98dbea5b08d8dc6fd225dea18ca7e6d1582c8eb507
+Fresh seeds: 128 prior seeds checked: 724
+12 historical replays + 3072 fresh jobs. No simulations launched; W1 not modified.
+2026-11-22 10:35:45,375 - INFO - [Graph] Loaded fixed local road graph from /home/sara/ugv-depot-hotspot-q1/revisions/w2_vehicle_placement_v1/nominal/utp_graph.graphml
+2026-11-22 10:35:45,907 - INFO - [Hotspot] Loaded 87 rows with 73 distinct active road nodes.
+2026-11-22 10:35:45,907 - INFO - [Parking] Using 21 permanent registered parking slots.
+2026-11-22 10:35:48,518 - INFO - [BenchmarkDepot] P06 node=6182889441 reference_deadhead=1554.1 m pickup_accessibility=1.000 distance_only_bound=1267.6 m
+PASS placement A [1, 2, 3] [4, 4, 4]
+PASS placement A_balanced [2, 2, 2] [4, 4, 4]
+PASS placement A_proportional [1, 2, 3] [2, 4, 6]
+PASS placement A_balanced_unequal_fleet [2, 2, 2] [2, 4, 6]
+PASS metadata negative tests: wrong depot, vehicle ID, fingerprint, ports
+PASS synthetic W2 analysis: 11 planned intervals, pairings, signs/bootstrap, completeness
+PASS offline source-extracted W2 checks; no demand simulation
+PASS placement A [1, 2, 3] [4, 4, 4]
+PASS placement A_balanced [2, 2, 2] [4, 4, 4]
+PASS placement A_proportional [1, 2, 3] [2, 4, 6]
+PASS placement A_balanced_unequal_fleet [2, 2, 2] [2, 4, 6]
+VM TEST PASS; protocol SHA256: df591ebef07718f3b28ebe98dbea5b08d8dc6fd225dea18ca7e6d1582c8eb507
+No demand simulations launched. W1 may continue; independent review required.

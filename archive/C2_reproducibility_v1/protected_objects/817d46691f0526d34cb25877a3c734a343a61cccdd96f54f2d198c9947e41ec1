@@ -1,0 +1,57 @@
+{
+  "algorithms": [
+    "greedy",
+    "hungarian"
+  ],
+  "battery_reserve_Wh": 1800,
+  "development_seed_count": 32,
+  "development_seed_namespace": "UGV-STUDY2-F6.3D-SEED-POOL-V1",
+  "frozen_protocol_sha256": "758725d8beae316ecdfb357ea22b949c64e6262d697248fb69986d004eb04a2d",
+  "heldout_outcomes_accessed_at_staging": false,
+  "initial_soc_range": [
+    0.25,
+    0.25
+  ],
+  "main_simulations_executed_at_staging": 0,
+  "max_sim_s": 14400,
+  "pilot_results_copied": false,
+  "pilot_source_manifest_sha256": "f4ca61469520d7913b235303f3a36b965e48ca3dc45b7a331284421bda1d1fd4",
+  "requests": 100,
+  "scenario_ids": [
+    "nominal",
+    "academic",
+    "hostel"
+  ],
+  "scenario_scorer_sha256": "a94c90a6393b93638a6bca2c13387d74b10bd5304ef43a3962dde8d221982aec",
+  "scenario_source_sha256": {
+    "academic": {
+      "app.py": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+      "charging_port_allocator.py": "e8e9ed9297d3a1dd79849b0ab0ff226cecf165df99fd744e2200d2fca4bc9237",
+      "flexible_depot_policy.py": "8bad5d8ab0edd9236bd6d16596606f4fd7b17dfed89699615f9e4feb6aae2bdc",
+      "hotspot_locations.csv": "dfbc5a387e9ebc8198e5b7d6307f87b43961f93d7850d5f4996e601845dad281",
+      "utp_graph.graphml": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4"
+    },
+    "hostel": {
+      "app.py": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+      "charging_port_allocator.py": "e8e9ed9297d3a1dd79849b0ab0ff226cecf165df99fd744e2200d2fca4bc9237",
+      "flexible_depot_policy.py": "8bad5d8ab0edd9236bd6d16596606f4fd7b17dfed89699615f9e4feb6aae2bdc",
+      "hotspot_locations.csv": "4c680cae22cfd9a50e4b7a7e3a2489f386ead5edb80679244e1fd1ba594d7f25",
+      "utp_graph.graphml": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4"
+    },
+    "nominal": {
+      "app.py": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+      "charging_port_allocator.py": "e8e9ed9297d3a1dd79849b0ab0ff226cecf165df99fd744e2200d2fca4bc9237",
+      "flexible_depot_policy.py": "8bad5d8ab0edd9236bd6d16596606f4fd7b17dfed89699615f9e4feb6aae2bdc",
+      "hotspot_locations.csv": "6a55a275f2ac18ab383d2efcd67a31250602503a62fa3c5bf2f3f504ae0b979d",
+      "utp_graph.graphml": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4"
+    }
+  },
+  "schema_version": 1,
+  "search_engine_sha256": "0dece5f3cb3f451b018836f53b620416517a476d1c1d175ec1fef33505180c78",
+  "seed_role": "DEV",
+  "simulator_scenario": "S4",
+  "source_copy_mode": "independent_byte_for_byte_copies",
+  "status": "DEV_STAGING_ONLY_NO_SIMULATIONS_EXECUTED",
+  "study": "STUDY2_SCENARIO_ROBUST_JOINT_DEPOT_PORT_SEARCH",
+  "vehicles": 12
+}

@@ -1,0 +1,280 @@
+{
+  "status": "ISOLATED_BOUNDARY_PASS_RUNTIME_BLOCKED",
+  "approval_id": "R18.9-APPROVAL-20261204",
+  "baseline_id": "UM-W4-R18.8-CANDIDATE-V1",
+  "environment": {
+    "python": "3.14.4",
+    "networkx": "3.7",
+    "shapely": "2.2.0"
+  },
+  "live_report_fields_reconciled": 8,
+  "profile_checks": [
+    {
+      "scenario": "nominal",
+      "cell": "A",
+      "profile_sha256": "704431b006b3c2196df626ee6034af592311af121222527f20cc17266bfae931",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced",
+      "profile_sha256": "313fb325209fd6685aa466db0b640df7cbb37c7c73e97b0eff2b9af22e585103",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_proportional",
+      "profile_sha256": "750c8b25963e859ba0c43e3218556eb4185390db9816b05e750e1caf08c36fa0",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "nominal",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "e434f7e18cfd8694af2b2e47d25b32ed5ed4617b46537e1f37134da5f2339d87",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "academic",
+      "cell": "A",
+      "profile_sha256": "b58806630b765028f2e9961a7fe7c68f15586cecc476aac73787f36510e0c378",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced",
+      "profile_sha256": "ec2ee8a2486d5e247949d79eba2871dc829619cd48ff933febc9546bcce9d41f",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_proportional",
+      "profile_sha256": "c587037f82d5ca9b0cf7d4cc843a238f390bb61f0c21a1a6c8524a328c17bfc4",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "academic",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "506ad0c594c31643f8af88a963779530cfd1db44bb451891ba7a5e8b77060ad7",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A",
+      "profile_sha256": "fcf406775fe5a3719bb78aabef1dd2293fc31acdc3aa35206aca2af79ba918d7",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced",
+      "profile_sha256": "489214409561a938efb907827a9a1308614ac762f7f49ba1b7e59003086f9216",
+      "home_counts": {
+        "UM:P05": 4,
+        "UM:P02": 4,
+        "UM:P01": 4
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_proportional",
+      "profile_sha256": "5d9f0e7533aa1328c92381185509b60a19a1e8260999b954aa6073a4433c04dc",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 1,
+        "UM:P02": 2,
+        "UM:P01": 3
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    },
+    {
+      "scenario": "hostel",
+      "cell": "A_balanced_unequal_fleet",
+      "profile_sha256": "1ad49fdf80ef4c18d6d9fdce4a6b0bf83264801305adf7518b67dda9a3e6549c",
+      "home_counts": {
+        "UM:P05": 2,
+        "UM:P02": 4,
+        "UM:P01": 6
+      },
+      "ports": {
+        "UM:P05": 2,
+        "UM:P02": 2,
+        "UM:P01": 2
+      },
+      "fixture_grants": 6,
+      "fixture_od_pairs": 8,
+      "network_id": "UM",
+      "simulation_authorised": false
+    }
+  ],
+  "route_checks": [
+    {
+      "scenario": "nominal",
+      "directional_routes": 1074,
+      "maximum_distance_difference_m": 0.0
+    },
+    {
+      "scenario": "academic",
+      "directional_routes": 1074,
+      "maximum_distance_difference_m": 0.0
+    },
+    {
+      "scenario": "hostel",
+      "directional_routes": 1074,
+      "maximum_distance_difference_m": 0.0
+    }
+  ],
+  "geometry_node_pairs_per_scenario": 694,
+  "geometry_fractions_per_pair": 3,
+  "negative_guards": [
+    "unreachable OD fails",
+    "one-way reverse fails",
+    "parallel edge deterministic",
+    "graph replacement invalidates cache"
+  ],
+  "historical_source_unchanged": true,
+  "full_app_imported": false,
+  "vehicle_engine_executed": false,
+  "experimental_simulations_executed": 0,
+  "runtime_enabled": false,
+  "simulation_authorised": false,
+  "remaining": [
+    "Full app wiring and startup guards",
+    "Motion/energy/dispatch/station selection tests",
+    "Network-scoped run settings and receipts",
+    "Legacy replay parity with pinned environment",
+    "Storage gate",
+    "Protocol freeze and explicit experimental approval"
+  ]
+}

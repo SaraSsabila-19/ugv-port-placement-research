@@ -1,0 +1,147 @@
+{
+  "checks": [
+    {
+      "table": "seed_contrasts.csv (R19 results)",
+      "reference": "archive/packages/R19_Cross_Network_Results_v1/results/seed_contrasts.csv",
+      "values_compared": 768,
+      "max_abs_difference": 7.105427357601002e-15,
+      "status": "reproduced",
+      "problems": []
+    },
+    {
+      "table": "Table03_main_contrasts.csv",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/Table03_main_contrasts.csv",
+      "values_compared": 42,
+      "max_abs_difference": 8.881784197001252e-16,
+      "status": "reproduced",
+      "problems": []
+    },
+    {
+      "table": "frozen analysis intervals (W2 final_analysis_v1.json, W4 analysis)",
+      "reference": "archive/C2_reproducibility_v1/campaigns/W2/final_analysis_v1.json; archive/packages/R25B_Final_Followup_v1/evidence/W4_analysis.json",
+      "values_compared": 18,
+      "status": "reproduced",
+      "problems": []
+    },
+    {
+      "table": "TableS01_cell_means.csv",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/TableS01_cell_means.csv",
+      "values_compared": 24,
+      "max_abs_difference": 7.105427357601002e-15,
+      "status": "reproduced",
+      "problems": []
+    },
+    {
+      "table": "TableS06_strata.csv",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/TableS06_strata.csv",
+      "values_compared": 84,
+      "max_abs_difference": 1.0658141036401503e-14,
+      "status": "reproduced",
+      "problems": []
+    },
+    {
+      "table": "R22D UTP job export vs W2 receipts",
+      "reference": "archive/packages/R22D_Comparative_Evidence_v1/evidence/UTP/utp_job_cohorts.csv",
+      "values_compared": 12288,
+      "status": "reproduced",
+      "problems": []
+    },
+    {
+      "table": "R22D UM job export vs W4 endpoints",
+      "reference": "archive/packages/R22D_Comparative_Evidence_v1/evidence/UM/job_regime.csv",
+      "values_compared": 6144,
+      "status": "reproduced",
+      "problems": []
+    },
+    {
+      "table": "TableS02_arrival_cohorts.csv",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/TableS02_arrival_cohorts.csv",
+      "values_compared": 24,
+      "max_abs_difference": 7.105427357601002e-15,
+      "status": "reproduced",
+      "problems": []
+    },
+    {
+      "table": "Table05_operating_metrics.csv",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/Table05_operating_metrics.csv",
+      "values_compared": 16,
+      "max_abs_difference": 2.842170943040401e-14,
+      "status": "reproduced",
+      "problems": []
+    },
+    {
+      "table": "TableS03_depot_coverage.csv",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/TableS03_depot_coverage.csv",
+      "values_compared": 72,
+      "max_abs_difference": 0.0,
+      "status": "reproduced",
+      "problems": [],
+      "note": "weight_pct is copied from the R22D export (needs hotspot weights); the other columns are recomputed."
+    },
+    {
+      "table": "TableS05_robustness.csv",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/TableS05_robustness.csv",
+      "values_compared": 72,
+      "max_abs_difference": 1.1102230246251565e-16,
+      "status": "reproduced",
+      "problems": [],
+      "note": "Exploratory. Original M8 script on the archived R19 seed contrasts; fixed RNG seed 20261207, 20,000 resamples."
+    },
+    {
+      "table": "TableS05_robustness.csv (receipt-derived input)",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/TableS05_robustness.csv (receipt-derived input)",
+      "values_compared": 72,
+      "max_abs_difference": 9.940637260701414e-12,
+      "status": "reproduced except Wilcoxon p (tie sensitivity)",
+      "problems": [
+        "('UTP', 'equal_fleet') wilcoxon_p: 1.6898343788471135e-17 vs 1.7123726897255386e-17",
+        "('UTP', 'unequal_fleet') wilcoxon_p: 3.886842843952671e-11 vs 4.8809065700228125e-11",
+        "('UTP', 'interaction') wilcoxon_p: 3.282504647699925e-21 vs 4.540693437838498e-21"
+      ],
+      "note": "Same script on seed contrasts recomputed from receipts. All columns except wilcoxon_p agree. Wilcoxon p-values for the three UTP contrasts differ by up to about 28% in relative terms because float noise of order 1e-14 splits tied absolute values; every p-value stays below 1e-10. The same differences appear under SciPy 1.17.0 and 1.18.1, so they are not a library-version effect.",
+      "reference_input": "results/tables/seed_contrasts.csv",
+      "sensitivity_only": true
+    },
+    {
+      "table": "TableS04_shutdown.csv",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/TableS04_shutdown.csv",
+      "values_compared": 24,
+      "max_abs_difference": 2.498001805406602e-16,
+      "status": "reproduced",
+      "problems": [],
+      "note": "W2 rows recomputed from receipts with the frozen six-interval operational family. W4 rows are exploratory and were never part of a frozen plan."
+    },
+    {
+      "table": "Table04_supporting_frozen_results.csv",
+      "reference": "archive/packages/R25B_Final_Followup_v1/tables/Table04_supporting_frozen_results.csv",
+      "values_compared": 36,
+      "max_abs_difference": 0.0,
+      "status": "reproduced",
+      "problems": [],
+      "note": "Read from frozen final analyses. Their recomputation from receipts is in campaign_verification.json."
+    }
+  ],
+  "checks_in_pass_decision": 13,
+  "checks_reproduced": 13,
+  "sensitivity_checks": 1,
+  "exceptions": [
+    {
+      "table": "TableS05_robustness.csv (receipt-derived input)",
+      "status": "reproduced except Wilcoxon p (tie sensitivity)",
+      "differing_values": [
+        "('UTP', 'equal_fleet') wilcoxon_p: 1.6898343788471135e-17 vs 1.7123726897255386e-17",
+        "('UTP', 'unequal_fleet') wilcoxon_p: 3.886842843952671e-11 vs 4.8809065700228125e-11",
+        "('UTP', 'interaction') wilcoxon_p: 3.282504647699925e-21 vs 4.540693437838498e-21"
+      ],
+      "note": "Same script on seed contrasts recomputed from receipts. All columns except wilcoxon_p agree. Wilcoxon p-values for the three UTP contrasts differ by up to about 28% in relative terms because float noise of order 1e-14 splits tied absolute values; every p-value stays below 1e-10. The same differences appear under SciPy 1.17.0 and 1.18.1, so they are not a library-version effect.",
+      "counted_in_pass_decision": false
+    }
+  ],
+  "passed": true,
+  "not_recomputed": [
+    "Table01_parameters.csv (model settings, documented in docs/simulation_model.md; not a computed table)",
+    "Table02_campaign_inventory.csv (counts; checked by verify_campaigns.py and reproduce_w4.py)",
+    "TableS03 weight_pct column (needs scenario hotspot weights not in the job exports)"
+  ],
+  "simulations_run": 0
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "STAGING_ONLY_NO_SIMULATIONS_EXECUTED",
+  "source_directory": "/home/sara/ugv-depot-hotspot-q1/ugv-f14-v5-adaptive-campaign-v1",
+  "original_source_sha256": {
+    "app.py": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+    "flexible_depot_policy.py": "8bad5d8ab0edd9236bd6d16596606f4fd7b17dfed89699615f9e4feb6aae2bdc",
+    "charging_port_allocator.py": "e8e9ed9297d3a1dd79849b0ab0ff226cecf165df99fd744e2200d2fca4bc9237",
+    "utp_graph.graphml": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4",
+    "hotspot_locations.csv": "6a55a275f2ac18ab383d2efcd67a31250602503a62fa3c5bf2f3f504ae0b979d"
+  },
+  "scenarios": {
+    "nominal": {
+      "hotspot_sha256": "6a55a275f2ac18ab383d2efcd67a31250602503a62fa3c5bf2f3f504ae0b979d",
+      "metrics": {
+        "node_total_variation": "0",
+        "total_weight": "173.0",
+        "active_nodes": 73,
+        "rows": 87
+      },
+      "simulator_sha256": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705"
+    },
+    "academic": {
+      "hotspot_sha256": "dfbc5a387e9ebc8198e5b7d6307f87b43961f93d7850d5f4996e601845dad281",
+      "metrics": {
+        "category": "academic",
+        "category_original_weight": "69.0",
+        "epsilon": "0.34257425742574257425742574257425742574257425742577",
+        "node_total_variation": "0.20000000000002312138728323699421965317919075144505",
+        "total_weight": "173.000000000000",
+        "active_nodes": 73,
+        "rows": 87
+      },
+      "simulator_sha256": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705"
+    },
+    "hostel": {
+      "hotspot_sha256": "4c680cae22cfd9a50e4b7a7e3a2489f386ead5edb80679244e1fd1ba594d7f25",
+      "metrics": {
+        "category": "hostel",
+        "category_original_weight": "30.0",
+        "epsilon": "0.24195804195804195804195804195804195804195804195807",
+        "node_total_variation": "0.19999999999996531791907514450867052023121387283230",
+        "total_weight": "173.000000000000",
+        "active_nodes": 73,
+        "rows": 87
+      },
+      "simulator_sha256": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705"
+    }
+  },
+  "pilot_seed_count": 16,
+  "expected_runs": 192,
+  "study1_files_modified": false
+}

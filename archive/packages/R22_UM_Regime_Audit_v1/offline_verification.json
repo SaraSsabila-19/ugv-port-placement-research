@@ -1,0 +1,44 @@
+{
+  "status": "OFFLINE_STATIC_AND_TECHNICAL_FIXTURES_PASS_LIVE_W4_PENDING",
+  "original_app_sha256": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+  "static_pairs": 537,
+  "static_nodes": 179,
+  "within_any_depot": 179,
+  "roles": {
+    "UM:P05": {
+      "within_480": 146,
+      "max_s": 563.5947140833651
+    },
+    "UM:P02": {
+      "within_480": 150,
+      "max_s": 611.418160797016
+    },
+    "UM:P01": {
+      "within_480": 179,
+      "max_s": 442.72369635106935
+    }
+  },
+  "technical_fixture_archives_checked": 24,
+  "negative_controls": [
+    {
+      "test": "direct_depot_feasible_requests",
+      "rejected": "Static accessibility mismatch feasible"
+    },
+    {
+      "test": "total_low_energy_shutdown_time_s",
+      "rejected": "Shutdown ledger"
+    },
+    {
+      "test": "completed_requests",
+      "rejected": "Vehicle passenger count"
+    },
+    {
+      "test": "created_time_s",
+      "rejected": "Arrival/deadline"
+    }
+  ],
+  "failure_stage_cases": 3,
+  "new_simulations": 0,
+  "live_w4_raw_read_here": false,
+  "networkx_version": "3.6.1"
+}

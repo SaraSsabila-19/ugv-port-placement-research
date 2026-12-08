@@ -1,0 +1,75 @@
+{
+  "script": "archive/packages/R19_Cross_Network_Results_v1/reproduce.py (original, unmodified)",
+  "returncode": 0,
+  "stdout_tail": "{\n  \"status\": \"R19_ENDPOINT_TABLES_REPRODUCED\",\n  \"jobs\": 3072,\n  \"request_rows\": 460800,\n  \"receipt_registry_matches\": 3072,\n  \"workloads\": 384,\n  \"um_seed_contrasts\": 128,\n  \"w2_seed_contrasts\": 128,\n  \"intervals_reproduced\": 6,\n  \"historical_fresh_seeds\": 448,\n  \"historical_additional_replay_reference_seeds\": 192,\n  \"historical_union\": 640,\n  \"historical_overlap\": 0,\n  \"pilot_overlap\": 0,\n  \"pilot_included\": false,\n  \"raw_payloads_rehashed_here\": 0,\n  \"live_raw_payload_hashes_reported\": 110592,\n  \"new_simulations\": 0,\n  \"source_sha256\": {\n    \"CONFIRM_RELEASE.json\": \"d1a1deadfb9cde512ec2e2b8e0b8059dfd45928f17649c07c5426f70ee4915ca\",\n    \"W2_final_analysis.json\": \"d3f59e51bef26cf82d8c0b5736ba51a88d05640ee29504fc24735c825c4d64e0\",\n    \"analysis_frozen.json\": \"e944e7b5dda5c1a269808b3c6cf9527845328bb2752487e8b947446fe9aa087c\",\n    \"audit.json\": \"d405920ce409977730abf6e7c8550254775502ab509df0c06057dc63b91710ea\",\n    \"completion_frozen.json\": \"88075231605d027cd136d6f6d101d06827619fcc2da888e0fa11c8f6f12a333a\",\n    \"historical_seed_registry.json\": \"e340210193b69a6f1112ecb4ee5d1d524e3a0edfe1809b0c43e52cf80c742157\",\n    \"offline_audit.json\": \"6d76ac47b4b003af1b03f4cf17750c444f03e09f2efd1d0125d4baa47ed50733\",\n    \"w4_job_endpoints.csv\": \"3a45ff9834b481b36b330a9057cb0e8b2d86d90de6c2df9e81ebf90a06535c9f\"\n  },\n  \"um_unserved\": 228640,\n  \"utp_unserved\": 79567\n}\n",
+  "tables": {
+    "absolute_cell_means.csv": {
+      "match": true,
+      "detail": "",
+      "max_abs_difference": 0.0,
+      "comparison": "numeric, abs 1e-10"
+    },
+    "cross_network_contrasts.csv": {
+      "match": true,
+      "detail": "",
+      "max_abs_difference": 0.0,
+      "comparison": "numeric, abs 1e-10"
+    },
+    "descriptive_strata.csv": {
+      "match": true,
+      "detail": "",
+      "max_abs_difference": 0.0,
+      "comparison": "numeric, abs 1e-10"
+    },
+    "historical_seed_inventory.csv": {
+      "match": true,
+      "detail": "",
+      "max_abs_difference": 0.0,
+      "comparison": "numeric, abs 1e-10"
+    },
+    "seed_contrasts.csv": {
+      "match": true,
+      "detail": "",
+      "max_abs_difference": 0.0,
+      "comparison": "numeric, abs 1e-10"
+    },
+    "verification.json": {
+      "match": true,
+      "detail": "",
+      "comparison": "byte-identical"
+    }
+  },
+  "regenerated_verification": {
+    "historical_additional_replay_reference_seeds": 192,
+    "historical_fresh_seeds": 448,
+    "historical_overlap": 0,
+    "historical_union": 640,
+    "intervals_reproduced": 6,
+    "jobs": 3072,
+    "live_raw_payload_hashes_reported": 110592,
+    "new_simulations": 0,
+    "pilot_included": false,
+    "pilot_overlap": 0,
+    "raw_payloads_rehashed_here": 0,
+    "receipt_registry_matches": 3072,
+    "request_rows": 460800,
+    "source_sha256": {
+      "CONFIRM_RELEASE.json": "d1a1deadfb9cde512ec2e2b8e0b8059dfd45928f17649c07c5426f70ee4915ca",
+      "W2_final_analysis.json": "d3f59e51bef26cf82d8c0b5736ba51a88d05640ee29504fc24735c825c4d64e0",
+      "analysis_frozen.json": "e944e7b5dda5c1a269808b3c6cf9527845328bb2752487e8b947446fe9aa087c",
+      "audit.json": "d405920ce409977730abf6e7c8550254775502ab509df0c06057dc63b91710ea",
+      "completion_frozen.json": "88075231605d027cd136d6f6d101d06827619fcc2da888e0fa11c8f6f12a333a",
+      "historical_seed_registry.json": "e340210193b69a6f1112ecb4ee5d1d524e3a0edfe1809b0c43e52cf80c742157",
+      "offline_audit.json": "6d76ac47b4b003af1b03f4cf17750c444f03e09f2efd1d0125d4baa47ed50733",
+      "w4_job_endpoints.csv": "3a45ff9834b481b36b330a9057cb0e8b2d86d90de6c2df9e81ebf90a06535c9f"
+    },
+    "status": "R19_ENDPOINT_TABLES_REPRODUCED",
+    "um_seed_contrasts": 128,
+    "um_unserved": 228640,
+    "utp_unserved": 79567,
+    "w2_seed_contrasts": 128,
+    "workloads": 384
+  },
+  "passed": true,
+  "scope": "Endpoint-level reproduction of W4 from the frozen export. Raw W4 run folders and receipt payloads are not available."
+}

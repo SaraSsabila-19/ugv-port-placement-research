@@ -1,0 +1,34 @@
+{
+  "status": "EXPLORATORY_DIAGNOSTIC_REPLAY",
+  "base_protocol_sha256": "8795b13c996882f3ecf5d0a124c4449af4f614da8e7935ae374b92d0e04d9eb7",
+  "base_runner_sha256": "e13e08904e9279a5797d91760ed862a93ba2dba88afcb109866903ab8f29fdc3",
+  "runner_sha256": "d3bf17ae546466be383a6aa59b2d3d666cb0de0460ed0f575b3de5387b22ee4d",
+  "validated_pilot_files_sha256": {
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/runner.py": "e13e08904e9279a5797d91760ed862a93ba2dba88afcb109866903ab8f29fdc3",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/protocol.json": "8795b13c996882f3ecf5d0a124c4449af4f614da8e7935ae374b92d0e04d9eb7",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/protocol_fingerprint.json": "490561aeabe8a746117da4a58240c07be2412d3e123eb5588a95b39ee56d6a48",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0000.json": "7842f35f5142b50ba67379e22851b05bac5f9a8c1e37f5029746e73c8ba2ae59",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0001.json": "845ca079e184ee58003b3f2a542a214670c0866dfd24f35e6127dc657a7fcb4e",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0002.json": "4006db84b83831411c319603ea85325416a8a77bf429209373a17d5e220cd025",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0003.json": "b41b23498422339dff46b994b31c3a723985a858e91f49fb7939ae97f93cb648",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0004.json": "2036954fb516cdb542d9a4818554837873df4c2823bbb9d90e99ee5645771742",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0005.json": "013c25e975280baf537361dbbc0b43363c51eaebe31a1dbabe23920963644357",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0006.json": "cedc4db104ecffd890cce60346e6d443b93fc2700ef8413466790bd6f9441434",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0007.json": "280fceca90686815134eeca409ab328cfd0f463ddba0e669dd64aa96fb262af5",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0008.json": "86671198bf75331190ca44c6037644db306aa4156e0481f45edf32984c118d13",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0009.json": "9520d1ac349246dfd47636058dec03968a0e4b4b552efd60cd7ab222495e254a",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0010.json": "8dd92a8d9cdedb019d9422ba0e2b9b2683cbe4f56017b9968417d2cb9ad0842b",
+    "/home/sara/ugv-depot-hotspot-q1/revisions/q1_strengthening_RsCD7Y/instrumented_replay_WRd35O/receipts/0011.json": "0d329ca24a2d34f5dc722f1da93380cb92afbdee889651f27a2c0745f5ceb0ed"
+  },
+  "jobs": 12,
+  "purpose": "Classify pickup/ride-time overlap for upstream energy-refused insertions.",
+  "scope": "Same one existing seed. No outcome intervention or causal attribution.",
+  "coverage": "Insertions actually attempted after original capacity and pair prefilters. Baseline prediction failures and excluded vehicles are not relaxed.",
+  "categories": [
+    "time_feasible",
+    "pickup_only",
+    "ride_only",
+    "pickup_and_ride"
+  ],
+  "inference": "Descriptive counts only; no new significance tests."
+}

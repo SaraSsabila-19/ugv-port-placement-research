@@ -1,0 +1,726 @@
+from pathlib import Path
+import argparse
+import csv
+import fcntl
+import hashlib
+import importlib.util
+import json
+import logging
+import math
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+sys.dont_write_bytecode = True
+BASE = Path(__file__).resolve().parent
+SCENARIOS = ["nominal", "academic", "hostel"]
+ALGORITHMS = ["greedy", "hungarian"]
+
+CELLS = {
+    "A": {"sites": ["P02", "P08", "P16"], "counts": [1, 2, 3]},
+    "B": {"sites": ["P03", "P08", "P16"], "counts": [2, 2, 2]},
+    "D2": {"sites": ["P02", "P07", "P16"], "counts": [2, 2, 2]},
+}
+
+CONDITIONS = {
+    "soc25_n100": {"soc": 0.25, "requests": 100},
+    "soc50_n100": {"soc": 0.50, "requests": 100},
+    "soc25_n150": {"soc": 0.25, "requests": 150},
+    "soc50_n150": {"soc": 0.50, "requests": 150},
+}
+
+def need(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+def rows(path):
+    with Path(path).open(newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+def durable(path, data):
+    path = Path(path)
+    fd, temporary = tempfile.mkstemp(prefix=".pending_", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(data, f, indent=2, allow_nan=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.link(temporary, path)
+    finally:
+        os.unlink(temporary)
+
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+def design_id(cell):
+    return (
+        "_".join(cell["sites"])
+        + "__"
+        + "_".join(map(str, cell["counts"]))
+    )
+
+def derive(namespace, role, index):
+    message = f"{namespace}|{role}|{index:04d}"
+    return (
+        int.from_bytes(hashlib.sha256(message.encode()).digest()[:8], "big")
+        & ((1 << 63) - 1)
+    )
+
+def close(a, b):
+    return math.isclose(float(a), float(b), rel_tol=1e-9, abs_tol=1e-5)
+
+def prepare(root):
+    root = Path(root).resolve()
+    old = root / "revisions/site_port_ablation_3NPHSk"
+    need(
+        not (BASE / "protocol.json").exists(),
+        "Already prepared; resume using --limit.",
+    )
+    protected = {}
+
+    def protect(path, expected=None):
+        path = Path(path).resolve()
+        need(path.is_file(), f"Missing input: {path}")
+        value = sha(path)
+        need(
+            expected is None or value == expected,
+            f"Input checksum mismatch: {path}",
+        )
+        protected[str(path)] = value
+        return path
+
+    protect(
+        old / "runner.py",
+        "421a39e441523d8ac29c4a169309f251200a21b6553e1d37c214b9c5f13e10d9",
+    )
+    original = protect(
+        root / "study2_main_v1/protocol_frozen_v1.json",
+        "758725d8beae316ecdfb357ea22b949c64e6262d697248fb69986d004eb04a2d",
+    )
+    frozen = read(original)
+
+    journal = protect(
+        root / "study2_main_v1/heldout_results_v1.jsonl",
+        "7fd092878d7981a40d60506bee9e27e51bdc818e749375684bcbdac03fcfe09b",
+    )
+    validator = protect(
+        root / "study2_pilot_v1/pilot_runner.py",
+        "580709d9326f00d56652636cb40ae84d2bd5e329878e5ff51c70417681f8ee44",
+    )
+    manifest = protect(
+        root / "study2_pilot_v1/source_manifest.json",
+        "f4ca61469520d7913b235303f3a36b965e48ca3dc45b7a331284421bda1d1fd4",
+    )
+
+    for folder in ["inputs", "receipts", "logs"]:
+        (BASE / folder).mkdir(exist_ok=False)
+
+    copied = [Path(__file__).resolve()]
+    for path in [original, journal, validator, manifest]:
+        target = BASE / "inputs" / path.name
+        shutil.copy2(path, target)
+        copied.append(target)
+
+    source_manifest = read(manifest)
+    for scenario in SCENARIOS:
+        directory = BASE / scenario
+        directory.mkdir()
+        (directory / "results").mkdir()
+
+        for name, expected in source_manifest["original_source_sha256"].items():
+            need(Path(name).name == name, "Unexpected source filename")
+            if name == "hotspot_locations.csv":
+                expected = source_manifest["scenarios"][scenario]["hotspot_sha256"]
+            source = protect(old / scenario / name, expected)
+            target = directory / name
+            shutil.copy2(source, target)
+            copied.append(target)
+
+    # Adapt only the copied validator; preserve every other validation rule.
+    text = validator.read_text()
+    replacements = {
+        "assert len(requests) == 100":
+            "assert len(requests) == EXPECTED_REQUESTS",
+        'assert int(cfg["requests"]) == 100':
+            'assert int(cfg["requests"]) == EXPECTED_REQUESTS',
+        'assert list(cfg["initial_soc_range"]) == [0.25, 0.25]':
+            'assert list(cfg["initial_soc_range"]) == [EXPECTED_SOC, EXPECTED_SOC]',
+        "assert 0 <= completed <= 100":
+            "assert 0 <= completed <= EXPECTED_REQUESTS",
+        '"unserved_requests": 100 - completed':
+            '"unserved_requests": EXPECTED_REQUESTS - completed',
+    }
+    for before, after in replacements.items():
+        need(
+            text.count(before) == 1,
+            f"Validator adaptation is not unique: {before}",
+        )
+        text = text.replace(before, after)
+
+    text += "\nEXPECTED_REQUESTS = 100\nEXPECTED_SOC = 0.25\n"
+    compile(text, "validator_sensitivity.py", "exec")
+    target = BASE / "inputs/validator_sensitivity.py"
+    with target.open("x") as f:
+        f.write(text)
+    copied.append(target)
+
+    reservation = frozen["seed_reservation"]
+    heldout = [
+        derive(
+            reservation["namespace"],
+            reservation["heldout_role"],
+            i,
+        )
+        for i in range(reservation["heldout_count"])
+    ]
+    previous = set(heldout)
+    for role, count in [("DEV", 32), ("PILOT", 16)]:
+        previous.update(
+            derive(reservation["namespace"], role, i)
+            for i in range(count)
+        )
+
+    seeds = [
+        derive("UGV-STUDY2-SOC-DEMAND-SENSITIVITY-V1", "VALIDATION", i)
+        for i in range(64)
+    ]
+    need(
+        len(set(seeds)) == 64 and not (set(seeds) & previous),
+        "Seed collision",
+    )
+
+    originals = [
+        json.loads(line)
+        for line in journal.read_text().splitlines()
+        if line.strip()
+    ]
+    jobs = []
+    references = {}
+
+    for scenario in SCENARIOS:
+        for cell in ["A", "B"]:
+            for algorithm in ALGORITHMS:
+                job = {
+                    "phase": "replay",
+                    "scenario": scenario,
+                    "cell": cell,
+                    "algorithm": algorithm,
+                    "condition": "soc25_n100",
+                    "index": 0,
+                }
+                matches = [
+                    record for record in originals
+                    if record["scenario_id"] == scenario
+                    and record["design_id"] == design_id(CELLS[cell])
+                    and record["algorithm"] == algorithm
+                    and record["trial_index"] == 0
+                ]
+                need(len(matches) == 1, "Missing unique replay reference")
+                reference = matches[0]
+                summary = protect(
+                    Path(reference["results_dir"]) / "run_summary.csv"
+                )
+                references[str(len(jobs))] = {
+                    "record": reference,
+                    "summary": rows(summary)[0],
+                }
+                jobs.append(job)
+
+    for index in range(64):
+        for scenario in SCENARIOS:
+            for condition in CONDITIONS:
+                for cell in CELLS:
+                    for algorithm in ALGORITHMS:
+                        jobs.append({
+                            "phase": "extension",
+                            "scenario": scenario,
+                            "cell": cell,
+                            "algorithm": algorithm,
+                            "condition": condition,
+                            "index": index,
+                        })
+
+    need(len(jobs) == 4620, "Wrong job count")
+
+    analysis_plan = {
+        "status": (
+            "prospectively_specified_exploratory_extension_"
+            "informed_by_previous_results"
+        ),
+        "primary_outcome": "100 * unserved_requests / requests",
+        "independent_unit": (
+            "64 fresh matched seeds; average dispatch policies within seed"
+        ),
+        "settings": SCENARIOS + ["three_scenario_mean"],
+        "simple_contrasts": ["B-A", "A-D2", "B-D2"],
+        "simple_comparison_count": 48,
+        "effect_modification": (
+            "For B-A: SOC effect at each demand (8); "
+            "demand effect at each SOC (8); SOC-demand interaction (4)"
+        ),
+        "family_size": 68,
+        "intervals": (
+            "Two-sided Bonferroni 95% paired-t intervals; "
+            "df=63; one 68-comparison family"
+        ),
+        "secondary_descriptive_only": [
+            "pickup_wait_s",
+            "queue_vehicle_s_per_100_requests",
+            "shutdown_fleet_time_percent",
+            "terminal_shutdown_percent",
+        ],
+        "no_reselection": True,
+        "original_primary_analysis_unchanged": True,
+        "sample_size_basis": (
+            "Fixed computational budget; "
+            "no claim of a priori statistical power"
+        ),
+        "initial_batch": (
+            "First 12 replay jobs excluded from inference; "
+            "first 24 extension jobs retained if valid"
+        ),
+        "stopping": (
+            "Complete fixed campaign regardless of effect direction "
+            "or significance; halt on integrity failure"
+        ),
+        "claim_scope": (
+            "Selected-design operating sensitivity; "
+            "not repeated-search method superiority"
+        ),
+    }
+
+    protocol = {
+        "version": 1,
+        "cells": CELLS,
+        "conditions": CONDITIONS,
+        "jobs": jobs,
+        "references": references,
+        "trial_seeds": seeds,
+        "replay_seeds": heldout,
+        "arrival_window_s": 1800,
+        "max_sim_s": 14400,
+        "analysis_plan": analysis_plan,
+        "protected_original_files": protected,
+        "fingerprints": {
+            str(path.relative_to(BASE)): sha(path)
+            for path in copied
+        },
+    }
+    need(
+        all(sha(path) == value for path, value in protected.items()),
+        "Original changed while preparing",
+    )
+    durable(BASE / "protocol.json", protocol)
+    durable(
+        BASE / "protocol_checksum.json",
+        {"sha256": sha(BASE / "protocol.json")},
+    )
+    print("Prepared:", BASE)
+    print(
+        "12 replay checks + 4608 extension runs; "
+        "64 fresh seeds; original inputs unchanged."
+    )
+
+def checked():
+    need(sys.flags.optimize == 0, "Do not disable Python assertions")
+    need(
+        sha(BASE / "protocol.json")
+        == read(BASE / "protocol_checksum.json")["sha256"],
+        "Protocol changed",
+    )
+    protocol = read(BASE / "protocol.json")
+    for path, value in protocol["fingerprints"].items():
+        need(sha(BASE / path) == value, f"Changed input: {path}")
+    for path, value in protocol["protected_original_files"].items():
+        need(sha(path) == value, f"Changed original: {path}")
+    return protocol
+
+def worker(number):
+    protocol = checked()
+    job = protocol["jobs"][number]
+    cell = protocol["cells"][job["cell"]]
+    condition = protocol["conditions"][job["condition"]]
+    count, soc = condition["requests"], condition["soc"]
+    seeds = (
+        protocol["replay_seeds"]
+        if job["phase"] == "replay"
+        else protocol["trial_seeds"]
+    )
+    directory = BASE / job["scenario"]
+
+    os.chdir(directory)
+    sys.path.insert(0, str(directory))
+    logging.disable(logging.INFO)
+    sim = load("sensitivity_simulator", directory / "app.py")
+
+    sim.TRIAL_SEEDS = seeds.copy()
+    sim.initialise_benchmark()
+    config = sim.EXPERIMENT_CONFIG["S4"]
+    need(
+        config["vehicles"] == 12 and config["requests"] == 100,
+        "Unexpected base S4 configuration",
+    )
+    need(close(sim.ARRIVAL_WINDOW_S, 1800), "Arrival window changed")
+    need(
+        close(sim.BATTERY_CAPACITY_WH * sim.BATTERY_RESERVE_FRACTION, 1800),
+        "Reserve changed",
+    )
+    sim.EXPERIMENT_CONFIG["S4"] = {
+        **config,
+        "requests": count,
+        "initial_soc_range": [soc, soc],
+    }
+    ports = dict(zip(cell["sites"], cell["counts"]))
+    sim.RESEARCH_CHARGER_PORT_COUNTS = ports.copy()
+    sim.configure_research_depots(
+        cell["sites"],
+        [site for site in cell["sites"] for _ in range(4)],
+    )
+    need(
+        sim._research_charger_port_mapping() == ports,
+        "Port configuration mismatch",
+    )
+
+    result = sim.run_headless(
+        "S4",
+        job["algorithm"],
+        job["index"],
+        max_sim_s=protocol["max_sim_s"],
+        flush_every=200,
+        record_velocity=False,
+    )
+    need(
+        result["status"] == "completed",
+        "Simulation incomplete; campaign halted",
+    )
+    archive = Path(result["results_dir"]).resolve()
+    need(
+        archive.parent == (directory / "results").resolve(),
+        "Unexpected archive location",
+    )
+
+    validator = load(
+        "sensitivity_validator",
+        BASE / "inputs/validator_sensitivity.py",
+    )
+    validator.ROOT = BASE
+    validator.MANIFEST = BASE / "inputs/source_manifest.json"
+    validator.EXPECTED_REQUESTS = count
+    validator.EXPECTED_SOC = soc
+
+    run = {
+        "scenario_id": job["scenario"],
+        "design_id": design_id(cell),
+        "trial_index": job["index"],
+        "trial_seed": seeds[job["index"]],
+        "algorithm": job["algorithm"],
+    }
+    plan = {
+        "trial_seeds": seeds,
+        "designs": {
+            run["design_id"]: {"sites": cell["sites"], "ports": ports}
+        },
+    }
+    record = validator.validate_archive(archive, run, plan, sim=sim)
+
+    # Confirm that the adapted validator still rejects incorrect conditions.
+    if number == 0:
+        for field, wrong in [
+            ("EXPECTED_REQUESTS", 150),
+            ("EXPECTED_SOC", 0.50),
+        ]:
+            right = getattr(validator, field)
+            setattr(validator, field, wrong)
+            try:
+                try:
+                    validator.validate_archive(archive, run, plan, sim=sim)
+                except AssertionError:
+                    pass
+                else:
+                    raise RuntimeError(
+                        "Validator failed to reject wrong " + field
+                    )
+            finally:
+                setattr(validator, field, right)
+
+    summary = rows(archive / "run_summary.csv")[0]
+    need(
+        int(summary["completed_requests"]) == record["completed_requests"],
+        "Completed accounting mismatch",
+    )
+    need(
+        int(summary["uncompleted_requests"]) == record["unserved_requests"],
+        "Unserved accounting mismatch",
+    )
+    need(
+        record["completed_requests"] + record["unserved_requests"] == count,
+        "Request total mismatch",
+    )
+    need(
+        close(summary["initial_soc_low"], soc)
+        and close(summary["initial_soc_high"], soc),
+        "SOC summary mismatch",
+    )
+
+    duration = float(summary["simulation_duration_s"])
+    downtime = float(summary["total_low_energy_shutdown_time_s"])
+    need(math.isfinite(duration) and duration > 0, "Invalid duration")
+    need(
+        math.isfinite(downtime) and 0 <= downtime <= 12 * duration + 1e-5,
+        "Invalid shutdown time",
+    )
+
+    if job["phase"] == "replay":
+        reference = protocol["references"][str(number)]
+        need(
+            record["canonical_sha256"]
+            == reference["record"]["canonical_sha256"],
+            "Replay workload mismatch",
+        )
+        for field in [
+            "completed_requests", "unserved_requests", "waiting_s",
+            "queued_vehicle_seconds", "shutdown_events",
+            "recovery_events", "shutdown_at_end", "parked_load_shed_Wh",
+        ]:
+            need(
+                close(record[field], reference["record"][field]),
+                "Replay mismatch: " + field,
+            )
+        for field in [
+            "simulation_duration_s", "total_low_energy_shutdown_time_s",
+            "total_distance_km", "total_energy_consumed_Wh",
+            "total_energy_charged_Wh", "minimum_fleet_SOC_Wh",
+        ]:
+            need(
+                close(summary[field], reference["summary"][field]),
+                "Replay summary mismatch: " + field,
+            )
+
+    record.update({
+        "requests": count,
+        "initial_soc": soc,
+        "unserved_per_100": 100 * record["unserved_requests"] / count,
+        "queue_vehicle_s_per_100_requests":
+            100 * record["queued_vehicle_seconds"] / count,
+        "duration_s": duration,
+        "shutdown_vehicle_s": downtime,
+        "shutdown_fleet_time_percent": 100 * downtime / (12 * duration),
+        "terminal_shutdown_percent": 100 * record["shutdown_at_end"] / 12,
+    })
+
+    names = [
+        "headless_status.json", "run_settings.json", "run_summary.csv",
+        "canonical_requests.csv", "vehicle_results.csv",
+        "request_results.csv", "charging_port_stats.json",
+    ]
+    names.append(
+        read(archive / "run_settings.json")["backend_source"]["snapshot_filename"]
+    )
+    receipt = {
+        "job_number": number,
+        "job": job,
+        "protocol_sha256": sha(BASE / "protocol.json"),
+        "record": record,
+        "archive_checksums": {
+            str(archive / name): sha(archive / name)
+            for name in names
+        },
+    }
+    durable(BASE / "receipts" / f"{number:04d}.json", receipt)
+
+def accept(path, protocol, matched):
+    receipt = read(path)
+    number = receipt["job_number"]
+    need(
+        type(number) is int and 0 <= number < len(protocol["jobs"]),
+        "Invalid receipt job number",
+    )
+    need(path.name == f"{number:04d}.json", "Receipt filename mismatch")
+    need(
+        receipt["job"] == protocol["jobs"][number],
+        "Receipt job mismatch",
+    )
+    need(
+        receipt["protocol_sha256"] == sha(BASE / "protocol.json"),
+        "Receipt protocol mismatch",
+    )
+
+    job, record = receipt["job"], receipt["record"]
+    directory = (BASE / job["scenario"] / "results").resolve()
+    archive = Path(record["results_dir"]).resolve()
+    need(archive.parent == directory, "Receipt archive location mismatch")
+
+    required = {
+        "headless_status.json", "run_settings.json", "run_summary.csv",
+        "canonical_requests.csv", "vehicle_results.csv",
+        "request_results.csv", "charging_port_stats.json",
+    }
+    required.add(
+        read(archive / "run_settings.json")["backend_source"]["snapshot_filename"]
+    )
+    need(
+        set(receipt["archive_checksums"])
+        == {str(archive / name) for name in required},
+        "Incomplete archive checksums",
+    )
+
+    condition = protocol["conditions"][job["condition"]]
+    need(
+        record["requests"] == condition["requests"]
+        and close(record["initial_soc"], condition["soc"]),
+        "Receipt condition mismatch",
+    )
+    need(
+        record["scenario_id"] == job["scenario"]
+        and record["algorithm"] == job["algorithm"]
+        and record["trial_index"] == job["index"]
+        and record["design_id"] == design_id(protocol["cells"][job["cell"]]),
+        "Receipt record identity mismatch",
+    )
+    need(
+        record["canonical_sha256"]
+        == receipt["archive_checksums"][str(archive / "canonical_requests.csv")],
+        "Receipt canonical checksum mismatch",
+    )
+
+    for name, value in receipt["archive_checksums"].items():
+        need(
+            Path(name).resolve().parent == archive,
+            "Checksum path outside archive",
+        )
+        need(sha(name) == value, "Archive checksum mismatch: " + name)
+
+    seed_pool = (
+        protocol["replay_seeds"]
+        if job["phase"] == "replay"
+        else protocol["trial_seeds"]
+    )
+    expected_seed = seed_pool[job["index"]]
+    need(record["trial_seed"] == expected_seed, "Receipt seed mismatch")
+
+    # Match workloads across SOC, designs and dispatch policies.
+    # Different request counts have different canonical workloads.
+    key = (job["scenario"], record["requests"], expected_seed)
+    if key in matched:
+        need(
+            matched[key] == record["canonical_sha256"],
+            "Unmatched demand across SOC/design/dispatch",
+        )
+    matched[key] = record["canonical_sha256"]
+    return number
+
+def batch(limit):
+    need(limit >= 0, "Limit must be nonnegative")
+    with (BASE / "execution.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("Another batch is running")
+
+        protocol = checked()
+        matched = {}
+        done = set()
+        print("Verifying saved receipts...", flush=True)
+
+        for path in sorted((BASE / "receipts").glob("*.json")):
+            number = accept(path, protocol, matched)
+            need(number not in done, "Duplicate receipt")
+            done.add(number)
+
+        start = time.monotonic()
+        completed = 0
+
+        for number, job in enumerate(protocol["jobs"]):
+            if number in done:
+                continue
+            if completed >= limit:
+                break
+
+            print(
+                f"Running {number + 1}/{len(protocol['jobs'])}: {job}",
+                flush=True,
+            )
+            fd, logfile = tempfile.mkstemp(
+                prefix=f"job_{number:04d}_",
+                suffix=".log",
+                dir=BASE / "logs",
+            )
+            with os.fdopen(fd, "w") as log:
+                result = subprocess.run(
+                    [
+                        sys.executable, "-u", "-B",
+                        str(BASE / "runner.py"),
+                        "--worker", str(number),
+                    ],
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                )
+
+            if result.returncode:
+                os.sync()
+                print(Path(logfile).read_text()[-6000:], flush=True)
+                raise RuntimeError(
+                    f"Job stopped. Log: {logfile}. "
+                    "Preserve files; do not delete or skip this job."
+                )
+
+            path = BASE / "receipts" / f"{number:04d}.json"
+            accept(path, protocol, matched)
+            done.add(number)
+            completed += 1
+            os.sync()
+            print(
+                "  PASS: archive validated; available matched workloads agree.",
+                flush=True,
+            )
+
+        checked()
+        os.sync()
+        replay = sum(
+            protocol["jobs"][number]["phase"] == "replay"
+            for number in done
+        )
+        print("\nBATCH COMPLETE")
+        print("Replay checks:", replay, "/ 12")
+        print("Extension runs:", len(done) - replay, "/ 4608")
+        print("New jobs this batch:", completed)
+        print("Batch wall seconds:", round(time.monotonic() - start, 2))
+        print("Experiment folder:", BASE)
+        print(
+            "Original input fingerprints unchanged. "
+            "Completed runs will be reused."
+        )
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--prepare")
+    group.add_argument("--worker", type=int)
+    group.add_argument("--limit", type=int)
+    args = parser.parse_args()
+
+    if args.prepare is not None:
+        prepare(args.prepare)
+    elif args.worker is not None:
+        worker(args.worker)
+    else:
+        batch(args.limit)
