@@ -1,0 +1,12 @@
+--- frozen validate_archive
++++ W9 validate_archive
+@@ -61,7 +61,8 @@
+     }
+ 
+     assert portmap == expected_ports
+-    assert sum(portmap.values()) == 6
++    assert sum(portmap.values()) == sum(expected_ports.values())
++    assert 6 <= sum(portmap.values()) <= 12
+ 
+     home_counts = Counter(
+         v["home_depot_id"] for v in vehicles

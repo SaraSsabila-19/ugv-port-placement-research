@@ -1,0 +1,344 @@
+{
+  "status": "EXPLORATORY_EXTERNAL_ASSESSMENT_NOT_TARGET_PLATFORM_VALIDATION",
+  "source_sha256": "599d0f37d991b4d86f54c6e55137edbcebe691cdb0a893ce675442dd08adc8f9",
+  "exclusions": {
+    "25UMW2": "ambiguous duplicate",
+    "35UCW1": "ambiguous duplicate",
+    "25LCW2": "minute resolution",
+    "35LCW2": "prolonged simultaneous sensor holds (120 samples)"
+  },
+  "development_files": 12,
+  "validation_files": 19,
+  "development_dates": [
+    "2024-06-26",
+    "2024-07-17"
+  ],
+  "validation_dates": [
+    "2024-12-12",
+    "2024-12-16",
+    "2024-12-17"
+  ],
+  "retained_seconds": 12875.0,
+  "min_coverage": 0.952020202020202,
+  "mean_coverage": 0.9885158100755015,
+  "measured_net_Wh": 6834.291107600165,
+  "main": {
+    "speed_scale": 0.8673415277747356,
+    "mass_unloaded_kg": 700,
+    "mass_loaded_kg": 1000,
+    "parameters": {
+      "E0_nominal": [
+        0.012,
+        50.0,
+        0.0
+      ],
+      "E0_fitted": [
+        0.03523869074955545,
+        3.9167226997512475e-17,
+        0.0
+      ],
+      "grade_regen_fitted": [
+        0.028232237850279868,
+        4.534513190487261e-18,
+        0.06267064259150248
+      ]
+    },
+    "distance_baseline_Wh_per_km": 125.01619043554473,
+    "metrics": {
+      "development": {
+        "distance_only": {
+          "MAE_Wh": 42.08645164632779,
+          "RMSE_Wh": 49.007804371920564,
+          "bias_Wh": 5.684341886080802e-14,
+          "MAPE_percent": 19.480376373678595
+        },
+        "E0_nominal": {
+          "MAE_Wh": 85.52399017026572,
+          "RMSE_Wh": 89.10505727459434,
+          "bias_Wh": -85.52399017026572,
+          "MAPE_percent": 35.369961765229085
+        },
+        "E0_fitted": {
+          "MAE_Wh": 12.18312739481224,
+          "RMSE_Wh": 15.031784519394716,
+          "bias_Wh": -0.6885114783030039,
+          "MAPE_percent": 4.929821795520135
+        },
+        "grade_regen_fitted": {
+          "MAE_Wh": 12.200345134829071,
+          "RMSE_Wh": 15.536140240755197,
+          "bias_Wh": -2.8783472113441846,
+          "MAPE_percent": 5.1722937955725055
+        }
+      },
+      "validation": {
+        "distance_only": {
+          "MAE_Wh": 58.57429307819089,
+          "RMSE_Wh": 65.89793783246573,
+          "bias_Wh": 40.31383996973472,
+          "MAPE_percent": 33.143277549186195
+        },
+        "E0_nominal": {
+          "MAE_Wh": 81.77936747120216,
+          "RMSE_Wh": 85.52044808255044,
+          "bias_Wh": -81.77936747120216,
+          "MAPE_percent": 40.544751986470665
+        },
+        "E0_fitted": {
+          "MAE_Wh": 15.081245816846616,
+          "RMSE_Wh": 19.53635932526396,
+          "bias_Wh": 8.879062406037741,
+          "MAPE_percent": 7.3530824237383134
+        },
+        "grade_regen_fitted": {
+          "MAE_Wh": 15.255444398422446,
+          "RMSE_Wh": 19.91300436262447,
+          "bias_Wh": 1.3644050159751762,
+          "MAPE_percent": 7.167142965529205
+        }
+      }
+    }
+  },
+  "uncorrected_speed_sensitivity": {
+    "speed_scale": 1,
+    "mass_unloaded_kg": 700,
+    "mass_loaded_kg": 1000,
+    "parameters": {
+      "E0_nominal": [
+        0.012,
+        50.0,
+        0.0
+      ],
+      "E0_fitted": [
+        0.010658067917758246,
+        423.04430274401625,
+        0.0
+      ],
+      "grade_regen_fitted": [
+        0.02865002866431992,
+        1.0924876486143814e-12,
+        0.5902335226603801
+      ]
+    },
+    "distance_baseline_Wh_per_km": 108.34188175937626,
+    "metrics": {
+      "development": {
+        "distance_only": {
+          "MAE_Wh": 42.168728611744825,
+          "RMSE_Wh": 49.186558387479096,
+          "bias_Wh": 2.1316282072803006e-14,
+          "MAPE_percent": 19.473550620648318
+        },
+        "E0_nominal": {
+          "MAE_Wh": 39.01704781079426,
+          "RMSE_Wh": 50.96135546342504,
+          "bias_Wh": -39.01704781079426,
+          "MAPE_percent": 16.938926443584048
+        },
+        "E0_fitted": {
+          "MAE_Wh": 18.699539734150566,
+          "RMSE_Wh": 24.77302556143279,
+          "bias_Wh": -4.451061876396982,
+          "MAPE_percent": 7.710243477918036
+        },
+        "grade_regen_fitted": {
+          "MAE_Wh": 11.842396637544832,
+          "RMSE_Wh": 13.962360092043271,
+          "bias_Wh": -2.2681251875665915,
+          "MAPE_percent": 4.980619670764776
+        }
+      },
+      "validation": {
+        "distance_only": {
+          "MAE_Wh": 58.3917871911247,
+          "RMSE_Wh": 65.76495891067043,
+          "bias_Wh": 40.18858363565792,
+          "MAPE_percent": 33.0205870700635
+        },
+        "E0_nominal": {
+          "MAE_Wh": 49.430737670817166,
+          "RMSE_Wh": 55.42028567646532,
+          "bias_Wh": -49.430737670817166,
+          "MAPE_percent": 24.994576511917398
+        },
+        "E0_fitted": {
+          "MAE_Wh": 15.740995034862754,
+          "RMSE_Wh": 24.77050928474514,
+          "bias_Wh": -9.653617277646148,
+          "MAPE_percent": 6.863279819346816
+        },
+        "grade_regen_fitted": {
+          "MAE_Wh": 17.00278739312496,
+          "RMSE_Wh": 20.895322234156684,
+          "bias_Wh": 5.663692608494354,
+          "MAPE_percent": 8.251550322552385
+        }
+      }
+    }
+  },
+  "driver_mass_sensitivity": {
+    "speed_scale": 0.8673415277747356,
+    "mass_unloaded_kg": 775,
+    "mass_loaded_kg": 1075,
+    "parameters": {
+      "E0_nominal": [
+        0.012,
+        50.0,
+        0.0
+      ],
+      "E0_fitted": [
+        0.029538452396425597,
+        37.243655013574475,
+        0.0
+      ],
+      "grade_regen_fitted": [
+        0.026657049175546257,
+        9.360865706782906e-17,
+        0.21970537300121387
+      ]
+    },
+    "distance_baseline_Wh_per_km": 125.01619043554473,
+    "metrics": {
+      "development": {
+        "distance_only": {
+          "MAE_Wh": 42.08645164632779,
+          "RMSE_Wh": 49.007804371920564,
+          "bias_Wh": 5.684341886080802e-14,
+          "MAPE_percent": 19.480376373678595
+        },
+        "E0_nominal": {
+          "MAE_Wh": 72.83469926398426,
+          "RMSE_Wh": 77.5211426244377,
+          "bias_Wh": -72.83469926398426,
+          "MAPE_percent": 30.154530093627756
+        },
+        "E0_fitted": {
+          "MAE_Wh": 14.002501887131922,
+          "RMSE_Wh": 18.007643243585996,
+          "bias_Wh": -1.5039876163110506,
+          "MAPE_percent": 5.77323076260452
+        },
+        "grade_regen_fitted": {
+          "MAE_Wh": 13.03616135676725,
+          "RMSE_Wh": 15.653808364050025,
+          "bias_Wh": -2.9813546120299015,
+          "MAPE_percent": 5.696647524802076
+        }
+      },
+      "validation": {
+        "distance_only": {
+          "MAE_Wh": 58.57429307819089,
+          "RMSE_Wh": 65.89793783246573,
+          "bias_Wh": 40.31383996973472,
+          "MAPE_percent": 33.143277549186195
+        },
+        "E0_nominal": {
+          "MAE_Wh": 72.41027366617269,
+          "RMSE_Wh": 76.60163463449521,
+          "bias_Wh": -72.41027366617269,
+          "MAPE_percent": 35.8344456775217
+        },
+        "E0_fitted": {
+          "MAE_Wh": 14.528630259050823,
+          "RMSE_Wh": 18.66559295291739,
+          "bias_Wh": 3.641824033301194,
+          "MAPE_percent": 6.844770931832405
+        },
+        "grade_regen_fitted": {
+          "MAE_Wh": 16.462539260857213,
+          "RMSE_Wh": 20.734889865936623,
+          "bias_Wh": 1.9180854831232517,
+          "MAPE_percent": 7.795468934500349
+        }
+      }
+    }
+  },
+  "350kg_payload_sensitivity": {
+    "speed_scale": 0.8673415277747356,
+    "mass_unloaded_kg": 700,
+    "mass_loaded_kg": 1050,
+    "parameters": {
+      "E0_nominal": [
+        0.012,
+        50.0,
+        0.0
+      ],
+      "E0_fitted": [
+        0.03237723854830169,
+        59.146557924114575,
+        0.0
+      ],
+      "grade_regen_fitted": [
+        0.02665975100219484,
+        0.00013553986569113957,
+        0.06712352069570122
+      ]
+    },
+    "distance_baseline_Wh_per_km": 125.01619043554473,
+    "metrics": {
+      "development": {
+        "distance_only": {
+          "MAE_Wh": 42.08645164632779,
+          "RMSE_Wh": 49.007804371920564,
+          "bias_Wh": 5.684341886080802e-14,
+          "MAPE_percent": 19.480376373678595
+        },
+        "E0_nominal": {
+          "MAE_Wh": 81.46542242660986,
+          "RMSE_Wh": 84.67641030011363,
+          "bias_Wh": -81.46542242660986,
+          "MAPE_percent": 33.962714382416756
+        },
+        "E0_fitted": {
+          "MAE_Wh": 12.80002803249549,
+          "RMSE_Wh": 15.422269412368301,
+          "bias_Wh": 0.1710142708722581,
+          "MAPE_percent": 5.013276793794608
+        },
+        "grade_regen_fitted": {
+          "MAE_Wh": 13.402545711635325,
+          "RMSE_Wh": 16.58480740026561,
+          "bias_Wh": -2.4730142465567178,
+          "MAPE_percent": 5.437839305210535
+        }
+      },
+      "validation": {
+        "distance_only": {
+          "MAE_Wh": 58.57429307819089,
+          "RMSE_Wh": 65.89793783246573,
+          "bias_Wh": 40.31383996973472,
+          "MAPE_percent": 33.143277549186195
+        },
+        "E0_nominal": {
+          "MAE_Wh": 78.26965855011572,
+          "RMSE_Wh": 81.64338529681154,
+          "bias_Wh": -78.26965855011572,
+          "MAPE_percent": 39.115092900170424
+        },
+        "E0_fitted": {
+          "MAE_Wh": 15.316293449350562,
+          "RMSE_Wh": 19.928349276208635,
+          "bias_Wh": 9.34716888341688,
+          "MAPE_percent": 7.260922572090111
+        },
+        "grade_regen_fitted": {
+          "MAE_Wh": 15.18231948502445,
+          "RMSE_Wh": 20.506275750151914,
+          "bias_Wh": 1.2613950208367637,
+          "MAPE_percent": 7.169012566569643
+        }
+      }
+    }
+  },
+  "limitations": [
+    "DC link not complete battery terminal power",
+    "fixed source drag and efficiencies not externally measured",
+    "speed scale estimated from development odometer, no per-test calibration",
+    "GPS altitude smoothed offline, not online prediction",
+    "cross-season evaluation exploratory; prior descriptive inspection of all logs",
+    "same route and vehicle, few recording dates",
+    "excluded sensor intervals not reconstructed",
+    "charging status OFF; no charging validation",
+    "W5 source/results unchanged"
+  ]
+}

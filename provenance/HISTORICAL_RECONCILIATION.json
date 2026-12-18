@@ -1,0 +1,71 @@
+{
+  "W4_local_receipts_verified": 0,
+  "accepted_historical_execution_rows": 31296,
+  "campaigns": {
+    "Stress": 3840,
+    "T1D_confirmatory": 1536,
+    "W1": 9216,
+    "W2": 3072,
+    "W3": 3072,
+    "W4_confirmatory": 3072,
+    "W4_pilot": 96,
+    "W5A_pilot": 144,
+    "W5_confirmatory": 7248
+  },
+  "collection_manifest_entries": 19434,
+  "collisions": [],
+  "frozen_files_modified": 0,
+  "historical_derived_stream_count": 5420,
+  "historical_numeric_exclusion_count": 1355,
+  "historical_trial_or_replay_seeds_new_to_pool": 0,
+  "limitations": [
+    "Acceptance-index reconciliation is not a fresh raw archive audit. W4 receipt bytes are only verified if local-root is supplied. W5/T1D use frozen accepted index mappings; W5A uses earlier authenticated receipt mapping.",
+    "The historical numeric pool includes earlier exclusions; absence of collisions is relative to available trial values and the documented v2 derived-stream rule, not proof about every unrecorded earlier RNG state.",
+    "The 31,296 ledger excludes 84 original replay receipts and 96 T1D qualification contract rows; those are tracked separately."
+  ],
+  "new_simulations": 0,
+  "new_stream_count": 768,
+  "new_trial_count": 192,
+  "qualification_contract_rows_separate": 96,
+  "receipt_evidence_levels": {
+    "frozen_accepted_receipt_index_mapping": 8784,
+    "previously_verified_receipt_bytes": 144,
+    "receipt_bytes_verified": 19200,
+    "release_to_complete_receipt_index": 3168
+  },
+  "replay_receipts_verified_separately": 84,
+  "source_indexes": {
+    "Stress": {
+      "completion_index_sha256": "2463863c5716472d17d0adce8c51a4a81b883ad8d64b46db085048739df58e09",
+      "protocol_sha256": "02c6d9d148f6a16da25bb5a7644d03c87166014d5092d5f815b5f87ef849b1f6",
+      "receipt_count": 3852
+    },
+    "W1": {
+      "completion_index_sha256": "8beb6a55cf798e0f9fcf76b042a07194c58f91023b99155f644967a06ea8cff2",
+      "protocol_sha256": "03455c2c009e0892ae1e33113a3c2dd47bdb8d9b3d67b29fe03155c0ea56a1d3",
+      "receipt_count": 9264
+    },
+    "W2": {
+      "completion_index_sha256": "30d158f719359ca11db29fe03cb9eb378a34928a2c415e5dfab1cb44aea58e73",
+      "protocol_sha256": "df591ebef07718f3b28ebe98dbea5b08d8dc6fd225dea18ca7e6d1582c8eb507",
+      "receipt_count": 3084
+    },
+    "W3": {
+      "completion_index_sha256": "65140592f0265d2ecce7bd44911afc1de1c0103f19589751d7840c24c9a64641",
+      "protocol_sha256": "1cc46f6b9f23e71ee07669c88760957dc22fe0c448c4f6284924d98f74e2d1b5",
+      "receipt_count": 3084
+    },
+    "W4_confirmatory": {
+      "completion_index_sha256": "88075231605d027cd136d6f6d101d06827619fcc2da888e0fa11c8f6f12a333a",
+      "receipt_count": 3072,
+      "release_sha256": "d1a1deadfb9cde512ec2e2b8e0b8059dfd45928f17649c07c5426f70ee4915ca"
+    },
+    "W4_pilot": {
+      "completion_index_sha256": "21986c89b870d871b3552ebd43ed724d86047db2798ea8921af3abdfa701eea1",
+      "receipt_count": 96,
+      "release_sha256": "a7e34a786dbe0ee534cc0d071322d1b42f0440adb1be0acadd6c85ebf38c257d"
+    }
+  },
+  "status": "ACCEPTANCE_INDEX_RECONCILED",
+  "unique_mapped_trial_seeds": 774
+}

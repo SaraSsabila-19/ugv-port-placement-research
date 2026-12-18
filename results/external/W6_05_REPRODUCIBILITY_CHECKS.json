@@ -1,0 +1,67 @@
+{
+  "status": "CLAIM_AUDIT_TECHNICAL_CHECKS",
+  "approved_release_sha256": "542438ca67a601935f9f7072b1a88e448e0fc218840168a73417eac3ab7324be",
+  "fingerprint_and_binding_checks": {
+    "campaign_summary": true,
+    "endpoint_table": true,
+    "primary_analysis": true,
+    "release": true,
+    "approval": true,
+    "plan": true,
+    "protocol": true,
+    "design": true,
+    "all_receipts": true,
+    "bindings": true,
+    "all_endpoints_match_binding": true
+  },
+  "release_implementation_hash_checks": {
+    "controller": true,
+    "w5_confirmatory_preflight": true,
+    "w5_main_integration_check": true,
+    "w5_main_release_worker": true,
+    "w5_parallel_readiness": true,
+    "w5a_controller_validator_draft": true,
+    "w5a_headless_fixture_draft": true,
+    "w5a_integrated_controller_draft": true,
+    "w5a_resource_benchmark": true,
+    "w5a_worker_draft": true,
+    "w5e_queue_pressure_draft": true
+  },
+  "descriptive_analysis_replays": {
+    "w6_02_external_energy_assessment.py": {
+      "exit_code": 0,
+      "outputs": {
+        "W6_02_EXTERNAL_ENERGY_ASSESSMENT.json": true,
+        "W6_02_EXTERNAL_ENERGY_PER_TRIP.csv": true
+      }
+    },
+    "w6_03_demand_benchmark.py": {
+      "exit_code": 0,
+      "outputs": {
+        "W6_03_DEMAND_BENCHMARK.json": true,
+        "W6_03_DEMAND_HALFHOUR.csv": true
+      }
+    },
+    "w6_04_allocation_guidance.py": {
+      "exit_code": 0,
+      "outputs": {
+        "W6_04_ALLOCATION_GUIDANCE.json": true,
+        "W6_04_ALLOCATION_SUMMARIES.csv": true,
+        "W6_04_MATCHED_ALLOCATION_BLOCKS.csv": true
+      }
+    }
+  },
+  "actual_episode_duration_seconds": {
+    "min": 2223.3,
+    "max": 3628.2,
+    "mean": 2689.0103062913904
+  },
+  "stage_counts": {
+    "W5B": 3456,
+    "W5CD": 3024,
+    "W5E": 768
+  },
+  "primary_interval_exclusions": 6,
+  "secondary_interval_exclusions": 2,
+  "scope": "Uploaded outputs and scripts only; no simulation replay; historical 22,272 not fully audited; no timestamp authentication or external deployment validation."
+}

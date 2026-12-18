@@ -1,0 +1,100 @@
+{
+  "record": "W4 reproduction designation",
+  "version": "1.0 (Stage 9r3)",
+  "date": "2026-12-17",
+  "status": "Nomenclature and archive designation only. No file is moved, renamed, overwritten or deleted by this record; no result, hypothesis or statistical procedure changes.",
+  "designation": {
+    "name_in_manuscript": "W4 computational reproduction",
+    "archive_identifier_retained": "W10",
+    "why_identifier_is_retained": "File names, SHA-256 lists and audit records of the reproduction use W10; changing them would break checksum verification and audit traceability.",
+    "dataset_role": "Authoritative, presently auditable W4 execution dataset",
+    "meaning_of_role": "The reproduced records are the W4 records that can be audited today, because the original W4 raw execution receipts are unavailable. The role does not make the reproduction the original execution and does not convert W4 into inferential evidence."
+  },
+  "historical_W4_evidence_preserved": {
+    "ledger_rows": {
+      "W4 confirmatory": 3072,
+      "W4 pilot": 96
+    },
+    "original_raw_receipts": "Unavailable; only their hashes in the completion indexes remain (W4_local_receipts_verified = 0 in HISTORICAL_RECONCILIATION.json).",
+    "completion_indexes": {
+      "confirmatory": "88075231605d027cd136d6f6d101d06827619fcc2da888e0fa11c8f6f12a333a",
+      "pilot": "21986c89b870d871b3552ebd43ed724d86047db2798ea8921af3abdfa701eea1"
+    },
+    "releases": {
+      "confirmatory": "d1a1deadfb9cde512ec2e2b8e0b8059dfd45928f17649c07c5426f70ee4915ca",
+      "pilot": "a7e34a786dbe0ee534cc0d071322d1b42f0440adb1be0acadd6c85ebf38c257d"
+    },
+    "original_evidence_files_listed_in_W10_SHA256SUMS": {
+      "original_evidence/confirmatory_report.json": "88075231605d027cd136d6f6d101d06827619fcc2da888e0fa11c8f6f12a333a",
+      "original_evidence/pilot_report.json": "21986c89b870d871b3552ebd43ed724d86047db2798ea8921af3abdfa701eea1",
+      "original_evidence/R18_19_W4_Pilot_APPROVAL.json": "2eac8aad9049930b160eeaf92000909b31e6b4ee2a79be463007b8446474a339",
+      "original_evidence/R18_19_W4_Pilot_Candidate_v1_REVIEW.zip": "10802c02865a2e4e495b2e9e54d97985def21f86486b3a7ffb417cb78291b24d",
+      "original_evidence/R18_20_ANALYSIS_20261206T195113_4744.json": "e944e7b5dda5c1a269808b3c6cf9527845328bb2752487e8b947446fe9aa087c",
+      "original_evidence/R18_20_AUDIT_20261205T175152_4744.json": "9141977ad69c85dbb1d35dd83e7978919ae9f4a1114b200f85effa1e6a047427",
+      "original_evidence/R18_20_W4_Confirmatory_APPROVAL.json": "d9313aa457fb6aa063fe28a449b1f4cde05838167e23a26d6dde3a0395dff815",
+      "original_evidence/R18_20_W4_Confirmatory_Candidate_v1_REVIEW.zip": "92f0b30e66aac88f2abf2acb3c8212f0e5fe318bf5fcb716063ca37131717dfe"
+    },
+    "endpoint_export": {
+      "path": "archive/packages/R19_Cross_Network_Results_v1/evidence/w4_job_endpoints.csv (ugv-port-placement-research)",
+      "sha256": "3a45ff9834b481b36b330a9057cb0e8b2d86d90de6c2df9e81ebf90a06535c9f"
+    },
+    "historical_analysis_sha256": "e944e7b5dda5c1a269808b3c6cf9527845328bb2752487e8b947446fe9aa087c",
+    "historical_reconciliation_sha256": "531929679b145a941b0997413ba71b6195040e9860bc7169bb5623e890d3c8c5"
+  },
+  "reproduced_W4_dataset": {
+    "episodes_re_executed": 3168,
+    "composition": {
+      "confirmatory": 3072,
+      "pilot": 96
+    },
+    "files": {
+      "W10_FULL_EVIDENCE.tar.gz": "456ae8ec88b3e226b30ce037814ee53893c079f19014d4bfb7d347c75382791a",
+      "W10_REPRODUCED_ANALYSIS.json": "e593a98168248fb6da1ff569add63d8db8229fc7d234240683e26c24e9e7c3cc",
+      "W10_STATISTICAL_AUDIT.json": "88cac923d51d4f0f66b628ed19d64595b3c6f19dc8c8dc93f425d338cdbbdbf7"
+    },
+    "execution_report_sha256": "8ddd1cc33885b29a7a940b4599e872329c1754752e31a18a2d4d484612ea4662",
+    "checksum_list": {
+      "file": "W10_SHA256SUMS.txt",
+      "sha256": "c8cddb4c5e377a590998a20cc7b83e0e672e14e839cabbd9f3f985ee9dbd96a9"
+    },
+    "author_backup_location_as_reported": "/media/sf_New_folder/Depot technical/W10_FINAL_EVIDENCE_20261217_IBTAK6/ (not accessed or modified in this session)",
+    "verified_in_this_session": [
+      "W10_REPRODUCED_ANALYSIS.json matches W10_SHA256SUMS.txt",
+      "W10_STATISTICAL_AUDIT.json matches W10_SHA256SUMS.txt",
+      "seed contrasts and cell means recomputed from the historical endpoint export within 1e-13"
+    ],
+    "not_verified_in_this_session": [
+      "W10_FULL_EVIDENCE.tar.gz and the original_evidence files (not present in this workspace)"
+    ]
+  },
+  "reproduction_outcome": {
+    "confirmatory_endpoint_records_matched_exactly": 3072,
+    "payload_hashes_rechecked": 110592,
+    "statistical_values_checked": 693,
+    "statistical_discrepancies": 0,
+    "absolute_tolerance": 1e-09,
+    "relative_tolerance": 0,
+    "pilot_endpoints_compared": "No; the audit reports no comparison of the 96 pilot episodes with archived pilot endpoints."
+  },
+  "rules": [
+    "Historical W4 records are kept unchanged beside the reproduced dataset.",
+    "Original and reproduced observations are never pooled.",
+    "Neither the original nor the reproduced W4 data enter the confirmatory inference (15,504 episodes, 282 seeds).",
+    "The reproduction is not recovery of the original receipts, raw-byte equivalence, replication by an independent group, a new sample or empirical validation.",
+    "Audit flags as recorded: historical_receipts_recovered=False, historical_raw_byte_equivalence_claimed=False, reproduction_pooled_with_original=False, pilot_included_in_inference=False, new_simulations_executed=0."
+  ],
+  "identifier_map": [
+    {
+      "manuscript_term": "W4 campaign / historical W4 records",
+      "archive_identifiers": "W4, R18_19 (pilot), R18_20 (confirmatory), original_evidence/*"
+    },
+    {
+      "manuscript_term": "W4 computational reproduction / reproduced W4 dataset",
+      "archive_identifiers": "W10, W10_FULL_EVIDENCE, W10_REPRODUCED_ANALYSIS, W10_STATISTICAL_AUDIT, W10_SHA256SUMS, W10_FINAL_EVIDENCE_20261217_IBTAK6"
+    },
+    {
+      "manuscript_term": "Stage 9r3 manuscript files (W10_RINENG_*)",
+      "archive_identifiers": "Manuscript work-package name; not the campaign"
+    }
+  ]
+}

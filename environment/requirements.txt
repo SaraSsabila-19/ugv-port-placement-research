@@ -1,0 +1,9 @@
+# Packages needed to verify the repository and rebuild the tables (no simulation).
+# Versions used for the recorded verification run (Python 3.13.18, Linux).
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+#
+# Running the simulator itself is not needed to verify any result. The frozen runtime
+# environments of the original campaigns are recorded in environment/simulator_runtime/
+# and in experiments/t1d_directed_routing/implementation_records/T1D_ENVIRONMENT_LOCK.json.

@@ -1,0 +1,163 @@
+{
+  "status": "HISTORICAL_EVIDENCE_AUDITED_PRECISION_DRAFT_NOT_APPROVED",
+  "archive_sha256": "4b863022ea162139df20ad01280ebc0725441f3257b2c67ca0b28555e215ed28",
+  "files_verified": 28,
+  "W4_evidence_present": false,
+  "historical": {
+    "W2": {
+      "n": 128,
+      "mean": 1.2404513888888882,
+      "sd": 0.8559942909050393,
+      "source": "W2 final_analysis seed_means; independently reconstructed"
+    },
+    "W3": {
+      "n": 128,
+      "mean": -0.010416666666666796,
+      "sd": 0.11365204872440896,
+      "source": "W3 final_analysis seed_means; independently reconstructed"
+    },
+    "stress": {
+      "mean": -0.7005208333333335,
+      "sd": 1.290245657637565,
+      "lower": -0.9261907197483717,
+      "upper": -0.4748509469182952,
+      "family_size": 1,
+      "n_seeds": 128,
+      "decision": "replicated_original_direction"
+    },
+    "nominal_low_SOC": {
+      "n": 64,
+      "mean": -0.8906249999999998,
+      "sd": 2.6367733792678347
+    },
+    "nominal_SOC_by_demand": {
+      "n": 64,
+      "mean": 0.6848958333333333,
+      "sd": 2.8450763787585767
+    }
+  },
+  "precision_scenarios": [
+    {
+      "stage": "W5B",
+      "planned_seeds_per_network": 32,
+      "family_size": 2,
+      "sd_source": "historical_W2_interaction",
+      "assumed_sd_pp": 0.8559942909050393,
+      "expected_halfwidth_pp": 0.3564442201329148,
+      "conditional_power_at_0_5_pp": 0.8231397812077024,
+      "seeds_for_80_percent_conditional_power": 31
+    },
+    {
+      "stage": "W5B",
+      "planned_seeds_per_network": 32,
+      "family_size": 2,
+      "sd_source": "stress_primary",
+      "assumed_sd_pp": 1.290245657637565,
+      "expected_halfwidth_pp": 0.5372706478337029,
+      "conditional_power_at_0_5_pp": 0.4451344412103465,
+      "seeds_for_80_percent_conditional_power": 66
+    },
+    {
+      "stage": "W5B",
+      "planned_seeds_per_network": 32,
+      "family_size": 2,
+      "sd_source": "nominal_low_SOC_B_minus_A",
+      "assumed_sd_pp": 2.6367733792678347,
+      "expected_halfwidth_pp": 1.0979776860972295,
+      "conditional_power_at_0_5_pp": 0.11336928216819082,
+      "seeds_for_80_percent_conditional_power": 267
+    },
+    {
+      "stage": "W5B",
+      "planned_seeds_per_network": 32,
+      "family_size": 2,
+      "sd_source": "nominal_SOC_by_demand_B_minus_A",
+      "assumed_sd_pp": 2.8450763787585767,
+      "expected_halfwidth_pp": 1.184717049891726,
+      "conditional_power_at_0_5_pp": 0.09975142465330078,
+      "seeds_for_80_percent_conditional_power": 311
+    },
+    {
+      "stage": "W5CD",
+      "planned_seeds_per_network": 21,
+      "family_size": 4,
+      "sd_source": "historical_W2_interaction",
+      "assumed_sd_pp": 0.8559942909050393,
+      "expected_halfwidth_pp": 0.5126310314663215,
+      "conditional_power_at_0_5_pp": 0.4883870284215624,
+      "seeds_for_80_percent_conditional_power": 36
+    },
+    {
+      "stage": "W5CD",
+      "planned_seeds_per_network": 21,
+      "family_size": 4,
+      "sd_source": "stress_primary",
+      "assumed_sd_pp": 1.290245657637565,
+      "expected_halfwidth_pp": 0.772692025340929,
+      "conditional_power_at_0_5_pp": 0.19556199638907035,
+      "seeds_for_80_percent_conditional_power": 78
+    },
+    {
+      "stage": "W5CD",
+      "planned_seeds_per_network": 21,
+      "family_size": 4,
+      "sd_source": "nominal_low_SOC_B_minus_A",
+      "assumed_sd_pp": 2.6367733792678347,
+      "expected_halfwidth_pp": 1.5790898041245927,
+      "conditional_power_at_0_5_pp": 0.04560681678604138,
+      "seeds_for_80_percent_conditional_power": 314
+    },
+    {
+      "stage": "W5CD",
+      "planned_seeds_per_network": 21,
+      "family_size": 4,
+      "sd_source": "nominal_SOC_by_demand_B_minus_A",
+      "assumed_sd_pp": 2.8450763787585767,
+      "expected_halfwidth_pp": 1.7038366425334879,
+      "conditional_power_at_0_5_pp": 0.04040650226435909,
+      "seeds_for_80_percent_conditional_power": 365
+    },
+    {
+      "stage": "W5E",
+      "planned_seeds_per_network": 24,
+      "family_size": 2,
+      "sd_source": "historical_W2_interaction",
+      "assumed_sd_pp": 0.8559942909050393,
+      "expected_halfwidth_pp": 0.41897855904427156,
+      "conditional_power_at_0_5_pp": 0.6781819973736163,
+      "seeds_for_80_percent_conditional_power": 31
+    },
+    {
+      "stage": "W5E",
+      "planned_seeds_per_network": 24,
+      "family_size": 2,
+      "sd_source": "stress_primary",
+      "assumed_sd_pp": 1.290245657637565,
+      "expected_halfwidth_pp": 0.6315290559690029,
+      "conditional_power_at_0_5_pp": 0.3278429636484111,
+      "seeds_for_80_percent_conditional_power": 66
+    },
+    {
+      "stage": "W5E",
+      "planned_seeds_per_network": 24,
+      "family_size": 2,
+      "sd_source": "nominal_low_SOC_B_minus_A",
+      "assumed_sd_pp": 2.6367733792678347,
+      "expected_halfwidth_pp": 1.2906061672489457,
+      "conditional_power_at_0_5_pp": 0.08748192191588369,
+      "seeds_for_80_percent_conditional_power": 267
+    },
+    {
+      "stage": "W5E",
+      "planned_seeds_per_network": 24,
+      "family_size": 2,
+      "sd_source": "nominal_SOC_by_demand_B_minus_A",
+      "assumed_sd_pp": 2.8450763787585767,
+      "expected_halfwidth_pp": 1.3925630278244476,
+      "conditional_power_at_0_5_pp": 0.077988590847373,
+      "seeds_for_80_percent_conditional_power": 311
+    }
+  ],
+  "assumptions": "Two-sided Bonferroni paired t family alpha .05; normal independent seed contrasts, common assumed SD; effect 0.5 pp is historical planning reference, not stakeholder validated; different estimands and networks, no direct new-policy variance evidence. No W5A outcomes used. W4 results absent. Fixed-budget recommendation not a power guarantee.",
+  "confirmatory_execution_authorised": false
+}

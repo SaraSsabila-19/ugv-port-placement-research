@@ -1,0 +1,301 @@
+{
+  "kind": "T1D_COMPRESSED_COMMIT",
+  "execution_id": "T1DM-0710",
+  "phase": "confirmatory",
+  "job": {
+    "algorithm": "hungarian",
+    "execution_authorised": false,
+    "fleet": [
+      6,
+      4,
+      2
+    ],
+    "fleet_id": "Fminus",
+    "id": "T1DM-0710",
+    "model": "E0",
+    "network": "UTP",
+    "policy": "baseline_time",
+    "port_id": "Pminus",
+    "ports": [
+      3,
+      2,
+      1
+    ],
+    "requests": 150,
+    "roles": [
+      "P02",
+      "P08",
+      "P16"
+    ],
+    "scenario": "nominal",
+    "seed": 3154897992440438646,
+    "seed_index": 14,
+    "soc": 0.25,
+    "stage": "W5B",
+    "workload_group": "T1D|UTP|confirmatory|14|nominal|150",
+    "routing": "undirected"
+  },
+  "run_identity": {
+    "job": {
+      "algorithm": "hungarian",
+      "execution_authorised": false,
+      "fleet": [
+        6,
+        4,
+        2
+      ],
+      "fleet_id": "Fminus",
+      "id": "T1DM-0710",
+      "model": "E0",
+      "network": "UTP",
+      "policy": "baseline_time",
+      "port_id": "Pminus",
+      "ports": [
+        3,
+        2,
+        1
+      ],
+      "requests": 150,
+      "roles": [
+        "P02",
+        "P08",
+        "P16"
+      ],
+      "scenario": "nominal",
+      "seed": 3154897992440438646,
+      "seed_index": 14,
+      "soc": 0.25,
+      "stage": "W5B",
+      "workload_group": "T1D|UTP|confirmatory|14|nominal|150"
+    },
+    "canonical_sha256": "460bde12596869c96cdae54bf9571b2e4025d56698fac86388e87f44cf8e108f",
+    "release_sha256": "20aa73409df4577b5b3e85d710b2d9b62035ae17ef8ae5e1bdde07b242c7eef7",
+    "plan_sha256": "60ca30a57b04b83616e564dd97bcc7a28cad8c7e522e4e44720ecdbaa958925f",
+    "registered_seed_index": 14,
+    "local_trial_index": 0,
+    "technical_only": false,
+    "confirmatory_authorised": true,
+    "excluded_from_inference": false,
+    "policy_sha256": "ccd097b12ca57c58b6d863390ee93d1ee8172b76d61c1fa9060df0b095818ad8",
+    "original_app_sha256": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+    "guarded_app_sha256": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "routing": "undirected",
+    "engine_sha256": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "graph_sha256": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4"
+  },
+  "identity": {
+    "job": {
+      "algorithm": "hungarian",
+      "execution_authorised": false,
+      "fleet": [
+        6,
+        4,
+        2
+      ],
+      "fleet_id": "Fminus",
+      "id": "T1DM-0710",
+      "model": "E0",
+      "network": "UTP",
+      "policy": "baseline_time",
+      "port_id": "Pminus",
+      "ports": [
+        3,
+        2,
+        1
+      ],
+      "requests": 150,
+      "roles": [
+        "P02",
+        "P08",
+        "P16"
+      ],
+      "scenario": "nominal",
+      "seed": 3154897992440438646,
+      "seed_index": 14,
+      "soc": 0.25,
+      "stage": "W5B",
+      "workload_group": "T1D|UTP|confirmatory|14|nominal|150"
+    },
+    "canonical_sha256": "460bde12596869c96cdae54bf9571b2e4025d56698fac86388e87f44cf8e108f",
+    "release_sha256": "20aa73409df4577b5b3e85d710b2d9b62035ae17ef8ae5e1bdde07b242c7eef7",
+    "plan_sha256": "60ca30a57b04b83616e564dd97bcc7a28cad8c7e522e4e44720ecdbaa958925f",
+    "registered_seed_index": 14,
+    "local_trial_index": 0,
+    "technical_only": false,
+    "confirmatory_authorised": true,
+    "excluded_from_inference": false,
+    "policy_sha256": "ccd097b12ca57c58b6d863390ee93d1ee8172b76d61c1fa9060df0b095818ad8",
+    "original_app_sha256": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+    "guarded_app_sha256": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "routing": "undirected",
+    "engine_sha256": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "graph_sha256": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4",
+    "routing_record": {
+      "graph_sha256": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4",
+      "no_directed_path_events": [],
+      "routing_graph_is_module_graph": true,
+      "routing_mode": "undirected"
+    }
+  },
+  "archive_sha256": "ed262b7792e0409696e60852f58113e21cfcf682bd7d1ade7fb8fc27e2a46a94",
+  "archive_bytes": 421910,
+  "file_manifest": {
+    "attempt.json": "569c749cbb3618850580f8c097e21d77028183a87d7503632123d42237be1c4d",
+    "runtime/canonical_expected.csv": "460bde12596869c96cdae54bf9571b2e4025d56698fac86388e87f44cf8e108f",
+    "runtime/historical_source_expectation.json": "ca431e8a0938655b01a9f9e7652fc092a16606aa4baf861f630d465355494e0c",
+    "runtime/nominal/app.py": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "runtime/nominal/charging_port_allocator.py": "e8e9ed9297d3a1dd79849b0ab0ff226cecf165df99fd744e2200d2fca4bc9237",
+    "runtime/nominal/flexible_depot_policy.py": "8bad5d8ab0edd9236bd6d16596606f4fd7b17dfed89699615f9e4feb6aae2bdc",
+    "runtime/nominal/hotspot_locations.csv": "6a55a275f2ac18ab383d2efcd67a31250602503a62fa3c5bf2f3f504ae0b979d",
+    "runtime/nominal/results/T1DM-0710/assignment_events.csv": "76145002d893cd02bc532129d90bc726c243b7d41dd887ea7f383765a3c3e1ad",
+    "runtime/nominal/results/T1DM-0710/backend_source.py": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "runtime/nominal/results/T1DM-0710/canonical_requests.csv": "460bde12596869c96cdae54bf9571b2e4025d56698fac86388e87f44cf8e108f",
+    "runtime/nominal/results/T1DM-0710/canonical_requests.sha256": "52381fc9fa5acb14000575db6415d0d53d5af083a7189400a7ac8e9477a86925",
+    "runtime/nominal/results/T1DM-0710/charging_events.csv": "89499d1ba0a3ac1b4bda51900878bb6f66452fa58a456f5daa8ce8fabb202a18",
+    "runtime/nominal/results/T1DM-0710/charging_port_stats.json": "43a3bf1b6f846a80e14f4cde6d92783595e38be9a2acac6b3002aa63314b7572",
+    "runtime/nominal/results/T1DM-0710/cost_diagnostics.csv": "ab5be4b489c830b5f308d7bafee2d3f4f72dd9a0dd9c813c77aedc2f80290114",
+    "runtime/nominal/results/T1DM-0710/dispatch_invocation_events.csv": "87bf083fe77a96cb787390d50f4c706f8d3800fbd0eb6fbf25f882766979d808",
+    "runtime/nominal/results/T1DM-0710/energy_feasibility_summary.csv": "a6ca19db323d2ef0f579bc963f8de845e7d799e3ee95f1d639f0deb89bdcb968",
+    "runtime/nominal/results/T1DM-0710/fleet_log.csv": "8f8fc89f1f0fdd11c5d05dd3408f33e15fa86e5d71c0eb94bee5aa44c4dcce3d",
+    "runtime/nominal/results/T1DM-0710/headless_status.json": "72609f3f6c2fa8214c78a6ff188240a99a6e25c9f73798f7fe41bf8612411fd7",
+    "runtime/nominal/results/T1DM-0710/leg_execution_events.csv": "db11d145a29c85e67de88d7f5fd17a5f2a7348c1e6aae6feb04c6da731ad6f12",
+    "runtime/nominal/results/T1DM-0710/passenger_events.csv": "e70ab2fce21ba06313a194a26e3fb1094dc5e92883464fc23b575b0c78f7b462",
+    "runtime/nominal/results/T1DM-0710/pool_energy_summary.csv": "67608e51d2a697442981973970c707c3b55a7f89ef1ae2f82ef35f5540718580",
+    "runtime/nominal/results/T1DM-0710/pool_plan_events.csv": "2ec89a41b8381277e1bf36e643a74bce324056b81940712f2134004fe4ad70e2",
+    "runtime/nominal/results/T1DM-0710/request_results.csv": "004bff0db1ca86f97b280558085342acf9ebb785f23df30a7e3ca9a69aee18ed",
+    "runtime/nominal/results/T1DM-0710/request_wait_diagnostics.csv": "a7181db092c1bf764cc5dff827accdf5875dad4f1e152a1383b33585c5705182",
+    "runtime/nominal/results/T1DM-0710/requirements-freeze.txt": "01c6f428bf006f18b6d2658abb7c4cea94439540423d2360396f1508ac39be4d",
+    "runtime/nominal/results/T1DM-0710/run_settings.json": "2d23e89b14cb839caa4aceff13e19d9acc5e74b73228b2c9e51f1a55cdfbd67b",
+    "runtime/nominal/results/T1DM-0710/run_summary.csv": "2efa5240b6098eb570d043c6146de0fc451456295dd44d91bf39aa4305a3c0e3",
+    "runtime/nominal/results/T1DM-0710/shared_ride_model.json": "c285c56c3d26d347c07565b28813450c2842d08415f89c35b79539039c559111",
+    "runtime/nominal/results/T1DM-0710/timing.csv": "eb8429ce3adb59847292c8d8474db6122df60da82d0bebfe10c56af40058020f",
+    "runtime/nominal/results/T1DM-0710/vehicle_matrix.csv": "1f60115e277d903d1f8a96a856430eaf5c7aaff9b8c088af66c53095367259dd",
+    "runtime/nominal/results/T1DM-0710/vehicle_results.csv": "b07a51b6b42e94bf88db0e9059c8eb6014a7b947bab925d5e46ef1cfb0afb795",
+    "runtime/nominal/results/T1DM-0710/vehicle_soc_snapshots.csv": "0e0b0ddc4b5bea62fda28d47becc1d21dbacf6cd9f8e924f7d785306e3d71fc8",
+    "runtime/nominal/results/T1DM-0710/velocity_log.csv": "83fb573481ef9408b8922c866e164da4692d305ca0792dc22bb192d41bbb52a5",
+    "runtime/nominal/utp_graph.graphml": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4",
+    "runtime/prepared_job.json": "fa8866bbdf998410740e36e27d93bdcf0ddd6c8d41d390f526829351200b0f2b",
+    "runtime/technical_report.json": "8d5c656089fb4f2597b695d496987149b39d8ea2f6eefbcd449996b6a7b42a01",
+    "worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "core": {
+    "canonical_sha256": "460bde12596869c96cdae54bf9571b2e4025d56698fac86388e87f44cf8e108f",
+    "completed_requests": 119,
+    "unserved_requests": 31,
+    "minimum_soc_Wh": 1800.0,
+    "duration_s": 2700.0,
+    "max_leg_energy_error_Wh": 1.7053025658242404e-13,
+    "archive_files": 26
+  },
+  "archive_validated": true,
+  "operating_system": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "direction_audit": {
+    "routing": "undirected",
+    "route_rows": 240,
+    "legs": 257,
+    "distance_m": 109585.55930573633,
+    "wrong_way_min_m": 7478.139677765496,
+    "wrong_way_max_m": 7478.139677765496,
+    "wrong_way_min_percent": 6.824019264164168,
+    "wrong_way_max_percent": 6.824019264164168,
+    "affected_every_shortest_path": 65,
+    "affected_any_shortest_path": 65,
+    "ambiguous_exposure_legs": 0,
+    "maximum_distance_error_m": 4.547473508864641e-13
+  },
+  "B6_guard": {
+    "catalogue_routing_rejections": 0,
+    "guard_restored": true,
+    "routing": "undirected",
+    "routing_calls_checked": 0
+  },
+  "worker_cpu_s": 14.215082,
+  "peak_rss_KiB": 396820,
+  "controller_wall_s": 15.12890634499854,
+  "initial_fleet": [
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 1
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 2
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 3
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 4
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 5
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 6
+    },
+    {
+      "home_depot_id": "P08",
+      "home_depot_node": 6182889469,
+      "node": 6182889469,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 7
+    },
+    {
+      "home_depot_id": "P08",
+      "home_depot_node": 6182889469,
+      "node": 6182889469,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 8
+    },
+    {
+      "home_depot_id": "P08",
+      "home_depot_node": 6182889469,
+      "node": 6182889469,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 9
+    },
+    {
+      "home_depot_id": "P08",
+      "home_depot_node": 6182889469,
+      "node": 6182889469,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 10
+    },
+    {
+      "home_depot_id": "P16",
+      "home_depot_node": 6273985132,
+      "node": 6273985132,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 11
+    },
+    {
+      "home_depot_id": "P16",
+      "home_depot_node": 6273985132,
+      "node": 6273985132,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 12
+    }
+  ]
+}

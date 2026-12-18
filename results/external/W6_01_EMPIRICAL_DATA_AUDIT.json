@@ -1,0 +1,152 @@
+{
+  "status": "W6_01_PROVISIONAL_DATA_SCREENING_COMPLETE_NOT_VALIDATED",
+  "files": {
+    "ESOGU-ML5EV-v1.0.0(1).zip": {
+      "sha256": "599d0f37d991b4d86f54c6e55137edbcebe691cdb0a893ce675442dd08adc8f9",
+      "md5": "25fee94466835e59043edeb708e44ed2"
+    },
+    "operation-times.csv": {
+      "sha256": "d10b4862d7cc4d50ab174eb92dfa6d2faa3baa8232337a5aa99ec6c8d1e7a058",
+      "md5": "e225270ef1328503886990e08a1d8f7a"
+    },
+    "passenger-requests.csv": {
+      "sha256": "078741bf782d913d4b73c09250e6e9dec8829047f87fa2ac5e9b44ee17ee6096",
+      "md5": "9a88ce7b5d3b91fce28ba48ea8d741df"
+    }
+  },
+  "energy": {
+    "files": 35,
+    "rows": 14658,
+    "quarantined": {
+      "25UMW2": "ambiguous duplicate condition label",
+      "35UCW1": "ambiguous duplicate condition label",
+      "25LCW2": "minute-resolution timestamps"
+    },
+    "retained_files": 32,
+    "retained_rows": 13528,
+    "retained_summary": {
+      "elapsed_s": 13501.0,
+      "speed_distance_km": 73.56121285397455,
+      "raw_gps_distance_km": 63.38679625553763,
+      "odometer_delta_km": 63.299999999999784,
+      "dc_net_Wh": 7404.279547434784,
+      "dc_positive_Wh": 8779.848648162546,
+      "dc_negative_magnitude_Wh": 1375.5691007277617,
+      "negative_dc_power_samples": 3890.0,
+      "non_1s_intervals": 5.0
+    },
+    "method": "Trapezoidal integration of 1 Hz DC-link V*I and speed, actual timestamps; provisional diagnostic only; no stale-hold correction; raw GPS distance unfiltered; no charging validation."
+  },
+  "demand": {
+    "operation_schedule_rows": 92,
+    "vehicle_ids": [
+      1,
+      2,
+      3
+    ],
+    "screening": "Both timestamps within September\u2013October 2021, requested OD within exploratory rectangle lon 10.19\u201310.24 lat 53.47\u201353.51 (not official polygon), passenger count >0 and nonnegative booking lead. Retains repeated/cancelled records; not unique realized trips. Nonempty halfhours only.",
+    "subsets": {
+      "raw": {
+        "rows": 2655,
+        "states": {
+          "CANCELLED": 2427,
+          "ACCEPTED": 223,
+          "FINAL": 5
+        },
+        "distinct_journey_ids": 623,
+        "requested_start_days_with_records": 55,
+        "median_booking_lead_minutes": 64.14208011666666,
+        "booking_nonempty_halfhours": {
+          "count": 815,
+          "mean": 3.2576687116564416,
+          "median": 2.0,
+          "p95": 9.0,
+          "max": 21
+        },
+        "requested_start_nonempty_halfhours": {
+          "count": 692,
+          "mean": 3.836705202312139,
+          "median": 3.0,
+          "p95": 11.0,
+          "max": 27
+        }
+      },
+      "documented_period": {
+        "rows": 2614,
+        "states": {
+          "CANCELLED": 2390,
+          "ACCEPTED": 219,
+          "FINAL": 5
+        },
+        "distinct_journey_ids": 609,
+        "requested_start_days_with_records": 48,
+        "median_booking_lead_minutes": 63.05691494166666,
+        "booking_nonempty_halfhours": {
+          "count": 800,
+          "mean": 3.2675,
+          "median": 2.0,
+          "p95": 9.0,
+          "max": 21
+        },
+        "requested_start_nonempty_halfhours": {
+          "count": 678,
+          "mean": 3.855457227138643,
+          "median": 3.0,
+          "p95": 11.0,
+          "max": 27
+        }
+      },
+      "provisional_screen": {
+        "rows": 2573,
+        "states": {
+          "CANCELLED": 2349,
+          "ACCEPTED": 219,
+          "FINAL": 5
+        },
+        "distinct_journey_ids": 594,
+        "requested_start_days_with_records": 48,
+        "median_booking_lead_minutes": 65.13678381666666,
+        "booking_nonempty_halfhours": {
+          "count": 799,
+          "mean": 3.220275344180225,
+          "median": 2.0,
+          "p95": 9.0,
+          "max": 21
+        },
+        "requested_start_nonempty_halfhours": {
+          "count": 668,
+          "mean": 3.8517964071856285,
+          "median": 3.0,
+          "p95": 11.0,
+          "max": 27
+        }
+      },
+      "accepted_final_screen": {
+        "rows": 224,
+        "states": {
+          "ACCEPTED": 219,
+          "FINAL": 5
+        },
+        "distinct_journey_ids": 128,
+        "requested_start_days_with_records": 36,
+        "median_booking_lead_minutes": 85.85847974166667,
+        "booking_nonempty_halfhours": {
+          "count": 170,
+          "mean": 1.3176470588235294,
+          "median": 1.0,
+          "p95": 2.0,
+          "max": 4
+        },
+        "requested_start_nonempty_halfhours": {
+          "count": 163,
+          "mean": 1.3742331288343559,
+          "median": 1.0,
+          "p95": 2.0,
+          "max": 5
+        }
+      }
+    }
+  },
+  "frozen_W5_modified": false,
+  "model_fit_performed": false
+}

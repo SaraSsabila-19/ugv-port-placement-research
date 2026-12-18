@@ -1,0 +1,123 @@
+--- /home/sara/Downloads/T1D_STEP05_ANALYSIS_PmYKw0cp/step05_analysis.py
++++ /home/sara/Downloads/T1D_STEP05_CORRECTED_CSynYkqe/step05_analysis.py
+@@ -802,14 +802,113 @@
+                 "Independent endpoint reconstruction mismatch"
+             )
+ 
++            # The engine uses S4 as its internal operating-point
++            # identifier. The registered demand scenario is bound
++            # independently through archive location, receipt,
++            # settings identity and canonical workload.
++
++            summary_identity_expected = {
++                "run_id": eid,
++                "trial_seed": r["seed"],
++                "scenario": "S4",
++                "algorithm": r["algorithm"],
++                "fleet_size": "12",
++                "trial_index": "0"
++            }
++
++            summary_identity_observed = {
++                key: str(summary.get(key))
++                for key in summary_identity_expected
++            }
++
++            identity_differences = {
++                key: {
++                    "expected": expected_value,
++                    "observed": summary_identity_observed[key]
++                }
++                for key, expected_value
++                in summary_identity_expected.items()
++                if summary_identity_observed[key] != expected_value
++            }
++
+             need(
+-                summary["run_id"] == eid
+-                and summary["trial_seed"] == r["seed"]
+-                and summary["scenario"] == r["scenario"]
+-                and summary["algorithm"] == r["algorithm"]
+-                and int(summary["fleet_size"]) == 12,
+-                "Run summary identity mismatch"
+-            )
++                not identity_differences,
++                "Run summary identity mismatch: "
++                + eid + " "
++                + json.dumps(identity_differences)
++            )
++
++            # Verify demand scenario through the registered
++            # scenario-specific archive location.
++
++            summary_members = [
++                name for name in names
++                if tuple(Path(name).parts[-4:]) == (
++                    r["scenario"],
++                    "results",
++                    eid,
++                    "run_summary.csv"
++                )
++            ]
++
++            need(
++                len(summary_members) == 1,
++                "Registered demand scenario archive mismatch: "
++                + eid
++            )
++
++            # Verify the registered scenario in the controller
++            # receipt independently of the internal S4 label.
++
++            need(
++                rec["job"]["scenario"] == r["scenario"]
++                and b["job"]["scenario"] == r["scenario"]
++                and rec["job"]["algorithm"] == r["algorithm"]
++                and str(rec["job"]["seed"]) == r["seed"],
++                "Registered scenario or job identity mismatch: "
++                + eid
++            )
++
++            # Read authenticated settings from the same raw archive.
++
++            settings = json.loads(member("run_settings.json"))
++
++            need(
++                settings["scenario"] == "S4"
++                and settings["algorithm"] == r["algorithm"]
++                and int(settings["trial_index"]) == 0
++                and str(settings["configured_seeds"]["TRIAL_SEED"])
++                    == r["seed"],
++                "Internal engine settings identity mismatch: "
++                + eid
++            )
++
++            network_identity = settings["network_validation"]
++            registered_job = network_identity["job"]
++
++            need(
++                registered_job["scenario"] == r["scenario"]
++                and registered_job["id"] == eid
++                and registered_job["algorithm"] == r["algorithm"]
++                and str(registered_job["seed"]) == r["seed"],
++                "Archived settings demand scenario mismatch: "
++                + eid
++            )
++
++            need(
++                network_identity["canonical_sha256"]
++                    == workload_hash
++                    == b["canonical_sha256"]
++                    == rec["core"]["canonical_sha256"],
++                "Archived settings workload mismatch: "
++                + eid
++            )
++
++            if index == 1:
++                print("Internal engine scenario: S4")
++                print("Registered demand scenario:",
++                      r["scenario"])
++                print("First archive scenario binding: PASS")
+ 
+             # Reconstruct route-frequency evidence from raw legs.
+             leg_data = member("leg_execution_events.csv")

@@ -1,0 +1,43 @@
+--- previous guarded preparation
++++ W9 reusable guarded startup
+@@ -55,7 +55,7 @@
+         need(u in comps and v in comps and (comps[u]==comps[v] or sim.nx.has_path(g,u,v)),'Unreachable OD pair')
+     return b,h
+ 
+-def prepare_payload(sim,raw,j,b):
++def prepare_payload(sim,raw,j,b,return_capture=False):
+     sd=j['seed'];soc=j['soc_milli']/1000;roles=j['roles'];homes=[r for r,k in zip(roles,j['fleet']) for _ in range(k)];ports=dict(zip(roles,j['ports']));need(len(homes)==12 and sum(ports.values())==j['total_ports'] and 6<=j['total_ports']<=12,'Invalid allocation')
+     sim.TRIAL_SEEDS=[sd];sim.CURRENT_SCENARIO='S4';sim.DEPOT_LAYOUT='three';sim.THREE_DEPOT_IDS=tuple(roles);sim.THREE_DEPOT_PROVENANCE='W5 release-bound allocation; registered seed index recorded in network_validation';sim.EXPERIMENT_CONFIG['S4']={**sim.EXPERIMENT_CONFIG['S4'],'requests':150,'initial_soc_range':[soc,soc]};sim.RESEARCH_CHARGER_PORT_COUNTS=ports.copy();sim.configure_research_depots(roles,homes);sim._make_run_id=lambda:j['job_id']
+     need(sim._research_charger_port_mapping()==ports and [x['parking_id'] for x in sim.get_depot_allocation(12)]==homes,'Allocation drift')
+@@ -63,12 +63,13 @@
+     def capture(run_id,fleet,trial,*,run_settings):return {'run_id':run_id,'fleet':[dict(vehicle_id=m.id,node=m.node,home_depot_node=m.home_depot_node,home_depot_id=m.home_depot_id,soc_Wh=float(m.soc_Wh)) for _,m in sorted(fleet.items())],'canonical':encode(sim,trial),'settings':run_settings}
+     ns=dict(vars(sim));ns['prepare_run_output_files']=capture;exec(prefix_code(raw),ns,ns);payload=ns['reset_run_state']('greedy',seed=sd,scenario='S4',trial_index=0)
+     need(before==(id(sim.RUN),sim.RUN.get('run_id'),id(sim.movers),sim.tick,sim.TRIAL_SEED,id(sim._SHARED_RIDE_ENGINE)) and sim.reset_run_state is guard,'Live run state changed');s=payload['settings'];need(payload['canonical']==b and payload['run_id']==j['job_id'] and s['configured_seeds']['TRIAL_SEED']==sd and s['scenario']=='S4' and s['trial_index']==0 and s['scenario_config']['initial_soc_range']==[soc,soc] and s['research_configuration']['charging_ports_by_station']==ports and s['research_initial_vehicle_depots']==homes and s['parameters']['UGV_C_RR']==({'E0':.012,'ESOGU':.02823}[j['model']]),'Prepared payload mismatch');need([v['home_depot_id'] for v in payload['fleet']]==homes and all(math.isclose(v['soc_Wh'],9000*soc,abs_tol=1e-9) for v in payload['fleet']),'Prepared fleet mismatch')
+-    return {'job_id':j['job_id'],'network':j['network'],'model':j['model'],'scenario':j['scenario'],'seed':sd,'canonical_sha256':hashlib.sha256(b).hexdigest(),'ports':ports,'soc_milli':j['soc_milli'],'fleet_sha256':hashlib.sha256(json.dumps(payload['fleet'],sort_keys=True).encode()).hexdigest(),'parameter_c_rr':s['parameters']['UGV_C_RR'],'run_state_unchanged':True}
++    record = {'job_id':j['job_id'],'network':j['network'],'model':j['model'],'scenario':j['scenario'],'seed':sd,'canonical_sha256':hashlib.sha256(b).hexdigest(),'ports':ports,'soc_milli':j['soc_milli'],'fleet_sha256':hashlib.sha256(json.dumps(payload['fleet'],sort_keys=True).encode()).hexdigest(),'parameter_c_rr':s['parameters']['UGV_C_RR'],'run_state_unchanged':True}
++    return (record,payload) if return_capture else record
+ 
+ def paths():
+     dl=Path.home()/'Downloads';w5=checked(dl/'W5_10_release_JUaiA7/W5_MAIN_RELEASE.json',W5_SHA);return dl,read(w5)['paths']
+ 
+-def child(root,case,net,sc,model):
++def initialise(root,case,net,sc,model,override=True):
+     dl,paths0=paths();candidate=Path(paths0['candidate']);w2=Path(paths0['w2']);um=Path(paths0['um']);checked(w2/'protocol.json',W2_SHA);checked(candidate/'SHA256SUMS.txt','a966a74b2938251cca4738770808bebc83ed82f70e1e8e965040812a0080576a');check_manifest(candidate)
+     sys.path.insert(0,str(root/'code'));from w9_runtime_adapter import configure_energy
+     sys.path.insert(0,str(w2));import runner,energy_model as em
+@@ -94,7 +95,14 @@
+     if net=='UM':sim.INPUT_FINGERPRINTS['depot_registry']={'filename':'UM_depot_registry.json','sha256':hashlib.sha256(reg_raw).hexdigest(),'size_bytes':len(reg_raw)}
+     else:need(not sim.G.is_directed() and len(sim.G)==474 and sim.ROUTING_MODE=='directed' and sim.ROUTING_G.is_directed(),'UTP graph separation')
+     need(sim.INPUT_FINGERPRINTS['road_graph']['sha256']==hashlib.sha256(graph_raw).hexdigest() and sim.INPUT_FINGERPRINTS['hotspots']['sha256']==hashlib.sha256(hot).hexdigest(),'Graph/hotspot provenance');need(sim._SHARED_RIDE_ENGINE is None,'Unexpected engine')
+-    param=root/'evidence'/('E0_parameter_DRAFT.json' if model=='E0' else 'ESOGU_parameter_DRAFT.json');configure_energy(sim,param,sha(param),model)
++    param=root/'evidence'/('E0_parameter_DRAFT.json' if model=='E0' else 'ESOGU_parameter_DRAFT.json');
++    if override:configure_energy(sim,param,sha(param),model)
++    else:need(model=='E0','Absent override only for E0')
++    return sim,raw,work,candidate
++
++def child(root,case,net,sc,model):
++    sim,raw,work,candidate=initialise(root,case,net,sc,model)
++    guard_count=check_guards((work/'app.py').read_bytes())
+     # Pure canonical preparation and isolated reset-prefix capture only. The actual
+     # execution functions are NEVER restored or called.
+     tq=read(root/'outputs/TQ_DRAFT.json');jobs=[j for j in tq if j['category']=='TQ_COVERAGE' and j['network']==net and j['scenario']==sc and j['model']==model];replays=[]

@@ -1,0 +1,319 @@
+{
+  "status": "W6_03_EXTERNAL_DESCRIPTIVE_BENCHMARK_COMPLETE_NOT_DEMAND_VALIDATION",
+  "source_doi": "10.5281/zenodo.14831830",
+  "public_dates_source": "https://www.dekra.com/en/moin-moin-emoin-e-shuttle-in-the-test/",
+  "input_sha256": {
+    "passenger-requests.csv": "078741bf782d913d4b73c09250e6e9dec8829047f87fa2ac5e9b44ee17ee6096",
+    "operation-times.csv": "d10b4862d7cc4d50ab174eb92dfa6d2faa3baa8232337a5aa99ec6c8d1e7a058"
+  },
+  "raw_rows": 2655,
+  "raw_states": {
+    "CANCELLED": 2427,
+    "ACCEPTED": 223,
+    "FINAL": 5
+  },
+  "raw_unique_ids": 2655,
+  "schedule_rows": 92,
+  "schedule_vehicle_ids": [
+    1,
+    2,
+    3
+  ],
+  "screening": {
+    "departure_window": "2021-09-21 to 2021-10-31 inclusive (public service); booking may precede launch",
+    "geo": "both requested points within exploratory lon 10.19\u201310.24 lat 53.47\u201353.51; not official polygon",
+    "other": "positive passenger count, nonnegative booking lead",
+    "public_window_raw": 2459,
+    "public_window_screened": 2453,
+    "broad_window_screened": 2573,
+    "prelaunch_or_postend_departure_rows": 196,
+    "public_window_exclusions": 6
+  },
+  "nominal_two_active_vehicle_assumption": true,
+  "schedule_sensitivity": "IDs 1+2 or 2+3 have same template; 1+3 alternative; schedules not actual vehicle logs",
+  "sets": {
+    "all_records": {
+      "records": 2453,
+      "states": {
+        "CANCELLED": 2247,
+        "ACCEPTED": 205,
+        "FINAL": 1
+      },
+      "in_advertised_hours": 2452,
+      "outside_advertised_hours": 1,
+      "booking_lead_minutes": {
+        "n": 2453,
+        "mean": 283.7342495921525,
+        "median": 64.58943016666666,
+        "p95": 1302.5041347433337,
+        "max": 21459.653635166665,
+        "zeros": 0
+      },
+      "lead_below_15_min": 648,
+      "lead_within_8_min": 19,
+      "requested_departure_nonempty_bins_all_hours": {
+        "n": 621,
+        "mean": 3.9500805152979064,
+        "median": 3.0,
+        "p95": 11.0,
+        "max": 27.0,
+        "zeros": 0
+      },
+      "booking_nonempty_bins_all_hours": {
+        "n": 757,
+        "mean": 3.240422721268164,
+        "median": 2.0,
+        "p95": 9.0,
+        "max": 21.0,
+        "zeros": 0
+      },
+      "advertised_halfhour_bins_all_including_zero": {
+        "n": 902,
+        "mean": 2.7184035476718402,
+        "median": 2.0,
+        "p95": 10.0,
+        "max": 27.0,
+        "zeros": 282
+      },
+      "nominal_rate_records_per_vehicle_hour": 2.7184035476718402,
+      "exact_duplicate_rows_excluding_id": 0,
+      "repeated_od_departure_party_signatures": 251,
+      "negative_leg_id": 2074,
+      "scheduled_sensitivity": {
+        "12": {
+          "scheduled_vehicle_hours": 734.7666666666667,
+          "records_in_bins_with_positive_scheduled_exposure": 2412,
+          "records_in_zero_exposure_bins": 40,
+          "rate_records_per_scheduled_vehicle_hour": 3.2826747720364744
+        },
+        "13": {
+          "scheduled_vehicle_hours": 731.8,
+          "records_in_bins_with_positive_scheduled_exposure": 2200,
+          "records_in_zero_exposure_bins": 252,
+          "rate_records_per_scheduled_vehicle_hour": 3.006285870456409
+        },
+        "all3": {
+          "scheduled_vehicle_hours": 1100.6666666666665,
+          "records_in_bins_with_positive_scheduled_exposure": 2412,
+          "records_in_zero_exposure_bins": 40,
+          "rate_records_per_scheduled_vehicle_hour": 2.1913991520290734
+        }
+      }
+    },
+    "accepted_final": {
+      "records": 206,
+      "states": {
+        "ACCEPTED": 205,
+        "FINAL": 1
+      },
+      "in_advertised_hours": 205,
+      "outside_advertised_hours": 1,
+      "booking_lead_minutes": {
+        "n": 206,
+        "mean": 335.0605474950647,
+        "median": 82.39502630833333,
+        "p95": 1373.0885665041665,
+        "max": 1437.3455294500002,
+        "zeros": 0
+      },
+      "lead_below_15_min": 46,
+      "lead_within_8_min": 0,
+      "requested_departure_nonempty_bins_all_hours": {
+        "n": 152,
+        "mean": 1.355263157894737,
+        "median": 1.0,
+        "p95": 2.0,
+        "max": 5.0,
+        "zeros": 0
+      },
+      "booking_nonempty_bins_all_hours": {
+        "n": 158,
+        "mean": 1.3037974683544304,
+        "median": 1.0,
+        "p95": 2.0,
+        "max": 4.0,
+        "zeros": 0
+      },
+      "advertised_halfhour_bins_all_including_zero": {
+        "n": 902,
+        "mean": 0.22727272727272727,
+        "median": 0.0,
+        "p95": 2.0,
+        "max": 5.0,
+        "zeros": 751
+      },
+      "nominal_rate_records_per_vehicle_hour": 0.22727272727272727,
+      "exact_duplicate_rows_excluding_id": 0,
+      "repeated_od_departure_party_signatures": 0,
+      "negative_leg_id": 85,
+      "scheduled_sensitivity": {
+        "12": {
+          "scheduled_vehicle_hours": 734.7666666666667,
+          "records_in_bins_with_positive_scheduled_exposure": 205,
+          "records_in_zero_exposure_bins": 0,
+          "rate_records_per_scheduled_vehicle_hour": 0.27900013609762736
+        },
+        "13": {
+          "scheduled_vehicle_hours": 731.8,
+          "records_in_bins_with_positive_scheduled_exposure": 185,
+          "records_in_zero_exposure_bins": 20,
+          "rate_records_per_scheduled_vehicle_hour": 0.2528013118338344
+        },
+        "all3": {
+          "scheduled_vehicle_hours": 1100.6666666666665,
+          "records_in_bins_with_positive_scheduled_exposure": 205,
+          "records_in_zero_exposure_bins": 0,
+          "rate_records_per_scheduled_vehicle_hour": 0.18625075711689887
+        }
+      }
+    },
+    "nonnegative_leg_accepted_final": {
+      "records": 121,
+      "states": {
+        "ACCEPTED": 120,
+        "FINAL": 1
+      },
+      "in_advertised_hours": 120,
+      "outside_advertised_hours": 1,
+      "booking_lead_minutes": {
+        "n": 121,
+        "mean": 327.66646871873274,
+        "median": 71.91561243333334,
+        "p95": 1359.9274058666667,
+        "max": 1431.4269280833332,
+        "zeros": 0
+      },
+      "lead_below_15_min": 33,
+      "lead_within_8_min": 0,
+      "requested_departure_nonempty_bins_all_hours": {
+        "n": 98,
+        "mean": 1.2346938775510203,
+        "median": 1.0,
+        "p95": 2.0,
+        "max": 5.0,
+        "zeros": 0
+      },
+      "booking_nonempty_bins_all_hours": {
+        "n": 99,
+        "mean": 1.2222222222222223,
+        "median": 1.0,
+        "p95": 2.0,
+        "max": 3.0,
+        "zeros": 0
+      },
+      "advertised_halfhour_bins_all_including_zero": {
+        "n": 902,
+        "mean": 0.13303769401330376,
+        "median": 0.0,
+        "p95": 1.0,
+        "max": 5.0,
+        "zeros": 805
+      },
+      "nominal_rate_records_per_vehicle_hour": 0.13303769401330376,
+      "exact_duplicate_rows_excluding_id": 0,
+      "repeated_od_departure_party_signatures": 0,
+      "negative_leg_id": 0,
+      "scheduled_sensitivity": {
+        "12": {
+          "scheduled_vehicle_hours": 734.7666666666667,
+          "records_in_bins_with_positive_scheduled_exposure": 120,
+          "records_in_zero_exposure_bins": 0,
+          "rate_records_per_scheduled_vehicle_hour": 0.16331715283763554
+        },
+        "13": {
+          "scheduled_vehicle_hours": 731.8,
+          "records_in_bins_with_positive_scheduled_exposure": 107,
+          "records_in_zero_exposure_bins": 13,
+          "rate_records_per_scheduled_vehicle_hour": 0.1462148127903799
+        },
+        "all3": {
+          "scheduled_vehicle_hours": 1100.6666666666665,
+          "records_in_bins_with_positive_scheduled_exposure": 120,
+          "records_in_zero_exposure_bins": 0,
+          "rate_records_per_scheduled_vehicle_hour": 0.10902483343428226
+        }
+      }
+    },
+    "unique_od_time_count_signatures": {
+      "records": 2202,
+      "states": {
+        "CANCELLED": 2008,
+        "ACCEPTED": 193,
+        "FINAL": 1
+      },
+      "in_advertised_hours": 2201,
+      "outside_advertised_hours": 1,
+      "booking_lead_minutes": {
+        "n": 2202,
+        "mean": 277.3724587492961,
+        "median": 59.972202775,
+        "p95": 1300.5980263124998,
+        "max": 21459.653635166665,
+        "zeros": 0
+      },
+      "lead_below_15_min": 638,
+      "lead_within_8_min": 18,
+      "requested_departure_nonempty_bins_all_hours": {
+        "n": 621,
+        "mean": 3.5458937198067635,
+        "median": 3.0,
+        "p95": 9.0,
+        "max": 27.0,
+        "zeros": 0
+      },
+      "booking_nonempty_bins_all_hours": {
+        "n": 746,
+        "mean": 2.9517426273458445,
+        "median": 2.0,
+        "p95": 8.0,
+        "max": 20.0,
+        "zeros": 0
+      },
+      "advertised_halfhour_bins_all_including_zero": {
+        "n": 902,
+        "mean": 2.440133037694013,
+        "median": 2.0,
+        "p95": 8.0,
+        "max": 27.0,
+        "zeros": 282
+      },
+      "nominal_rate_records_per_vehicle_hour": 2.440133037694013,
+      "exact_duplicate_rows_excluding_id": 0,
+      "repeated_od_departure_party_signatures": 0,
+      "negative_leg_id": 1846,
+      "scheduled_sensitivity": {
+        "12": {
+          "scheduled_vehicle_hours": 734.7666666666667,
+          "records_in_bins_with_positive_scheduled_exposure": 2166,
+          "records_in_zero_exposure_bins": 35,
+          "rate_records_per_scheduled_vehicle_hour": 2.9478746087193213
+        },
+        "13": {
+          "scheduled_vehicle_hours": 731.8,
+          "records_in_bins_with_positive_scheduled_exposure": 1976,
+          "records_in_zero_exposure_bins": 225,
+          "rate_records_per_scheduled_vehicle_hour": 2.7001913091008474
+        },
+        "all3": {
+          "scheduled_vehicle_hours": 1100.6666666666665,
+          "records_in_bins_with_positive_scheduled_exposure": 2166,
+          "records_in_zero_exposure_bins": 35,
+          "rate_records_per_scheduled_vehicle_hour": 1.967898243488795
+        }
+      }
+    }
+  },
+  "W5_rates_per_initial_vehicle_hour": {
+    "100": 16.666666666666668,
+    "150": 25.0,
+    "200": 33.333333333333336
+  },
+  "limits": [
+    "Records are not unique passengers or confirmed trips; journeyId is a vehicle round-trip, legId a stop-to-stop leg, neither is a passenger identifier.",
+    "Signature collapse is a sensitivity only; distinct users can share a signature.",
+    "Accepted/final are recorded states, not observed boardings.",
+    "Schedule templates do not identify actual vehicle utilization or downtime.",
+    "W5 uses immediate requests and controlled loads, Hamburg advance bookings.",
+    "No frozen W5 data modified; no simulation executed."
+  ]
+}

@@ -1,0 +1,478 @@
+{
+ "all_passed": true,
+ "tests": [
+  {
+   "test": "valid_null_exact",
+   "expected": [
+    "OK",
+    "DEGENERATE_CONSTANT_CONTRAST",
+    "DEGENERATE_CONSTANT_CONTRAST"
+   ],
+   "result": {
+    "status": "OK",
+    "A_D": "DEGENERATE_CONSTANT_CONTRAST",
+    "dA": "DEGENERATE_CONSTANT_CONTRAST",
+    "A_D_mean": 2.667,
+    "dA_mean": -0.0
+   },
+   "passed": true
+  },
+  {
+   "test": "valid_null_noisy",
+   "expected": [
+    "OK",
+    "positive_practically_relevant",
+    "no_material_change"
+   ],
+   "result": {
+    "status": "OK",
+    "A_D": "positive_practically_relevant",
+    "dA": "no_material_change",
+    "A_D_mean": 2.564,
+    "dA_mean": -0.104
+   },
+   "passed": true
+  },
+  {
+   "test": "valid_attenuated_1pp",
+   "expected": [
+    "OK",
+    "positive_practically_relevant",
+    "lower_under_directed"
+   ],
+   "result": {
+    "status": "OK",
+    "A_D": "positive_practically_relevant",
+    "dA": "lower_under_directed",
+    "A_D_mean": 1.578,
+    "dA_mean": -1.09
+   },
+   "passed": true
+  },
+  {
+   "test": "valid_reversed",
+   "expected": [
+    "OK",
+    "reversed",
+    "lower_under_directed"
+   ],
+   "result": {
+    "status": "OK",
+    "A_D": "reversed",
+    "dA": "lower_under_directed",
+    "A_D_mean": -2.102,
+    "dA_mean": -4.771
+   },
+   "passed": true
+  },
+  {
+   "test": "valid_no_penalty",
+   "expected": [
+    "OK",
+    "null_within_practical_reference",
+    "no_material_change"
+   ],
+   "result": {
+    "status": "OK",
+    "A_D": "null_within_practical_reference",
+    "dA": "no_material_change",
+    "A_D_mean": -0.102,
+    "dA_mean": -0.104
+   },
+   "passed": true
+  },
+  {
+   "test": "valid_constant_A_D_only",
+   "expected": [
+    "OK",
+    "DEGENERATE_CONSTANT_CONTRAST",
+    null
+   ],
+   "result": {
+    "status": "OK",
+    "A_D": "DEGENERATE_CONSTANT_CONTRAST",
+    "dA": "no_material_change",
+    "A_D_mean": 2.667,
+    "dA_mean": -0.002
+   },
+   "passed": true
+  },
+  {
+   "test": "missing_unserved_count",
+   "expected": [
+    "STOP",
+    "missing value"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: endpoints.csv: 1 missing value(s) in column unserved_requests",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "fractional_unserved_count",
+   "expected": [
+    "STOP",
+    "non-integer"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: non-integer value(s) in unserved_requests: ['34.5']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "missing_workload_fingerprint",
+   "expected": [
+    "STOP",
+    "missing value"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: endpoints.csv: 1 missing value(s) in column canonical_sha256",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "integer_written_as_float",
+   "expected": [
+    "STOP",
+    "non-integer"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: non-integer value(s) in unserved_requests: ['34.0']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "negative_unserved",
+   "expected": [
+    "STOP",
+    "non-integer"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: non-integer value(s) in unserved_requests: ['-1']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "unserved_above_requests",
+   "expected": [
+    "STOP",
+    "above request count"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: unserved count above request count",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "nonnumeric_unserved",
+   "expected": [
+    "STOP",
+    "non-integer"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: non-integer value(s) in unserved_requests: ['NA']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "requests_149",
+   "expected": [
+    "STOP",
+    "request count"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: request count differs from 150",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "short_fingerprint",
+   "expected": [
+    "STOP",
+    "malformed fingerprint"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: malformed fingerprint(s) in canonical_sha256: ['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "uppercase_fingerprint",
+   "expected": [
+    "STOP",
+    "malformed fingerprint"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: malformed fingerprint(s) in canonical_sha256: ['F96DBD098CB139ACD09EC893B308B82EA4B94496206584FC8F186D212340ABD8']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "missing_engine_fingerprint",
+   "expected": [
+    "STOP",
+    "missing value"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: endpoints.csv: 1 missing value(s) in column engine_sha256",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "missing_column",
+   "expected": [
+    "STOP",
+    "lacks columns"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: endpoints.csv lacks columns ['graph_sha256']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "missing_job",
+   "expected": [
+    "STOP",
+    "job mismatch"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: job mismatch: 1 missing, 0 unregistered",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "duplicate_job_row",
+   "expected": [
+    "STOP",
+    "duplicated job_id"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: duplicated job_id in endpoints",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "unregistered_job",
+   "expected": [
+    "STOP",
+    "job mismatch"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: job mismatch: 1 missing, 1 unregistered",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "registry_duplicate_factorial_config",
+   "expected": [
+    "STOP",
+    "duplicated factorial"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: registry has duplicated factorial configurations",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "registry_seed_inconsistent",
+   "expected": [
+    "STOP",
+    "seed"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: registry maps a seed index to more than one seed, or seeds repeat across indices",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "endpoint_routing_differs_from_registry",
+   "expected": [
+    "STOP",
+    "differs from the registry"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: endpoint routing differs from the registry for 1 job(s)",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "receipt_unserved_mismatch",
+   "expected": [
+    "STOP",
+    "receipt of"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: receipt of T1DM-0000 differs from endpoint row in ['unserved_requests']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "receipt_routing_mismatch",
+   "expected": [
+    "STOP",
+    "receipt of"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: receipt of T1DM-0000 differs from endpoint row in ['routing']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "receipt_engine_mismatch",
+   "expected": [
+    "STOP",
+    "receipt of"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: receipt of T1DM-0000 differs from endpoint row in ['engine_sha256']",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "receipt_file_tampered",
+   "expected": [
+    "STOP",
+    "receipt fingerprint mismatch"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: receipt fingerprint mismatch for T1DM-0000",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "receipt_missing",
+   "expected": [
+    "STOP",
+    "receipt missing"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: receipt missing for T1DM-0000",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "archive_not_validated",
+   "expected": [
+    "STOP",
+    "not validated"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: archive of T1DM-0000 not validated",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "release_engine_differs",
+   "expected": [
+    "STOP",
+    "engine fingerprint differs"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: engine fingerprint differs from the release",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "production_job_carries_pilot_workload_hash",
+   "expected": [
+    "STOP",
+    "own workload group"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: 1 job(s) carry a workload hash different from the frozen manifest entry of their own workload group",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "job_carries_another_groups_hash",
+   "expected": [
+    "STOP",
+    "own workload group"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: 1 job(s) carry a workload hash different from the frozen manifest entry of their own workload group",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "manifest_group_missing",
+   "expected": [
+    "STOP",
+    "manifest groups differ"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: workload manifest groups differ from the registered confirmatory groups",
+    "output_written": false
+   },
+   "passed": true
+  },
+  {
+   "test": "manifest_duplicate_hash",
+   "expected": [
+    "STOP",
+    "share one fingerprint"
+   ],
+   "result": {
+    "status": "STOP",
+    "message": "INTEGRITY FAILURE: two workloads in the manifest (any phase) share one fingerprint",
+    "output_written": false
+   },
+   "passed": true
+  }
+ ]
+}

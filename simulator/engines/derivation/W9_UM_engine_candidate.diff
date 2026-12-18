@@ -1,0 +1,32 @@
+--- frozen_guarded_UM_base.py
++++ backend_source_w9_um_candidate.py
+@@ -6092,6 +6092,29 @@
+             * float(backend.BATTERY_RESERVE_FRACTION)
+         )
+ 
++        observer = getattr(backend, "_W9_PLAN_OBSERVER", None)
++        if observer is not None:
++            observed_legs = []
++
++            def observed_leg(u, v):
++                leg = self._leg(u, v, return_mass_kg)
++                observed_legs.append((int(u), int(v), None if leg is None else float(leg.energy)))
++                return leg
++
++            result = select_feasible_station(
++                source_node=int(final_node),
++                active_stations=stations,
++                soc_Wh=float(vehicle.soc_Wh),
++                reserve_Wh=reserve,
++                service_energy_Wh=remaining_service_energy_Wh,
++                leg_predictor=observed_leg,
++                objective=objective,
++            )
++            observer(vehicle, int(final_node), stations,
++                     float(remaining_service_energy_Wh), reserve,
++                     observed_legs, result)
++            return result
++
+         return select_feasible_station(
+             source_node=int(final_node),
+             active_stations=stations,

@@ -1,0 +1,950 @@
+{
+  "algorithm": "greedy",
+  "backend_source": {
+    "filename": "app.py",
+    "sha256": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "size_bytes": 365965,
+    "snapshot_filename": "backend_source.py"
+  },
+  "benchmark_depot": {
+    "candidates": [
+      {
+        "candidate_id": "P16",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1467.5297886220105,
+        "expected_pickup_leg_m": 732.7285825664262,
+        "expected_return_leg_m": 734.8012060555843,
+        "half_deadline_coverage_fraction": 0.9809992559949653,
+        "node": 6273985132,
+        "parking": [
+          4.383162448163241,
+          100.96838169397353
+        ],
+        "parking_id": "P16",
+        "snap_distance_m": 17.79490368194757,
+        "worst_pickup_distance_m": 1689.3589172230952,
+        "worst_pickup_time_s": 292.37505089862475
+      },
+      {
+        "candidate_id": "P13",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1590.9176173334815,
+        "expected_pickup_leg_m": 794.2062411898269,
+        "expected_return_leg_m": 796.7113761436547,
+        "half_deadline_coverage_fraction": 0.9619985119899307,
+        "node": 1933301606,
+        "parking": [
+          4.383290107245586,
+          100.9696867867982
+        ],
+        "parking_id": "P13",
+        "snap_distance_m": 38.017137413333984,
+        "worst_pickup_distance_m": 1727.8454127725006,
+        "worst_pickup_time_s": 298.6728410794371
+      },
+      {
+        "candidate_id": "P17",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1591.2532862441935,
+        "expected_pickup_leg_m": 794.6501298202018,
+        "expected_return_leg_m": 796.6031564239919,
+        "half_deadline_coverage_fraction": 0.9695988095919422,
+        "node": 6273985178,
+        "parking": [
+          4.383959140612495,
+          100.96975916548959
+        ],
+        "parking_id": "P17",
+        "snap_distance_m": 44.03895477918734,
+        "worst_pickup_distance_m": 1849.3290672102628,
+        "worst_pickup_time_s": 318.5519845328907
+      },
+      {
+        "candidate_id": "P15",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1605.9424964768223,
+        "expected_pickup_leg_m": 802.0939890792749,
+        "expected_return_leg_m": 803.8485073975472,
+        "half_deadline_coverage_fraction": 0.9809992559949653,
+        "node": 6273985138,
+        "parking": [
+          4.383622132041206,
+          100.96837631306931
+        ],
+        "parking_id": "P15",
+        "snap_distance_m": 21.12417765516453,
+        "worst_pickup_distance_m": 1799.2700382550224,
+        "worst_pickup_time_s": 310.36050706748705
+      },
+      {
+        "candidate_id": "P06",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1650.4930476034838,
+        "expected_pickup_leg_m": 825.7687622639215,
+        "expected_return_leg_m": 824.7242853395622,
+        "half_deadline_coverage_fraction": 0.9771991071939595,
+        "node": 6182889441,
+        "parking": [
+          4.388060838039719,
+          100.96691197510117
+        ],
+        "parking_id": "P06",
+        "snap_distance_m": 13.81174046911415,
+        "worst_pickup_distance_m": 1809.3044834082843,
+        "worst_pickup_time_s": 312.00250718347553
+      },
+      {
+        "candidate_id": "P18",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1691.4460044546631,
+        "expected_pickup_leg_m": 845.0716932221911,
+        "expected_return_leg_m": 846.3743112324721,
+        "half_deadline_coverage_fraction": 0.9471039790583757,
+        "node": 7306444863,
+        "parking": [
+          4.384967056164759,
+          100.96955236426712
+        ],
+        "parking_id": "P18",
+        "snap_distance_m": 17.334611328775168,
+        "worst_pickup_distance_m": 1974.8127301058828,
+        "worst_pickup_time_s": 339.08567482490287
+      },
+      {
+        "candidate_id": "P20",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1696.5904282486988,
+        "expected_pickup_leg_m": 847.4559748799066,
+        "expected_return_leg_m": 849.1344533687922,
+        "half_deadline_coverage_fraction": 0.9771991071939595,
+        "node": 6273985900,
+        "parking": [
+          4.384564656056687,
+          100.96988614757065
+        ],
+        "parking_id": "P20",
+        "snap_distance_m": 24.391498687595316,
+        "worst_pickup_distance_m": 1933.748766874285,
+        "worst_pickup_time_s": 332.3661172051863
+      },
+      {
+        "candidate_id": "P19",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1707.4005753689144,
+        "expected_pickup_leg_m": 852.5020648491052,
+        "expected_return_leg_m": 854.8985105198091,
+        "half_deadline_coverage_fraction": 0.9201968751788555,
+        "node": 6185431113,
+        "parking": [
+          4.384134540873872,
+          100.97057901542145
+        ],
+        "parking_id": "P19",
+        "snap_distance_m": 24.631834611275828,
+        "worst_pickup_distance_m": 1786.7021346497254,
+        "worst_pickup_time_s": 308.30394102298374
+      },
+      {
+        "candidate_id": "P12",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1727.260532323843,
+        "expected_pickup_leg_m": 862.5599897283937,
+        "expected_return_leg_m": 864.7005425954495,
+        "half_deadline_coverage_fraction": 0.9391976191838902,
+        "node": 7306444865,
+        "parking": [
+          4.383431429853988,
+          100.96899503598554
+        ],
+        "parking_id": "P12",
+        "snap_distance_m": 21.000439938844146,
+        "worst_pickup_distance_m": 1890.1296785808668,
+        "worst_pickup_time_s": 325.2284482117173
+      },
+      {
+        "candidate_id": "P11",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1736.7404532163773,
+        "expected_pickup_leg_m": 867.1493138318928,
+        "expected_return_leg_m": 869.5911393844847,
+        "half_deadline_coverage_fraction": 0.9049962799748266,
+        "node": 7304494256,
+        "parking": [
+          4.380574574341162,
+          100.96892360733796
+        ],
+        "parking_id": "P11",
+        "snap_distance_m": 20.525229927678666,
+        "worst_pickup_distance_m": 1571.104206962476,
+        "worst_pickup_time_s": 273.02428012870365
+      },
+      {
+        "candidate_id": "P05",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1744.138968448258,
+        "expected_pickup_leg_m": 872.2063492154747,
+        "expected_return_leg_m": 871.9326192327834,
+        "half_deadline_coverage_fraction": 0.9246091485248035,
+        "node": 6274621803,
+        "parking": [
+          4.38701913466872,
+          100.96909660654157
+        ],
+        "parking_id": "P05",
+        "snap_distance_m": 20.043789566084495,
+        "worst_pickup_distance_m": 1842.821631742514,
+        "worst_pickup_time_s": 317.4871314563498
+      },
+      {
+        "candidate_id": "P08",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1745.0956304135057,
+        "expected_pickup_leg_m": 872.7293485417815,
+        "expected_return_leg_m": 872.3662818717241,
+        "half_deadline_coverage_fraction": 0.9163967263778555,
+        "node": 6182889469,
+        "parking": [
+          4.385750239406761,
+          100.96399986142039
+        ],
+        "parking_id": "P08",
+        "snap_distance_m": 30.38847528903588,
+        "worst_pickup_distance_m": 2220.9657533619347,
+        "worst_pickup_time_s": 379.3652604486204
+      },
+      {
+        "candidate_id": "P14",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1767.3807238269778,
+        "expected_pickup_leg_m": 883.032713921802,
+        "expected_return_leg_m": 884.3480099051757,
+        "half_deadline_coverage_fraction": 0.9471039790583757,
+        "node": 6273985171,
+        "parking": [
+          4.38422390894735,
+          100.96777712543035
+        ],
+        "parking_id": "P14",
+        "snap_distance_m": 31.469324663511358,
+        "worst_pickup_distance_m": 1956.891734728291,
+        "worst_pickup_time_s": 336.15314830856937
+      },
+      {
+        "candidate_id": "P09",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1902.9974460868261,
+        "expected_pickup_leg_m": 951.5614060193133,
+        "expected_return_leg_m": 951.436040067513,
+        "half_deadline_coverage_fraction": 0.8296054284996416,
+        "node": 7304034610,
+        "parking": [
+          4.383767560397038,
+          100.96241587428328
+        ],
+        "parking_id": "P09",
+        "snap_distance_m": 27.081409215380297,
+        "worst_pickup_distance_m": 2386.3592541007984,
+        "worst_pickup_time_s": 406.4296514786153
+      },
+      {
+        "candidate_id": "P07",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 1912.6598695808354,
+        "expected_pickup_leg_m": 956.998405796899,
+        "expected_return_leg_m": 955.6614637839365,
+        "half_deadline_coverage_fraction": 0.923997023979867,
+        "node": 13607822267,
+        "parking": [
+          4.387962767326511,
+          100.96377506158386
+        ],
+        "parking_id": "P07",
+        "snap_distance_m": 26.93688102470088,
+        "worst_pickup_distance_m": 2127.4564245377524,
+        "worst_pickup_time_s": 364.06373391375496
+      },
+      {
+        "candidate_id": "P04",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 2004.427967704114,
+        "expected_pickup_leg_m": 1002.1367237557638,
+        "expected_return_leg_m": 1002.2912439483504,
+        "half_deadline_coverage_fraction": 0.8270295287885029,
+        "node": 7306444857,
+        "parking": [
+          4.3869677390018165,
+          100.97101366944887
+        ],
+        "parking_id": "P04",
+        "snap_distance_m": 21.0310066594282,
+        "worst_pickup_distance_m": 2099.390764788983,
+        "worst_pickup_time_s": 359.47117140941106
+      },
+      {
+        "candidate_id": "P03",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 2222.1098665849904,
+        "expected_pickup_leg_m": 1110.8702132648307,
+        "expected_return_leg_m": 1111.2396533201597,
+        "half_deadline_coverage_fraction": 0.7589329126428497,
+        "node": 6274621814,
+        "parking": [
+          4.386745747009279,
+          100.97210452631391
+        ],
+        "parking_id": "P03",
+        "snap_distance_m": 34.0826455189589,
+        "worst_pickup_distance_m": 2224.7478803782365,
+        "worst_pickup_time_s": 379.984153960379
+      },
+      {
+        "candidate_id": "P01",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 2399.381213968009,
+        "expected_pickup_leg_m": 1199.2812941755722,
+        "expected_return_leg_m": 1200.0999197924368,
+        "half_deadline_coverage_fraction": 0.6411282998116186,
+        "node": 1933301621,
+        "parking": [
+          4.385419660283187,
+          100.97480170397027
+        ],
+        "parking_id": "P01",
+        "snap_distance_m": 36.98570113358738,
+        "worst_pickup_distance_m": 2218.6484177496345,
+        "worst_pickup_time_s": 378.9860600756987
+      },
+      {
+        "candidate_id": "P02",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 2520.3721020747807,
+        "expected_pickup_leg_m": 1260.1512511462201,
+        "expected_return_leg_m": 1260.2208509285608,
+        "half_deadline_coverage_fraction": 0.6227396803515376,
+        "node": 6182889058,
+        "parking": [
+          4.386626604129822,
+          100.97494811562197
+        ],
+        "parking_id": "P02",
+        "snap_distance_m": 29.05848852270975,
+        "worst_pickup_distance_m": 2359.3796257457725,
+        "worst_pickup_time_s": 402.0148032023384
+      },
+      {
+        "candidate_id": "P10",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 3113.928619592205,
+        "expected_pickup_leg_m": 1556.9698791848955,
+        "expected_return_leg_m": 1556.9587404073097,
+        "half_deadline_coverage_fraction": 0.34777731605783235,
+        "node": 6185431146,
+        "parking": [
+          4.379602357715967,
+          100.96072170841705
+        ],
+        "parking_id": "P10",
+        "snap_distance_m": 32.58550548304385,
+        "worst_pickup_distance_m": 2715.217923584614,
+        "worst_pickup_time_s": 460.2428883032373
+      },
+      {
+        "candidate_id": "P21",
+        "covered_demand_fraction": 1.0,
+        "expected_deadhead_m": 3447.129882657793,
+        "expected_pickup_leg_m": 1723.1479873074807,
+        "expected_return_leg_m": 1723.9818953503127,
+        "half_deadline_coverage_fraction": 0.12479278588827747,
+        "node": 6275685591,
+        "parking": [
+          4.385215818954718,
+          100.97984079785604
+        ],
+        "parking_id": "P21",
+        "snap_distance_m": 18.278498430444746,
+        "worst_pickup_distance_m": 2715.2179235846147,
+        "worst_pickup_time_s": 460.2428883032373
+      }
+    ],
+    "cost": 1467.5297886220105,
+    "cost_units": "m/reference_request",
+    "covered_demand_fraction": 1.0,
+    "deadhead_gap_to_unconstrained_bound_percent": 33.54572602702619,
+    "demand_model": "weighted_OD_before_duplicate_pair_rejection",
+    "max_pickup_time_s": 480.0,
+    "method": "stop_aware_direct_pickup_coverage_then_reference_deadhead",
+    "node": 6273985132,
+    "parking": [
+      4.383162448163241,
+      100.96838169397353
+    ],
+    "parking_id": "P16",
+    "unconstrained_best_node": 13607822247,
+    "unconstrained_lower_bound_m": 1098.8968589867268
+  },
+  "benchmark_depot_role": "reference_baseline_not_the_executed_research_layout",
+  "canonical_workload": {
+    "filename": "canonical_requests.csv",
+    "request_count": 150,
+    "sha256": "4d195cd5477e146c961ee53d7f4ffa9ea978a0e663ec78edfd7897c60180c6ca"
+  },
+  "configured_seeds": {
+    "ALGORITHM_SEED": 290778799252908689021136823135077692500,
+    "ARRIVAL_SEED": 317107653702043972855728983613677040035,
+    "DEMAND_SEED": 97697548334271096601325202808856360828,
+    "INITIAL_SOC_SEED": 295710458288123106093026686928232505437,
+    "TRIAL_SEED": 4762795186611497947
+  },
+  "depot_allocation_policy": "research_configured_explicit_12_vehicle_allocation",
+  "depot_demand_model": "existing_seeded_canonical_scenario_requests",
+  "depot_layout": "three",
+  "depot_selection_is_experimenter_specified": true,
+  "depot_selection_method": "research_configured_fixed_registered_parking_ids",
+  "depot_snap_policy": {
+    "maximum_snap_m": 50.0,
+    "rule": "exclude_candidates_exceeding_maximum"
+  },
+  "environment": {
+    "logical_cpu_count": 6,
+    "machine_architecture": "x86_64",
+    "operating_system": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "package_snapshot": {
+      "capture_stage": "run_preparation",
+      "filename": "requirements-freeze.txt",
+      "generator": "python -m pip freeze --all",
+      "sha256": "01c6f428bf006f18b6d2658abb7c4cea94439540423d2360396f1508ac39be4d",
+      "size_bytes": 744,
+      "warnings": null
+    },
+    "package_versions": {
+      "aiofiles": null,
+      "fastapi": "0.162.2",
+      "geopandas": "1.2.0",
+      "httpx": "0.28.1",
+      "networkx": "3.7",
+      "numpy": "2.5.4",
+      "osmnx": "2.1.1",
+      "pandas": "3.1.1",
+      "pydantic": "2.14.3",
+      "pyproj": "3.8.0",
+      "scipy": "1.18.1",
+      "shapely": "2.2.0",
+      "uvicorn": null
+    },
+    "processor": null,
+    "python_executable": "/home/sara/ugv-battery-venv/bin/python",
+    "python_implementation": "CPython",
+    "python_version": "3.14.4"
+  },
+  "initial_fleet": [
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 1
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 2
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 3
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 4
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 5
+    },
+    {
+      "home_depot_id": "P02",
+      "home_depot_node": 6182889058,
+      "node": 6182889058,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 6
+    },
+    {
+      "home_depot_id": "P08",
+      "home_depot_node": 6182889469,
+      "node": 6182889469,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 7
+    },
+    {
+      "home_depot_id": "P08",
+      "home_depot_node": 6182889469,
+      "node": 6182889469,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 8
+    },
+    {
+      "home_depot_id": "P08",
+      "home_depot_node": 6182889469,
+      "node": 6182889469,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 9
+    },
+    {
+      "home_depot_id": "P08",
+      "home_depot_node": 6182889469,
+      "node": 6182889469,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 10
+    },
+    {
+      "home_depot_id": "P16",
+      "home_depot_node": 6273985132,
+      "node": 6273985132,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 11
+    },
+    {
+      "home_depot_id": "P16",
+      "home_depot_node": 6273985132,
+      "node": 6273985132,
+      "soc_Wh": 2250.0,
+      "vehicle_id": 12
+    }
+  ],
+  "input_files": {
+    "hotspots": {
+      "filename": "hotspot_locations.csv",
+      "sha256": "dfbc5a387e9ebc8198e5b7d6307f87b43961f93d7850d5f4996e601845dad281",
+      "size_bytes": 6965
+    },
+    "road_graph": {
+      "filename": "utp_graph.graphml",
+      "sha256": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4",
+      "size_bytes": 509562
+    }
+  },
+  "network_validation": {
+    "canonical_sha256": "4d195cd5477e146c961ee53d7f4ffa9ea978a0e663ec78edfd7897c60180c6ca",
+    "confirmatory_authorised": true,
+    "engine_sha256": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "excluded_from_inference": false,
+    "graph_sha256": "ebd138a83763f11172e079f40457b371be7eebcd2e3aa018aeda13d9d70114f4",
+    "guarded_app_sha256": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "job": {
+      "algorithm": "greedy",
+      "execution_authorised": false,
+      "fleet": [
+        6,
+        4,
+        2
+      ],
+      "fleet_id": "Fminus",
+      "id": "T1DM-0317",
+      "model": "E0",
+      "network": "UTP",
+      "policy": "baseline_time",
+      "port_id": "Pplus",
+      "ports": [
+        1,
+        2,
+        3
+      ],
+      "requests": 150,
+      "roles": [
+        "P02",
+        "P08",
+        "P16"
+      ],
+      "scenario": "academic",
+      "seed": 4762795186611497947,
+      "seed_index": 6,
+      "soc": 0.25,
+      "stage": "W5B",
+      "workload_group": "T1D|UTP|confirmatory|6|academic|150"
+    },
+    "local_trial_index": 0,
+    "original_app_sha256": "2bd9209e6c71249d45aef4984566b5df9c2756ced7882990eb08fbc2a4842705",
+    "plan_sha256": "60ca30a57b04b83616e564dd97bcc7a28cad8c7e522e4e44720ecdbaa958925f",
+    "policy_sha256": "ccd097b12ca57c58b6d863390ee93d1ee8172b76d61c1fa9060df0b095818ad8",
+    "registered_seed_index": 6,
+    "release_sha256": "20aa73409df4577b5b3e85d710b2d9b62035ae17ef8ae5e1bdde07b242c7eef7",
+    "routing": "directed",
+    "technical_only": false
+  },
+  "output_schema": {
+    "explanation": "Shared-route energy and empty/return distances are not attributable to individual passengers without a declared allocation rule.",
+    "request_results_version": 3,
+    "undefined_request_metrics_omitted": [
+      "pickup_distance_km",
+      "return_distance_km",
+      "total_distance_km",
+      "predicted_energy_Wh",
+      "predicted_return_energy_Wh",
+      "actual_energy_Wh",
+      "actual_return_energy_Wh",
+      "actual_total_energy_Wh",
+      "energy_prediction_error_percent"
+    ]
+  },
+  "parameters": {
+    "ALIGHTING_DWELL_S": 5.0,
+    "ALPHA_ENERGY": 1.0,
+    "ARRIVAL_WINDOW_S": 1800.0,
+    "ASSIGNMENT_COST_MODE": "normalized",
+    "BATTERY_CAPACITY_AH": 150.0,
+    "BATTERY_CAPACITY_WH": 9000.0,
+    "BATTERY_CHARGE_EFFICIENCY": 0.85,
+    "BATTERY_NOMINAL_V": 60.0,
+    "BATTERY_RESERVE_FRACTION": 0.2,
+    "BETA_TIME": 1.0,
+    "BOARDING_DWELL_S": 10.0,
+    "CAMPUS_OPERATING_SPEED_CAP_KPH": 22.0,
+    "CAMPUS_TARGET_AVERAGE_MOVING_SPEED_KPH": 20.0,
+    "CHARGER_DC_POWER_W": 1500.0,
+    "CHARGER_EFFICIENCY": 0.9,
+    "CHARGE_TAPER_END_FRACTION": 0.1,
+    "CHARGE_TAPER_START_SOC": 0.8,
+    "CHARGING_LOG_SCHEMA_VERSION": 2,
+    "CHARGING_THRESHOLD_WH": 1800.0,
+    "CORRECTED_OUTPUT_SCHEMA_VERSION": 3,
+    "COST_ENERGY_REFERENCE_WH": 100.0,
+    "COST_TIME_REFERENCE_S": 600.0,
+    "DEPOT_DEMAND_MODEL": "weighted_OD_before_duplicate_pair_rejection",
+    "DEPOT_MAX_PICKUP_TIME_S": 480.0,
+    "DEPOT_MAX_SNAP_M": 50.0,
+    "DEPOT_SELECTION_METHOD": "stop_aware_direct_pickup_coverage_then_reference_deadhead",
+    "DISPATCH_BUDGET_MS": 300.0,
+    "DISPATCH_URGENT_SLACK_S": 60.0,
+    "DISPATCH_WINDOW_S": 30.0,
+    "DT_S": 0.3,
+    "DWELL_AUX_POWER_W": 50.0,
+    "ELECTRICITY_PRICE_MYR_PER_KWH": 0.5068,
+    "ENERGY_CONSUMPTION_BASIS": "battery_withdrawal",
+    "ENERGY_PARAMETER_NOTES": {
+      "auxiliary_load": "50 W non-HVAC load is a provisional standard-vehicle electrical-accessory assumption, not a measured autonomous-computing or sensor load.",
+      "battery": "Manufacturer product table lists five maintenance-free 12 V, 150 Ah batteries (capacity quoted at the 3-hour rate). Series connection is ASSUMED from the 60 V drive system, giving 60 V, 150 Ah and 9000 Wh NOMINAL energy. Nominal nameplate energy is not measured usable capacity.",
+      "charger": "Manufacturer lists a 60 V, 25 A onboard charger. The modeled 1500 W DC power is the nominal product 60 V x 25 A, not a validated constant-output charging curve. Battery chemistry and charging profile remain unverified.",
+      "chemistry": "UNRESOLVED manufacturer-page inconsistency: product title states lithium battery, while the detailed component table lists maintenance-free 12 V, 150 Ah batteries at a 3-hour rate. No chemistry-specific discharge or charge model is claimed.",
+      "efficiencies_and_taper": "Charger grid efficiency 0.90, battery charge efficiency 0.85, taper starting at 80% SOC and terminal power fraction 0.10 remain provisional, not measured calibration.",
+      "range": "Manufacturer advertises 70-80 km loaded range. Test conditions, HVAC state, battery chemistry and usable depth of discharge are not established. The advertised range is not used to tune model coefficients.",
+      "reserve": "20% of nominal battery energy is a research dispatch reserve policy, not a manufacturer-confirmed cutoff or usable-depth-of-discharge specification.",
+      "speed_dependency": "FIX-19 uses a provisional 22 km/h campus operating cap below the manufacturer's 25 km/h lower-mode maximum. Route predictions, motion execution and energy estimates share this operating cap. The achieved fleet average must be independently measured."
+    },
+    "FAST_SIMULATION": true,
+    "HARD_RESERVE_POLICY_ID": "hard_floor_aux_shutdown_v4",
+    "LEG_CACHE_SIZE": 8192,
+    "LOW_ENERGY_RESTART_MARGIN_WH": 50.0,
+    "MANUFACTURER_LOW_SPEED_MODE_KPH": 25.0,
+    "MAX_EXTRA_RIDE_S": 300.0,
+    "MAX_RIDE_FACTOR": 2.0,
+    "MAX_WAIT_S": 480,
+    "PLUGGED_POWER_POLICY": "stack_on",
+    "PLUGGED_SLEEP_POWER_W": 5.0,
+    "SIM_SLEEP_S": 0.001,
+    "SNAPSHOT_EVERY": 50,
+    "SOC_COST_WEIGHT": 0.0,
+    "SPEED_KPH": 22.0,
+    "SPEED_POLICY_VERSION": 2,
+    "UGV_A": 2.0,
+    "UGV_ACCEL_MAX": 0.8,
+    "UGV_BASE_AUX_POWER_W": 50.0,
+    "UGV_BODY_WIDTH": 1.38,
+    "UGV_BRAKE_MAX": 1.5,
+    "UGV_C_D": 0.5,
+    "UGV_C_RR": 0.012,
+    "UGV_DRIVING_AUX_POWER_W": 50.0,
+    "UGV_EMPTY_MASS_KG": 825.0,
+    "UGV_ETA": 0.9,
+    "UGV_G": 9.81,
+    "UGV_GEAR_EFFICIENCY": 0.95,
+    "UGV_GEAR_RATIO": 12.49,
+    "UGV_HEIGHT": 1.7,
+    "UGV_HVAC_ACTIVE_POWER_W": 0.0,
+    "UGV_HVAC_MODE": "off",
+    "UGV_HVAC_RATED_POWER_W": 800.0,
+    "UGV_IDLE_POWER_W": 50.0,
+    "UGV_MASS_KG": 825.0,
+    "UGV_MODEL_NOTES": {
+      "assumptions": "Frontal area, aerodynamic drag, rolling resistance, efficiencies, acceleration/braking limits and rotational mass factor remain provisional modeling assumptions.",
+      "geometry": "Manufacturer-listed 535 mm tire diameter and 12.49:1 transaxle agree with modeled wheel radius and gear ratio. No steering or rollover model in pooled execution.",
+      "losses": "Gear efficiency 0.95 and overall battery-to-wheel efficiency 0.90 remain simulation assumptions.",
+      "mass": "GMTLSV product specification lists 825 kg including batteries, excluding passenger payload. No additional autonomy-equipment mass is included in this manufacturer-vehicle benchmark.",
+      "motor_power": "Manufacturer-listed 60 V, 4 kW motor. 4 kW modeled as motor shaft output ceiling; continuous and peak output distinction is not verified.",
+      "occupancy": "Manufacturer lists six passenger positions. Passenger mass of 80 kg per occupant remains a study assumption. Autonomous dispatch is simulated; autonomy hardware is not represented as added physical vehicle mass.",
+      "road_load": "Flat roads; aerodynamic resistance is held constant within each modeled motion phase.",
+      "specification": "Manufacturer-listed values from https://gmtlsv.com/product/6-seat-lithium-battery-electric-golf-cart-with-ac-heater/ and user-supplied screenshots; actual delivered hardware has not been independently inspected.",
+      "speed": "Manufacturer lower speed mode: 25 km/h; an additional 40 km/h mode is advertised. FIX-19 applies a provisional 22 km/h campus operating cap. The target fleet moving average is 20 km/h, to be measured rather than assumed. Acceleration, braking, motor power and torque remain enforced by the motion model.",
+      "speed_provenance": "25 km/h is the manufacturer-listed lower speed mode. 22 km/h is an initial campus operating-cap experiment. 20 km/h is a target moving average, not a hard speed cap or a guaranteed simulated result.",
+      "torque": "55 Nm remains a provisional modeled shaft torque ceiling; manufacturer torque-speed curve has not been obtained."
+    },
+    "UGV_MOTOR_SHAFT_POWER_W": 4000.0,
+    "UGV_PASSENGER_CAPACITY": 6,
+    "UGV_PASSENGER_MASS_KG": 80.0,
+    "UGV_RHO": 1.23,
+    "UGV_ROTATIONAL_MASS_FACTOR": 1.2,
+    "UGV_TRACK_WIDTH": 1.17,
+    "UGV_T_MOTOR_MAX": 55.0,
+    "UGV_V_MAX": 6.111111111111111,
+    "UGV_WHEELBASE": 2.995,
+    "UGV_WHEEL_RADIUS": 0.2675
+  },
+  "reference_single_depot_demand_model": "weighted_OD_before_duplicate_pair_rejection",
+  "reference_single_depot_selection_method": "stop_aware_direct_pickup_coverage_then_reference_deadhead",
+  "research_active_depots": [
+    "P02",
+    "P08",
+    "P16"
+  ],
+  "research_configuration": {
+    "active_parking_ids": [
+      "P02",
+      "P08",
+      "P16"
+    ],
+    "active_station_nodes": {
+      "P02": 6182889058,
+      "P08": 6182889469,
+      "P16": 6273985132
+    },
+    "charging_allocator_sha256": "e8e9ed9297d3a1dd79849b0ab0ff226cecf165df99fd744e2200d2fca4bc9237",
+    "charging_port_capacity_model": "finite_ports_fcfs_tick_synchronous_v1",
+    "charging_ports_by_station": {
+      "P02": 1,
+      "P08": 2,
+      "P16": 3
+    },
+    "charging_queue_policy": "fifo_arrival_tick_vehicle_id",
+    "charging_start_soc_fraction": 0.8,
+    "charging_stop_soc_fraction": 0.95,
+    "dynamic_demand_repositioning": false,
+    "fleet_size": 12,
+    "initial_vehicle_counts": {
+      "P02": 6,
+      "P08": 4,
+      "P16": 2
+    },
+    "initial_vehicle_parking_ids": [
+      "P02",
+      "P02",
+      "P02",
+      "P02",
+      "P02",
+      "P02",
+      "P08",
+      "P08",
+      "P08",
+      "P08",
+      "P16",
+      "P16"
+    ],
+    "layout_id": "D3",
+    "mid_tick_charging_arrival_policy": "defer_to_next_tick",
+    "scenario_demand_policy": "existing_seeded_canonical_scenario_requests",
+    "schema_version": 1,
+    "terminal_charging_selection": "minimum_return_time_among_energy_feasible_stations"
+  },
+  "research_configuration_id": "D3_819ad348dac51b3a",
+  "research_configuration_sha256": "819ad348dac51b3a8c2e991714ab142e0244c76e472042c1233f1325c64a97e4",
+  "research_initial_vehicle_counts": {
+    "P02": 6,
+    "P08": 4,
+    "P16": 2
+  },
+  "research_initial_vehicle_depots": [
+    "P02",
+    "P02",
+    "P02",
+    "P02",
+    "P02",
+    "P02",
+    "P08",
+    "P08",
+    "P08",
+    "P08",
+    "P16",
+    "P16"
+  ],
+  "research_layout_id": "D3",
+  "research_metadata_schema_version": 1,
+  "research_mode": true,
+  "research_station_nodes": {
+    "P02": 6182889058,
+    "P08": 6182889469,
+    "P16": 6273985132
+  },
+  "run_id": "T1DM-0317",
+  "scenario": "S4",
+  "scenario_config": {
+    "initial_soc_range": [
+      0.25,
+      0.25
+    ],
+    "requests": 150,
+    "vehicles": 12
+  },
+  "schema_version": 2,
+  "seed_derivation": {
+    "algorithm_policy": "shared stream seeds across algorithms",
+    "method": "NumPy SeedSequence([version, trial_seed, stream_id]); four uint32 words combined into one Python integer",
+    "scenario_policy": "shared streams across scenarios",
+    "seed_bits": 128,
+    "stream_ids": {
+      "algorithm": 3,
+      "arrival": 2,
+      "demand": 1,
+      "initial_soc": 4
+    },
+    "version": 2
+  },
+  "shared_ride_model": {
+    "alighting_dwell_s": 5.0,
+    "alpha_energy": 1.0,
+    "assignment_cost_mode": "normalized",
+    "assumptions": "dwell and ride limits are provisional; flat roads; no regeneration",
+    "battery_reserve_fraction": 0.2,
+    "beta_time": 1.0,
+    "boarding_dwell_s": 10.0,
+    "campus_operating_speed_cap_kph": 22.0,
+    "campus_target_average_moving_speed_kph": 20.0,
+    "cost": "alpha * incremental route Wh / energy_reference_Wh + beta * incremental route seconds / time_reference_s + gamma * (1 - SOC / capacity)",
+    "cost_variant": "time_plus_energy",
+    "dispatch_boundary_rounding": "first_tick_at_or_after_boundary",
+    "dispatch_policy_version": 1,
+    "dispatch_runtime_definition": "Wall-clock duration of active dispatch() operations, including cost matrix construction, solver execution, assignment activation, maximum-matching diagnostics, and dispatch diagnostic processing. Calls without an eligible cost-matrix attempt are excluded. External sensing, communication, physical vehicle control and final file export are not included.",
+    "dispatch_schedule": "fixed_simulation_time_boundaries",
+    "dispatch_urgent_policy": "once_per_waiting_request_on_entering_deadline_slack",
+    "dispatch_urgent_slack_s": 60.0,
+    "dispatch_window_s": 30.0,
+    "dropoff_timestamp": "alighting complete",
+    "dwell_aux_power_w": 50.0,
+    "energy_accounting": "vehicle totals; individual shared-trip energy left blank",
+    "energy_feasibility": "remaining_plan_energy_plus_reserve",
+    "energy_reference_Wh": 100.0,
+    "insertion_policy": "preserve stop order; current service destination locked",
+    "manufacturer_low_speed_mode_kph": 25.0,
+    "matching_cardinality_policy": "diagnostic_only: exact maximum feasible count logged; baseline matching outputs not altered",
+    "max_active_requests": "vehicle passenger capacity",
+    "max_extra_ride_s": 300.0,
+    "max_ride_factor": 2.0,
+    "maximum_speed_kph": 22.0,
+    "maximum_speed_m_s": 6.111111111111111,
+    "passengers_per_request": 1,
+    "pickup_timestamp": "boarding complete",
+    "request_distance": "distance onboard only; shared passenger distances are not fleet distance",
+    "return_policy": "return after all stops; returning vehicles finish at depot",
+    "soc_cost_weight": 0.0,
+    "soc_weight_convention": "dimensionless coefficient on SOC deficit",
+    "source_sha256": "5e5219df43f1bbb2ba493d85b1bb50cea6486eaebb0966ac29d8b03760a924a4",
+    "speed_basis": "manufacturer_low_mode_with_campus_operating_cap",
+    "speed_is_upper_bound_not_constant": true,
+    "speed_policy_version": 2,
+    "time_reference_s": 600.0,
+    "velocity_log_semantics": "Every third tick when enabled. sampled_tick_energy_Wh covers only the logged DT_S step, not the three-tick interval. Never sum sparse samples as total battery consumption.",
+    "version": 2
+  },
+  "speed_policy": {
+    "basis": "declared_benchmark_assumption_hardware_unverified",
+    "campus_operating_speed_cap_kph": 22.0,
+    "campus_target_average_moving_speed_kph": 20.0,
+    "depot_pickup_coverage_uses_current_speed_cap": true,
+    "manufacturer_low_speed_mode_kph": 25.0,
+    "maximum_speed_kph": 22.0,
+    "maximum_speed_m_s": 6.111111111111111,
+    "motion_model": "stop_aware_acceleration_braking_torque_power_limited",
+    "policy_version": 2,
+    "speed_is_upper_bound_not_constant": true
+  },
+  "three_depot_selection": {
+    "applicable_to_this_run": true,
+    "claim_of_global_optimality": false,
+    "frozen_across_algorithms_scenarios_seeds": false,
+    "method": "research_configured_fixed_registered_parking_ids",
+    "parking_ids": [
+      "P02",
+      "P08",
+      "P16"
+    ],
+    "provenance": "explicit_research_configuration_at_run_start"
+  },
+  "trial_index": 0,
+  "vehicle_home_depots": [
+    {
+      "node": 6182889058,
+      "parking_id": "P02",
+      "vehicle_id": 1
+    },
+    {
+      "node": 6182889058,
+      "parking_id": "P02",
+      "vehicle_id": 2
+    },
+    {
+      "node": 6182889058,
+      "parking_id": "P02",
+      "vehicle_id": 3
+    },
+    {
+      "node": 6182889058,
+      "parking_id": "P02",
+      "vehicle_id": 4
+    },
+    {
+      "node": 6182889058,
+      "parking_id": "P02",
+      "vehicle_id": 5
+    },
+    {
+      "node": 6182889058,
+      "parking_id": "P02",
+      "vehicle_id": 6
+    },
+    {
+      "node": 6182889469,
+      "parking_id": "P08",
+      "vehicle_id": 7
+    },
+    {
+      "node": 6182889469,
+      "parking_id": "P08",
+      "vehicle_id": 8
+    },
+    {
+      "node": 6182889469,
+      "parking_id": "P08",
+      "vehicle_id": 9
+    },
+    {
+      "node": 6182889469,
+      "parking_id": "P08",
+      "vehicle_id": 10
+    },
+    {
+      "node": 6273985132,
+      "parking_id": "P16",
+      "vehicle_id": 11
+    },
+    {
+      "node": 6273985132,
+      "parking_id": "P16",
+      "vehicle_id": 12
+    }
+  ],
+  "execution": {
+    "mode": "headless",
+    "tick_sleep_s": 0.0,
+    "flush_every_ticks": 200,
+    "velocity_log_enabled": false,
+    "max_sim_s": 14400.0
+  }
+}

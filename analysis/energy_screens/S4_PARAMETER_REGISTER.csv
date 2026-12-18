@@ -1,0 +1,19 @@
+parameter,nominal,low,high,unit,evidence_and_source
+empty mass,825,750,1000,kg,manufacturer nominal per archived parameter notes; stress bounds assumed
+passenger mass,80,60,100,kg,assumption
+rolling coefficient,0.012,0.006,0.040,1,assumed stress bounds; National Academies 2021 chapter 8 measured conventional passenger tyres 0.00615–0.01328; W6.02 external effective fits contextual only
+CdA,1,0.6,1.6,m2,assumed stress bounds; nominal archived model
+traction efficiency,0.90,0.75,0.95,1,assumed range; high endpoint nominal gear efficiency; NHTSA 2017–2025 CAFE PRIA uses estimated EV brake efficiency 85% for different vehicle boundary
+base driving auxiliaries,50,50,250,W,assumed stress range; target autonomy load unknown
+HVAC,0,0,800,W,archived manufacturer rating; separate off/full driving scenarios
+usable capacity factor,1,0.65,1,1,assumed nameplate usable fraction; no chemistry identification
+charger DC,1500,1000,1500,W,manufacturer nominal 60 V x 25 A; assumed lower output
+battery charge efficiency,0.85,0.70,0.95,1,assumption
+charger AC/DC efficiency,0.90,0.85,0.95,1,assumption; Carlson 2012 other-vehicle efficiency 88.8–90.8% contextual only
+plugged auxiliary,50,50,50,W,fixed model assumption
+reserve,0.2,0.2,0.2,1,fixed model policy
+rotational factor,1.2,1.2,1.2,1,fixed model assumption
+grade,0,0,0,1,flat W5; grade alternative external data only
+regeneration,0,0,0,1,fixed W5; external structural alternative fraction 0–0.7
+taper start,0.8,0.8,0.8,SOC,fixed W5 assumption; ideal bulk calculation excludes taper
+taper end,0.1,0.1,0.1,1,fixed W5 assumption; ideal bulk calculation excludes taper

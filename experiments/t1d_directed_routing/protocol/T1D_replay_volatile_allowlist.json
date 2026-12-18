@@ -1,0 +1,94 @@
+{
+ "version": "0.2",
+ "purpose": "Permitted differences for replay tests B1 (patched engine, undirected mode, versus archived W5 receipts) and B2 (frozen versus patched engine on the undirected pilot jobs). Fixed before any replay is run. Every file not listed here, and every field or column of a listed file not named here, must be byte-identical or value-identical; row counts and row order must match.",
+ "basis": "Wall-clock sources in the frozen engine: time.time_ns() in _make_run_id; time.perf_counter() in the dispatch loop (timing events, dispatch invocation events, dispatch and assignment runtime summaries, RUNTIME fleet-log events) and in headless_status.json. DISPATCH_BUDGET_MS is only measured and reported; no dispatch decision reads a wall-clock value.",
+ "engine_source_files": {
+  "files": [
+   "runtime/<scenario>/app.py",
+   "runtime/<scenario>/results/<job>/backend_source.py"
+  ],
+  "rule": "must equal the patched engine bytes (SHA-256 fixed in the release); the frozen hash 86b01604... is expected only in B2's frozen-engine arm"
+ },
+ "source_fingerprint_fields": {
+  "files": [
+   "run_settings.json",
+   "shared_ride_model.json"
+  ],
+  "keys": [
+   "source_sha256 (shared_ride_model.json)",
+   "backend_source.sha256 (run_settings.json)",
+   "backend_source.size_bytes (run_settings.json)"
+  ],
+  "rule": "must equal the patched engine fingerprint; all other keys identical"
+ },
+ "wall_clock_columns": {
+  "timing.csv": [
+   "cardinality_diagnostic_ms",
+   "matrix_ms",
+   "solver_ms",
+   "activation_ms"
+  ],
+  "dispatch_invocation_events.csv": [
+   "matrix_ms",
+   "solver_ms",
+   "cardinality_diagnostic_ms",
+   "activation_ms",
+   "complete_dispatch_ms",
+   "other_dispatch_ms",
+   "budget_missed"
+  ],
+  "run_summary.csv": [
+   "dispatch_runtime_mean_ms",
+   "dispatch_runtime_p95_ms",
+   "dispatch_runtime_p99_ms",
+   "dispatch_runtime_max_ms",
+   "dispatch_budget_miss_count",
+   "dispatch_budget_miss_percent",
+   "assignment_runtime_ms"
+  ],
+  "fleet_log.csv": {
+   "rows_where": "event_type == RUNTIME",
+   "columns": [
+    "runtime_ms"
+   ]
+  }
+ },
+ "wall_clock_keys": {
+  "headless_status.json": [
+   "wall_time_s",
+   "results_dir"
+  ]
+ },
+ "controller_files": {
+  "files": [
+   "attempt.json",
+   "worker.log",
+   "runtime/technical_report.json",
+   "runtime/prepared_job.json",
+   "runtime/historical_source_expectation.json"
+  ],
+  "rule": "not compared byte for byte; job identity, seed, scenario, algorithm, cell, routing mode and workload hash fields must match the registry and the archived receipt"
+ },
+ "permitted_additions": {
+  "files": [],
+  "receipt_fields": [
+   "identity.routing",
+   "identity.routing_record",
+   "identity.engine_sha256",
+   "identity.graph_sha256"
+  ],
+  "rule": "the patched engine writes no new output file; routing information is added only to the controller receipt"
+ },
+ "must_be_identical_examples": [
+  "canonical_requests.csv",
+  "canonical_requests.sha256",
+  "request_results.csv",
+  "vehicle_results.csv",
+  "passenger_events.csv",
+  "charging_events.csv",
+  "leg_execution_events.csv",
+  "requirements-freeze.txt",
+  "run_summary.csv (all other columns)"
+ ],
+ "column_names_to_confirm": "Column and key names above are taken from the frozen engine source. Before B1, the comparator must confirm that each named column exists in the archived files; a name that does not exist is an error, not a silent no-op. If the W5 deterministic-replay comparator used a different list, any difference is resolved by a dated amendment before B1."
+}
